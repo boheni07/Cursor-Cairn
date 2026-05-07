@@ -1,0 +1,1439 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cairn(케언) PRD v2.0 — PM팀 브레인스토밍</title>
+<style>
+  :root {
+    --primary: #2563EB;
+    --primary-dark: #1D4ED8;
+    --secondary: #10B981;
+    --accent: #F59E0B;
+    --dark: #1E293B;
+    --gray: #64748B;
+    --light: #F1F5F9;
+    --white: #FFFFFF;
+    --danger: #EF4444;
+    --purple: #7C3AED;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', 'Apple SD Gothic Neo', sans-serif; background: #0F172A; color: var(--dark); overflow: hidden; height: 100vh; }
+
+  .deck { width: 100vw; height: 100vh; position: relative; }
+  .slide { display: none; width: 100%; height: 100%; position: absolute; top: 0; left: 0; }
+  .slide.active { display: flex; }
+
+  /* Layouts */
+  .layout-cover { background: linear-gradient(135deg, #1E293B 0%, #1e3a8a 60%, #1D4ED8 100%); flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 60px; }
+  .layout-section { background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .layout-content { background: var(--white); flex-direction: column; padding: 50px 70px; }
+  .layout-split { background: var(--white); flex-direction: row; }
+  .layout-dark { background: var(--dark); flex-direction: column; padding: 50px 70px; color: var(--white); }
+  .layout-green { background: linear-gradient(135deg, #064E3B 0%, #065F46 100%); flex-direction: column; padding: 50px 70px; color: var(--white); }
+
+  /* Cover */
+  .cover-badge { background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3); border-radius: 30px; padding: 8px 24px; font-size: 14px; color: rgba(255,255,255,0.9); margin-bottom: 30px; display: inline-block; }
+  .cover-title { font-size: 72px; font-weight: 900; color: white; line-height: 1.1; margin-bottom: 16px; }
+  .cover-sub { font-size: 28px; color: rgba(255,255,255,0.75); margin-bottom: 40px; }
+  .cover-tagline { font-size: 22px; color: var(--accent); font-weight: 600; margin-bottom: 50px; }
+  .cover-meta { display: flex; gap: 40px; justify-content: center; flex-wrap: wrap; }
+  .cover-meta-item { background: rgba(255,255,255,0.1); border-radius: 12px; padding: 14px 24px; color: rgba(255,255,255,0.85); font-size: 14px; }
+  .cover-meta-item strong { display: block; color: white; font-size: 16px; margin-bottom: 4px; }
+
+  /* Section divider */
+  .section-num { font-size: 80px; font-weight: 900; color: rgba(255,255,255,0.15); line-height: 1; }
+  .section-label { font-size: 16px; color: rgba(255,255,255,0.6); text-transform: uppercase; letter-spacing: 3px; margin-bottom: 16px; }
+  .section-title { font-size: 52px; font-weight: 900; color: white; }
+  .section-desc { font-size: 20px; color: rgba(255,255,255,0.7); margin-top: 20px; max-width: 600px; }
+
+  /* Content slide */
+  .slide-header { margin-bottom: 36px; }
+  .slide-tag { font-size: 12px; text-transform: uppercase; letter-spacing: 2px; color: var(--primary); font-weight: 700; margin-bottom: 10px; }
+  .slide-title { font-size: 36px; font-weight: 800; color: var(--dark); line-height: 1.2; }
+  .slide-subtitle { font-size: 18px; color: var(--gray); margin-top: 8px; }
+
+  /* Cards */
+  .card-grid { display: grid; gap: 20px; }
+  .card-grid-2 { grid-template-columns: 1fr 1fr; }
+  .card-grid-3 { grid-template-columns: 1fr 1fr 1fr; }
+  .card-grid-4 { grid-template-columns: 1fr 1fr 1fr 1fr; }
+  .card { background: var(--light); border-radius: 16px; padding: 24px; }
+  .card-dark { background: rgba(255,255,255,0.08); border-radius: 16px; padding: 24px; }
+  .card-primary { background: var(--primary); color: white; border-radius: 16px; padding: 24px; }
+  .card-accent { background: var(--accent); color: var(--dark); border-radius: 16px; padding: 24px; }
+  .card-green { background: var(--secondary); color: white; border-radius: 16px; padding: 24px; }
+  .card h3 { font-size: 16px; font-weight: 700; margin-bottom: 10px; color: var(--dark); }
+  .card p { font-size: 14px; color: var(--gray); line-height: 1.6; }
+  .card-primary h3 { color: white; }
+  .card-primary p { color: rgba(255,255,255,0.85); }
+  .card-dark h3 { color: white; }
+  .card-dark p { color: rgba(255,255,255,0.7); }
+  .card-green h3 { color: white; }
+  .card-green p { color: rgba(255,255,255,0.85); }
+
+  /* Icon */
+  .icon { font-size: 32px; margin-bottom: 12px; display: block; }
+  .icon-sm { font-size: 22px; margin-bottom: 8px; display: block; }
+
+  /* Stat */
+  .stat-num { font-size: 48px; font-weight: 900; line-height: 1; }
+  .stat-label { font-size: 14px; opacity: 0.8; margin-top: 6px; }
+
+  /* Table */
+  .table-wrap { overflow-x: auto; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th { background: var(--primary); color: white; padding: 12px 16px; text-align: left; font-weight: 600; }
+  td { padding: 11px 16px; border-bottom: 1px solid #E2E8F0; }
+  tr:last-child td { border-bottom: none; }
+  tr:nth-child(even) td { background: #F8FAFC; }
+
+  /* Persona card */
+  .persona { display: flex; gap: 24px; height: 100%; }
+  .persona-left { min-width: 220px; background: linear-gradient(180deg, var(--primary) 0%, var(--primary-dark) 100%); border-radius: 20px; padding: 30px 20px; display: flex; flex-direction: column; align-items: center; color: white; text-align: center; }
+  .persona-avatar { font-size: 64px; margin-bottom: 16px; }
+  .persona-name { font-size: 22px; font-weight: 800; margin-bottom: 4px; }
+  .persona-age { font-size: 14px; opacity: 0.75; margin-bottom: 16px; }
+  .persona-badge { background: rgba(255,255,255,0.2); border-radius: 20px; padding: 5px 14px; font-size: 12px; margin-bottom: 8px; }
+  .persona-right { flex: 1; display: flex; flex-direction: column; gap: 16px; }
+  .persona-block { background: var(--light); border-radius: 14px; padding: 18px 20px; }
+  .persona-block h4 { font-size: 13px; text-transform: uppercase; letter-spacing: 1px; color: var(--gray); font-weight: 700; margin-bottom: 10px; }
+  .persona-block ul { list-style: none; }
+  .persona-block li { font-size: 14px; color: var(--dark); padding: 4px 0; padding-left: 20px; position: relative; line-height: 1.5; }
+  .persona-block li::before { content: "→"; position: absolute; left: 0; color: var(--primary); font-weight: 700; }
+
+  /* Opportunity tree */
+  .opp-item { display: flex; align-items: flex-start; gap: 16px; padding: 16px 20px; background: var(--light); border-radius: 14px; border-left: 4px solid var(--primary); }
+  .opp-item + .opp-item { margin-top: 12px; }
+  .opp-num { background: var(--primary); color: white; border-radius: 50%; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; flex-shrink: 0; }
+  .opp-content h4 { font-size: 15px; font-weight: 700; color: var(--dark); margin-bottom: 6px; }
+  .opp-content p { font-size: 13px; color: var(--gray); }
+
+  /* Pills */
+  .pill { display: inline-block; background: var(--primary); color: white; border-radius: 20px; padding: 4px 14px; font-size: 12px; font-weight: 600; margin: 3px; }
+  .pill-green { background: var(--secondary); }
+  .pill-accent { background: var(--accent); color: var(--dark); }
+  .pill-gray { background: #CBD5E1; color: var(--dark); }
+  .pill-red { background: var(--danger); }
+  .pill-purple { background: var(--purple); }
+
+  /* Priority */
+  .p0 { background: var(--danger); color: white; border-radius: 4px; padding: 2px 8px; font-size: 11px; font-weight: 700; }
+  .p1 { background: var(--accent); color: var(--dark); border-radius: 4px; padding: 2px 8px; font-size: 11px; font-weight: 700; }
+  .p2 { background: #CBD5E1; color: var(--dark); border-radius: 4px; padding: 2px 8px; font-size: 11px; font-weight: 700; }
+
+  /* Progress bar */
+  .progress-bar { height: 8px; background: #E2E8F0; border-radius: 4px; overflow: hidden; margin-top: 6px; }
+  .progress-fill { height: 100%; border-radius: 4px; }
+
+  /* Roadmap */
+  .roadmap { display: flex; gap: 16px; }
+  .roadmap-phase { flex: 1; background: var(--light); border-radius: 16px; padding: 20px; }
+  .roadmap-phase h4 { font-size: 14px; font-weight: 800; margin-bottom: 6px; color: var(--primary); }
+  .roadmap-phase .duration { font-size: 12px; color: var(--gray); margin-bottom: 12px; }
+  .roadmap-phase ul { list-style: none; }
+  .roadmap-phase li { font-size: 13px; color: var(--dark); padding: 4px 0; border-bottom: 1px solid #E2E8F0; }
+  .roadmap-phase li:last-child { border-bottom: none; }
+
+  /* Lean canvas */
+  .lc-grid { display: grid; grid-template-columns: repeat(5, 1fr); grid-template-rows: auto auto; gap: 10px; height: calc(100% - 90px); }
+  .lc-cell { background: var(--light); border-radius: 12px; padding: 14px; font-size: 12px; }
+  .lc-cell h4 { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--primary); margin-bottom: 8px; }
+  .lc-cell p, .lc-cell li { color: var(--dark); line-height: 1.5; }
+  .lc-cell ul { padding-left: 14px; }
+  .lc-uvp { grid-column: 2 / 4; background: var(--primary); color: white; }
+  .lc-uvp h4 { color: rgba(255,255,255,0.7); }
+  .lc-uvp p, .lc-uvp li { color: rgba(255,255,255,0.9); }
+  .lc-metrics { grid-column: 1 / 3; }
+  .lc-impact { grid-column: 4 / 6; }
+
+  /* Nav */
+  .nav { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 20px; background: rgba(30,41,59,0.9); border-radius: 40px; padding: 12px 28px; backdrop-filter: blur(10px); z-index: 100; }
+  .nav button { background: none; border: none; color: white; cursor: pointer; font-size: 22px; padding: 4px 8px; border-radius: 8px; transition: background 0.2s; }
+  .nav button:hover { background: rgba(255,255,255,0.15); }
+  .nav-counter { color: rgba(255,255,255,0.8); font-size: 14px; min-width: 60px; text-align: center; }
+  .nav-dots { display: flex; gap: 6px; align-items: center; }
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,0.3); cursor: pointer; transition: all 0.2s; }
+  .dot.active { background: white; width: 20px; border-radius: 3px; }
+
+  /* Highlight box */
+  .highlight { background: linear-gradient(135deg, #EFF6FF, #DBEAFE); border: 2px solid var(--primary); border-radius: 16px; padding: 20px 24px; margin-bottom: 20px; }
+  .highlight-green { background: linear-gradient(135deg, #ECFDF5, #D1FAE5); border-color: var(--secondary); }
+  .highlight p { font-size: 18px; font-weight: 600; color: var(--dark); line-height: 1.5; }
+
+  /* Two column */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+
+  /* New badge */
+  .new-badge { background: var(--danger); color: white; border-radius: 4px; padding: 2px 8px; font-size: 11px; font-weight: 700; margin-left: 8px; vertical-align: middle; }
+
+  /* OQ table */
+  .oq-urgent { color: var(--danger); font-weight: 700; }
+  .oq-high { color: var(--accent); font-weight: 700; }
+  .oq-medium { color: var(--gray); }
+
+  /* Split layout */
+  .split-left { flex: 1; padding: 50px; display: flex; flex-direction: column; justify-content: center; }
+  .split-right { flex: 1; padding: 50px; background: var(--light); display: flex; flex-direction: column; justify-content: center; }
+
+  /* KPI */
+  .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .kpi-card { background: var(--light); border-radius: 16px; padding: 20px; text-align: center; border-top: 4px solid var(--primary); }
+  .kpi-card.green { border-color: var(--secondary); }
+  .kpi-card.accent { border-color: var(--accent); }
+  .kpi-card.purple { border-color: var(--purple); }
+  .kpi-num { font-size: 32px; font-weight: 900; color: var(--primary); }
+  .kpi-card.green .kpi-num { color: var(--secondary); }
+  .kpi-card.accent .kpi-num { color: var(--accent); }
+  .kpi-card.purple .kpi-num { color: var(--purple); }
+  .kpi-label { font-size: 13px; color: var(--gray); margin-top: 6px; }
+
+  /* Agenda slide */
+  .agenda-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; }
+  .agenda-item { display: flex; align-items: center; gap: 16px; background: rgba(255,255,255,0.08); border-radius: 12px; padding: 16px 20px; }
+  .agenda-num { width: 36px; height: 36px; background: rgba(255,255,255,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; color: white; font-size: 14px; flex-shrink: 0; }
+  .agenda-text h4 { color: white; font-size: 15px; margin-bottom: 3px; }
+  .agenda-text p { color: rgba(255,255,255,0.6); font-size: 12px; }
+
+  /* Scrollable */
+  .scroll-content { overflow-y: auto; flex: 1; }
+
+  /* Brainstorm */
+  .brainstorm-item { background: rgba(255,255,255,0.08); border-radius: 14px; padding: 20px 24px; margin-bottom: 14px; border-left: 4px solid var(--accent); }
+  .brainstorm-item h4 { color: var(--accent); font-size: 15px; font-weight: 700; margin-bottom: 8px; }
+  .brainstorm-item p { color: rgba(255,255,255,0.8); font-size: 14px; line-height: 1.6; }
+
+  /* Freemium table */
+  .freq-table td:first-child { font-weight: 600; }
+  .check { color: var(--secondary); font-size: 18px; }
+  .cross { color: #CBD5E1; font-size: 18px; }
+
+  /* Watermark */
+  .watermark { position: absolute; bottom: 100px; right: 30px; font-size: 12px; color: rgba(255,255,255,0.3); }
+</style>
+</head>
+<body>
+
+<div class="deck" id="deck">
+
+<!-- SLIDE 1: Cover -->
+<div class="slide layout-cover active" data-slide="1">
+  <div class="cover-badge">PRD v2.0 · PM팀 브레인스토밍 자료 · 2026-05-07</div>
+  <div class="cover-title">Cairn<br><span style="font-size:0.55em;color:rgba(255,255,255,0.8)">(케언)</span></div>
+  <div class="cover-sub">지적장애인 생애주기별 초개인화 통합 지원 플랫폼</div>
+  <div class="cover-tagline">"기록이 이어지면 삶이 이어진다"</div>
+  <div class="cover-meta">
+    <div class="cover-meta-item"><strong>대상</strong>경도~중증 지적장애인 전체 스펙트럼</div>
+    <div class="cover-meta-item"><strong>플랫폼</strong>Web (Next.js) + Mobile (Flutter 검토 중)</div>
+    <div class="cover-meta-item"><strong>수익 모델</strong>Freemium + 기관 SaaS</div>
+    <div class="cover-meta-item"><strong>페르소나</strong>6개 (v2.0 확장)</div>
+  </div>
+  <div class="watermark">총 38장 · 전문가 PM팀 리뷰 완료</div>
+</div>
+
+<!-- SLIDE 2: Agenda -->
+<div class="slide layout-dark" data-slide="2">
+  <div class="slide-header">
+    <div class="slide-tag" style="color:var(--accent)">목차</div>
+    <div class="slide-title" style="color:white;font-size:32px">오늘 브레인스토밍 아젠다</div>
+  </div>
+  <div class="agenda-grid">
+    <div class="agenda-item"><div class="agenda-num">1</div><div class="agenda-text"><h4>Why Cairn? — 문제 정의</h4><p>슬라이드 3–6 · 5가지 기회 영역</p></div></div>
+    <div class="agenda-item"><div class="agenda-num">2</div><div class="agenda-text"><h4>시장 기회 분석</h4><p>슬라이드 7–9 · TAM/SAM/SOM + 경쟁사</p></div></div>
+    <div class="agenda-item"><div class="agenda-num">3</div><div class="agenda-text"><h4>6대 페르소나</h4><p>슬라이드 10–16 · 당사자·보호자·전문가·활동지원사·교사</p></div></div>
+    <div class="agenda-item"><div class="agenda-num">4</div><div class="agenda-text"><h4>제품 전략</h4><p>슬라이드 17–21 · JTBD + Lean Canvas + GTM + Growth Loops</p></div></div>
+    <div class="agenda-item"><div class="agenda-num">5</div><div class="agenda-text"><h4>핵심 기능 요구사항</h4><p>슬라이드 22–29 · Life-Log·AAC·IEP·AI 매칭·커뮤니티</p></div></div>
+    <div class="agenda-item"><div class="agenda-num">6</div><div class="agenda-text"><h4>권한·수익·프라이버시 모델</h4><p>슬라이드 30–32 · Freemium + 카테고리 권한</p></div></div>
+    <div class="agenda-item"><div class="agenda-num">7</div><div class="agenda-text"><h4>리스크 · KPI · 미결 사항</h4><p>슬라이드 33–35 · Pre-Mortem + OQ-12개</p></div></div>
+    <div class="agenda-item"><div class="agenda-num">8</div><div class="agenda-text"><h4>스테이크홀더 맵 + 로드맵 + Q&A</h4><p>슬라이드 36–38 · 브레인스토밍 질문</p></div></div>
+  </div>
+</div>
+
+<!-- SLIDE 3: Section 1 -->
+<div class="slide layout-section" data-slide="3">
+  <div class="section-num">01</div>
+  <div class="section-label">Why Cairn?</div>
+  <div class="section-title">문제 정의 & 기회 영역</div>
+  <div class="section-desc">지적장애인과 그 가족이 매일 겪는 5가지 구조적 문제</div>
+</div>
+
+<!-- SLIDE 4: Core Problem -->
+<div class="slide layout-content" data-slide="4">
+  <div class="slide-header">
+    <div class="slide-tag">핵심 문제</div>
+    <div class="slide-title">22만 명의 지적장애인 — 기록이 단절된 삶</div>
+    <div class="slide-subtitle">당사자 22만 명 · 보호자 44~66만 명 · 전문가·지원인력 수만 명</div>
+  </div>
+  <div class="two-col" style="gap:20px;margin-bottom:20px">
+    <div class="highlight">
+      <p>🗂️ 병원, 학교, 복지관 — 기관마다 다른 양식, 매번 처음부터 다시 설명해야 한다</p>
+    </div>
+    <div class="highlight">
+      <p>📋 IEP·병력·약물 기록이 수십 개 파일에 흩어져 찾는 데만 몇 시간</p>
+    </div>
+  </div>
+  <div class="card-grid card-grid-3">
+    <div class="card" style="border-top:4px solid var(--danger)">
+      <span class="icon">😰</span>
+      <h3>보호자 소진</h3>
+      <p>22년 주 돌봄, 체력·정서적 한계. 복약·행동 일지 수작업 반복</p>
+    </div>
+    <div class="card" style="border-top:4px solid var(--accent)">
+      <span class="icon">🔇</span>
+      <h3>중증 당사자 자기표현 불가</h3>
+      <p>비언어적 의사소통, 기분·상태를 표현할 도구 전무. AAC 연동 앱 없음</p>
+    </div>
+    <div class="card" style="border-top:4px solid var(--primary)">
+      <span class="icon">🏛️</span>
+      <h3>복지 정보 비대칭</h3>
+      <p>518개소+ 지역 복지 자원, 소득·등급별 급여 정보 파편화</p>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 5: Opportunity Tree -->
+<div class="slide layout-content" data-slide="5">
+  <div class="slide-header">
+    <div class="slide-tag">OST — Teresa Torres Framework</div>
+    <div class="slide-title">5가지 기회 영역 (Opportunity Tree)</div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <div class="opp-item">
+      <div class="opp-num">1</div>
+      <div class="opp-content">
+        <h4>기록 연속성 부재</h4>
+        <p>기관마다 재작성 반복 · 전환기(학교→성인) 정보 단절 · 활동지원사 교체 시 현장 정보 소실</p>
+      </div>
+    </div>
+    <div class="opp-item" style="border-left-color:var(--accent)">
+      <div class="opp-num" style="background:var(--accent);color:var(--dark)">2</div>
+      <div class="opp-content">
+        <h4>정보 비대칭성</h4>
+        <p>지역 복지 자원 실시간 접근 불가 · 소득·등급별 신청 가능 급여 파편화</p>
+      </div>
+    </div>
+    <div class="opp-item" style="border-left-color:var(--danger)">
+      <div class="opp-num" style="background:var(--danger)">3</div>
+      <div class="opp-content">
+        <h4>보호자 소진</h4>
+        <p>매일 행동 일지·복약 수작업 · 자조모임 채널 부재 · 전문가 소통 파편화</p>
+      </div>
+    </div>
+    <div class="opp-item" style="border-left-color:var(--secondary)">
+      <div class="opp-num" style="background:var(--secondary)">4</div>
+      <div class="opp-content">
+        <h4>당사자 자기표현 제한</h4>
+        <p>인지 수준 맞춤 UI 전무 · 중증 비언어 의사소통 지원 없음 · AAC 연동 앱 부재</p>
+      </div>
+    </div>
+    <div class="opp-item" style="border-left-color:var(--purple)">
+      <div class="opp-num" style="background:var(--purple)">5</div>
+      <div class="opp-content">
+        <h4>자기결정권 부재 <span class="new-badge">NEW</span></h4>
+        <p>성인 당사자 기록 통제권이 보호자에 종속 · 보호자 사망 시 데이터 상속 방법 없음</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 6: Solution Map -->
+<div class="slide layout-content" data-slide="6">
+  <div class="slide-header">
+    <div class="slide-tag">Solution Map</div>
+    <div class="slide-title">기회 → 솔루션 매핑</div>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <tr><th>기회 영역</th><th>Cairn 솔루션</th><th>핵심 기능</th></tr>
+      <tr><td><strong>기록 연속성 부재</strong></td><td>통합 Life-Log</td><td>생애주기 연속 기록, 멀티미디어, QR 응급카드, 사전 제승인</td></tr>
+      <tr><td><strong>정보 비대칭성</strong></td><td>AI 복지 매칭 엔진</td><td>복지 로드맵, 하이브리드 DB 매칭, 신청 기한 알림</td></tr>
+      <tr><td><strong>보호자 소진</strong></td><td>스마트 알림 + 커뮤니티 허브</td><td>복약 알림, 패턴 이상 경보, 자조모임 플랫폼</td></tr>
+      <tr><td><strong>당사자 자기표현</strong></td><td>Simple UI + AAC 연동</td><td>이모지 기반 기분 기록, AAC API 연동, AI 콘텐츠 추천</td></tr>
+      <tr><td><strong>자기결정권 부재</strong></td><td>항목별 권한 위임 시스템</td><td>카테고리 단위 공유 제어, 연령별 차등, 사전 제승인</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- SLIDE 7: Section 2 -->
+<div class="slide layout-section" data-slide="7" style="background:linear-gradient(135deg,#064E3B,#065F46)">
+  <div class="section-num">02</div>
+  <div class="section-label">Market Opportunity</div>
+  <div class="section-title">시장 기회 분석</div>
+  <div class="section-desc">TAM/SAM/SOM 분석 + 경쟁사 Battlecard</div>
+</div>
+
+<!-- SLIDE 8: Market Size -->
+<div class="slide layout-content" data-slide="8">
+  <div class="slide-header">
+    <div class="slide-tag">Market Sizing</div>
+    <div class="slide-title">TAM / SAM / SOM</div>
+  </div>
+  <div class="card-grid card-grid-3" style="margin-bottom:24px">
+    <div class="card-primary" style="text-align:center">
+      <span class="icon">🌍</span>
+      <div class="stat-num">$12B</div>
+      <div class="stat-label">TAM — 전 세계 지적·발달장애<br>디지털 헬스 시장 (2025)</div>
+      <div style="margin-top:12px;font-size:12px;opacity:0.7">연 14% 성장 · Global Market Insights</div>
+    </div>
+    <div class="card-green" style="text-align:center">
+      <span class="icon">🇰🇷</span>
+      <div class="stat-num">₩3,200억</div>
+      <div class="stat-label">SAM — 국내 장애인 복지·에듀테크<br>디지털 서비스 (2025)</div>
+      <div style="margin-top:12px;font-size:12px;opacity:0.7">복지부 지출 × 디지털 전환률 적용</div>
+    </div>
+    <div class="card-accent" style="text-align:center">
+      <span class="icon">🎯</span>
+      <div class="stat-num">₩480억</div>
+      <div class="stat-label">SOM — 국내 지적장애 SaaS 플랫폼<br>(3년 내 목표)</div>
+      <div style="margin-top:12px;font-size:12px;opacity:0.7">SAM × 15%(지적장애 비중) × 10%(침투율)</div>
+    </div>
+  </div>
+  <div class="highlight">
+    <p>🏠 국내 지적장애 등록인 약 <strong>22만 명</strong> · 보호자 <strong>44~66만 명</strong> · Freemium 전환 목표 <strong>10%</strong> = 6만 6천 유료 구독자</p>
+  </div>
+</div>
+
+<!-- SLIDE 9: Competitive Analysis -->
+<div class="slide layout-content" data-slide="9">
+  <div class="slide-header">
+    <div class="slide-tag">Competitive Battlecard</div>
+    <div class="slide-title">경쟁사 분석 — Cairn의 차별점</div>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <tr><th>서비스</th><th>국가</th><th>강점</th><th>약점</th><th style="background:#065F46">Cairn 우위</th></tr>
+      <tr><td><strong>Birdhouse</strong></td><td>🇺🇸</td><td>ABA 데이터, 팀 협업</td><td>복지 매칭 없음, 고가, 중증 지원 없음</td><td>전 스펙트럼 + 복지 매칭 + 한국 법제</td></tr>
+      <tr><td><strong>AngelSense</strong></td><td>🇺🇸</td><td>GPS 안전 추적</td><td>기록 제한, $50+/월, AAC 없음</td><td>종합 기록 + AAC 연동 + 커뮤니티</td></tr>
+      <tr><td><strong>꿈드림</strong></td><td>🇰🇷</td><td>공공 서비스</td><td>지적장애 특화 아님, 기록 없음</td><td>지적장애 특화 + IEP/ITP 전용</td></tr>
+      <tr><td><strong>복지로</strong></td><td>🇰🇷</td><td>공공 복지 포털</td><td>개인화 없음, UI 복잡, 기록 불가</td><td>AI 개인화 + 기록 통합 + Freemium</td></tr>
+      <tr><td><strong>하나 돌봄</strong></td><td>🇰🇷</td><td>금융·복지 연계</td><td>금융사 종속, 독립성 낮음</td><td>금융 중립 + 오픈 생태계</td></tr>
+    </table>
+  </div>
+  <div style="margin-top:20px">
+    <span class="pill pill-green">전 스펙트럼 지원</span>
+    <span class="pill">AAC API 연동</span>
+    <span class="pill pill-accent">국내 복지 DB 선점</span>
+    <span class="pill pill-purple">당사자 자기결정권</span>
+    <span class="pill pill-green">Freemium 접근성</span>
+  </div>
+</div>
+
+<!-- SLIDE 10: Section 3 -->
+<div class="slide layout-section" data-slide="10" style="background:linear-gradient(135deg,#4C1D95,#6D28D9)">
+  <div class="section-num">03</div>
+  <div class="section-label">User Personas</div>
+  <div class="section-title">6대 페르소나</div>
+  <div class="section-desc">v2.0 — 중증 당사자, 활동지원사, 일반교사 신규 추가</div>
+</div>
+
+<!-- SLIDE 11: Persona 1 — 민준 -->
+<div class="slide layout-content" data-slide="11">
+  <div class="slide-header" style="margin-bottom:16px">
+    <div class="slide-tag">Persona 1 / 6</div>
+    <div class="slide-title">경도 지적장애 당사자 — "민준" (22세)</div>
+  </div>
+  <div class="persona">
+    <div class="persona-left">
+      <div class="persona-avatar">👦</div>
+      <div class="persona-name">민준</div>
+      <div class="persona-age">22세 · 경도 지적장애</div>
+      <div class="persona-badge">🎓 특수학교 졸업</div>
+      <div class="persona-badge">📱 유튜브·음악 앱 익숙</div>
+      <div class="persona-badge">🏋️ 복지관 직업훈련 대기</div>
+    </div>
+    <div class="persona-right">
+      <div class="persona-block">
+        <h4>Goals (목표)</h4>
+        <ul>
+          <li>오늘 기분을 기록하고 좋아하는 요리 프로그램 신청하고 싶다</li>
+          <li>"내가 스스로 할 수 있다"는 성취감</li>
+          <li>친구들과 같은 프로그램 참여</li>
+        </ul>
+      </div>
+      <div class="persona-block">
+        <h4>접근성 요구사항</h4>
+        <ul>
+          <li>Simple UI 모드 — 대형 아이콘, 이모지, 2단계 메뉴 이하</li>
+          <li>음성 안내 + VoiceOver/TalkBack 지원</li>
+          <li>실수 방지: Undo 강조, 확인 다이얼로그</li>
+        </ul>
+      </div>
+      <div class="persona-block">
+        <h4>권한 & 개인정보</h4>
+        <ul>
+          <li>18세 이상 → 자신의 일지는 <strong>비공개 기본값</strong></li>
+          <li>보호자와 공유 여부 직접 선택 가능</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 12: Persona 2 — 현서 -->
+<div class="slide layout-content" data-slide="12">
+  <div class="slide-header" style="margin-bottom:16px">
+    <div class="slide-tag">Persona 2 / 6 — NEW ★</div>
+    <div class="slide-title">중증 지적장애 당사자 — "현서" (15세)</div>
+  </div>
+  <div class="persona">
+    <div class="persona-left" style="background:linear-gradient(180deg,#7C3AED,#5B21B6)">
+      <div class="persona-avatar">🧒</div>
+      <div class="persona-name">현서</div>
+      <div class="persona-age">15세 · 중증 지적장애</div>
+      <div class="persona-badge">🔇 비언어적 의사소통</div>
+      <div class="persona-badge">🏫 특수학교 재학</div>
+      <div class="persona-badge">🎵 음악·촉감 자극 선호</div>
+    </div>
+    <div class="persona-right">
+      <div class="persona-block">
+        <h4>Goals (지원 하에)</h4>
+        <ul>
+          <li>오늘 좋았던 것과 싫었던 것을 표현하고 싶다</li>
+          <li>정기적인 기분 변화를 보호자·지원자가 파악하길 원한다</li>
+          <li>내 감정이 무시되지 않고 기록되어 지원에 반영</li>
+        </ul>
+      </div>
+      <div class="persona-block">
+        <h4>AAC 접근성 요구사항</h4>
+        <ul>
+          <li>AAC 앱(Snap Core First, Grid3) API 연동 또는 Open Symbols 상징 보드</li>
+          <li>그림 상징 + 색상 코드 + 진동 피드백 조합</li>
+          <li>지원자와 함께 사용하는 <strong>Co-use 모드</strong></li>
+        </ul>
+      </div>
+      <div class="persona-block">
+        <h4>권한 구조</h4>
+        <ul>
+          <li>보호자(법적 후견인)가 모든 기록 관리</li>
+          <li>당사자는 <strong>기분/활동 선택만 가능</strong> (입력 전용)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 13: Persona 3 — 김미영 -->
+<div class="slide layout-content" data-slide="13">
+  <div class="slide-header" style="margin-bottom:16px">
+    <div class="slide-tag">Persona 3 / 6</div>
+    <div class="slide-title">보호자(부모) — "김미영" (52세)</div>
+  </div>
+  <div class="persona">
+    <div class="persona-left" style="background:linear-gradient(180deg,#B45309,#92400E)">
+      <div class="persona-avatar">👩</div>
+      <div class="persona-name">김미영</div>
+      <div class="persona-age">52세 · 22년 주 돌봄자</div>
+      <div class="persona-badge">😔 체력·정서 소진 호소</div>
+      <div class="persona-badge">📱 카카오·유튜브 수준</div>
+      <div class="persona-badge">👥 지역 장애인부모회</div>
+    </div>
+    <div class="persona-right">
+      <div class="persona-block">
+        <h4>Pain Point 우선순위</h4>
+        <ul>
+          <li>① 복약 관리 및 알림 — 매일 반복 부담</li>
+          <li>② 복지 급여 자동 안내 — 놓쳤을 때 피해 큼</li>
+          <li>③ 기관-보호자 소통 채널 통합</li>
+        </ul>
+      </div>
+      <div class="persona-block">
+        <h4>JTBD (When · I want to · So I can)</h4>
+        <ul>
+          <li>병원·학교에 자녀 정보를 제출해야 할 때</li>
+          <li>전체 이력을 즉시 꺼내서 공유하고 싶다</li>
+          <li>반복 설명 없이 새 전문가와 신뢰 관계 형성</li>
+        </ul>
+      </div>
+      <div class="persona-block">
+        <h4>권한 모델</h4>
+        <ul>
+          <li>전체 관리자 권한 · 카테고리별 전문가 공유 설정</li>
+          <li><strong>사전 제승인</strong>: 자신의 사망·장기 입원 대비 지정 제승인자 설정</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 14: Persona 4 — 이수진 -->
+<div class="slide layout-content" data-slide="14">
+  <div class="slide-header" style="margin-bottom:16px">
+    <div class="slide-tag">Persona 4 / 6</div>
+    <div class="slide-title">전문가(사회복지사) — "이수진" (34세)</div>
+  </div>
+  <div class="persona">
+    <div class="persona-left" style="background:linear-gradient(180deg,#065F46,#064E3B)">
+      <div class="persona-avatar">👩‍💼</div>
+      <div class="persona-name">이수진</div>
+      <div class="persona-age">34세 · 사회복지사</div>
+      <div class="persona-badge">📋 담당 케이스 12명</div>
+      <div class="persona-badge">📊 엑셀·카카오·HWP 분리</div>
+      <div class="persona-badge">🏥 기관 보고서 병행</div>
+    </div>
+    <div class="persona-right">
+      <div class="persona-block">
+        <h4>현재 Pain</h4>
+        <ul>
+          <li>기록은 엑셀, 소통은 카카오톡, 보고는 HWP — 모두 분리됨</li>
+          <li>IEP 공동 작성 → 역할별 섹션 분리 관리 필요</li>
+        </ul>
+      </div>
+      <div class="persona-block">
+        <h4>IEP 공동 작성 역할</h4>
+        <ul>
+          <li>사회성·자립 영역 목표 입력</li>
+          <li>생활 기술 평가 기록</li>
+          <li>기관 보고서 자동 출력</li>
+        </ul>
+      </div>
+      <div class="persona-block">
+        <h4>열람 권한</h4>
+        <ul>
+          <li>보호자가 부여한 카테고리(의료/행동로그/IEP)만 열람</li>
+          <li>열람 시 타임스탬프 자동 기록</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 15: Persona 5 — 박지훈 -->
+<div class="slide layout-content" data-slide="15">
+  <div class="slide-header" style="margin-bottom:16px">
+    <div class="slide-tag">Persona 5 / 6 — NEW ★</div>
+    <div class="slide-title">활동지원사 — "박지훈" (28세)</div>
+  </div>
+  <div class="persona">
+    <div class="persona-left" style="background:linear-gradient(180deg,#1E40AF,#1D4ED8)">
+      <div class="persona-avatar">👨‍🦺</div>
+      <div class="persona-name">박지훈</div>
+      <div class="persona-age">28세 · 활동지원사</div>
+      <div class="persona-badge">👥 담당 당사자 3명</div>
+      <div class="persona-badge">🔄 평균 6개월~1년 교체</div>
+      <div class="persona-badge">📱 현장 모바일 전용</div>
+    </div>
+    <div class="persona-right">
+      <div class="persona-block">
+        <h4>핵심 Goals</h4>
+        <ul>
+          <li>오늘 동행 중 특이 행동을 <strong>30초 안에</strong> 기록하고 싶다</li>
+          <li>교체 시 당사자 정보를 빠르게 파악 (QR 응급카드)</li>
+          <li>내 기록이 실제 지원팀에 활용된다는 신뢰</li>
+        </ul>
+      </div>
+      <div class="persona-block">
+        <h4>접근성 요구사항</h4>
+        <ul>
+          <li>현장 기록 전용 간소화 UI (1탭 행동로그 입력)</li>
+          <li><strong>오프라인 저장 필수</strong> — 와이파이 없는 현장 다수</li>
+        </ul>
+      </div>
+      <div class="persona-block">
+        <h4>권한 구조</h4>
+        <ul>
+          <li>보호자 부여 기간 동안 행동로그 입력 전용</li>
+          <li>의료·IEP 기록 열람 불가</li>
+          <li>인수인계: QR 응급카드 — 응급 정보만 (Cairn 계정 불필요)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 16: Persona 6 — 오선생 -->
+<div class="slide layout-content" data-slide="16">
+  <div class="slide-header" style="margin-bottom:16px">
+    <div class="slide-tag">Persona 6 / 6 — NEW ★</div>
+    <div class="slide-title">일반교사(통합학급 담임) — "오선생" (38세)</div>
+  </div>
+  <div class="persona">
+    <div class="persona-left" style="background:linear-gradient(180deg,#9D174D,#BE185D)">
+      <div class="persona-avatar">👩‍🏫</div>
+      <div class="persona-name">오선생</div>
+      <div class="persona-age">38세 · 초등 4학년 담임</div>
+      <div class="persona-badge">🏫 통합학급 2명 포함</div>
+      <div class="persona-badge">🤝 특수교사와 협력</div>
+      <div class="persona-badge">📝 중간 전달자 역할</div>
+    </div>
+    <div class="persona-right">
+      <div class="persona-block">
+        <h4>핵심 Goals</h4>
+        <ul>
+          <li>수업 중 지적장애 학생 특이 행동을 간단히 기록</li>
+          <li>특수교사에게 기록이 자동 전달</li>
+          <li>별도 시스템 학습 부담 없이 현재 워크플로에 통합</li>
+        </ul>
+      </div>
+      <div class="persona-block">
+        <h4>기능 범위</h4>
+        <ul>
+          <li>통합학급 관찰 일지 전용 뷰 (IEP 편집 권한 없음)</li>
+          <li>기록 → 특수교사 자동 알림 연동</li>
+          <li>NEIS PDF 내보내기로 학생 기초 정보 가져오기</li>
+        </ul>
+      </div>
+      <div class="persona-block">
+        <h4>권한 경계</h4>
+        <ul>
+          <li>통합학급 관찰 일지만 열람·작성 가능</li>
+          <li>의료·전체 IEP·행동로그(ABC) 접근 불가</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 17: Section 4 -->
+<div class="slide layout-section" data-slide="17" style="background:linear-gradient(135deg,#7C2D12,#C2410C)">
+  <div class="section-num">04</div>
+  <div class="section-label">Product Strategy</div>
+  <div class="section-title">제품 전략</div>
+  <div class="section-desc">JTBD · Lean Canvas · Beachhead · GTM · Growth Loops</div>
+</div>
+
+<!-- SLIDE 18: JTBD -->
+<div class="slide layout-content" data-slide="18">
+  <div class="slide-header">
+    <div class="slide-tag">JTBD 6-Part Framework</div>
+    <div class="slide-title">Jobs-to-be-Done — 3가지 핵심 JTBD</div>
+  </div>
+  <div class="card-grid card-grid-3" style="gap:16px">
+    <div class="card" style="border-top:4px solid var(--accent)">
+      <span class="icon-sm">👩 보호자 JTBD</span>
+      <div style="font-size:12px;color:var(--gray);margin-bottom:10px">김미영 (52세)</div>
+      <div style="font-size:13px;line-height:1.7;color:var(--dark)">
+        <strong>When</strong> 병원·학교에 자녀 정보 제출 시<br>
+        <strong>I want to</strong> 전체 이력을 즉시 공유<br>
+        <strong>So I can</strong> 반복 설명 없이 신뢰 형성<br>
+        <strong>But</strong> 기록이 수십 파일에 분산<br>
+        <strong>Feel</strong> 무력하고 불안함<br>
+        <strong>Core</strong> 어느 기관이든 최선의 지원 확신
+      </div>
+    </div>
+    <div class="card" style="border-top:4px solid var(--primary)">
+      <span class="icon-sm">👦 경도 당사자 JTBD</span>
+      <div style="font-size:12px;color:var(--gray);margin-bottom:10px">민준 (22세)</div>
+      <div style="font-size:13px;line-height:1.7;color:var(--dark)">
+        <strong>When</strong> 하루를 마치고 표현하고 싶을 때<br>
+        <strong>I want to</strong> 기분·활동을 쉽게 기록<br>
+        <strong>So I can</strong> 좋아하는 것을 나눌 수 있다<br>
+        <strong>But</strong> 글쓰기 어렵고 앱이 복잡<br>
+        <strong>Core</strong> "나도 내 이야기 할 수 있다" 자기효능감
+      </div>
+    </div>
+    <div class="card" style="border-top:4px solid var(--purple)">
+      <span class="icon-sm">🧒 중증 당사자 JTBD <span class="new-badge">NEW</span></span>
+      <div style="font-size:12px;color:var(--gray);margin-bottom:10px">현서 (15세)</div>
+      <div style="font-size:13px;line-height:1.7;color:var(--dark)">
+        <strong>When</strong> 활동지원사·교사와 함께 있을 때<br>
+        <strong>I want to</strong> 그림 상징으로 기분 전달<br>
+        <strong>So I can</strong> 감정이 기록되어 지원에 반영<br>
+        <strong>But</strong> 말로 표현 어렵고 맞는 앱 없음<br>
+        <strong>Core</strong> 내 신호가 주변에 이해받는 경험
+      </div>
+    </div>
+  </div>
+  <div class="highlight" style="margin-top:20px">
+    <p>🎯 전체 가치 제안: <strong>"경도부터 중증까지 전체 지적장애 스펙트럼의 전 생애주기 기록을 하나로 이어, AI로 복지·교육·사회 자원을 연결하고, 커뮤니티로 돌봄의 고립을 해소하는 디지털 돌봄 생태계"</strong></p>
+  </div>
+</div>
+
+<!-- SLIDE 19: Lean Canvas -->
+<div class="slide layout-content" data-slide="19">
+  <div class="slide-header" style="margin-bottom:16px">
+    <div class="slide-tag">Lean Canvas v2.0</div>
+    <div class="slide-title">Lean Canvas</div>
+  </div>
+  <div class="lc-grid">
+    <div class="lc-cell">
+      <h4>Problem</h4>
+      <ul>
+        <li>생애주기 기록 분산·단절</li>
+        <li>복지 자원 정보 비대칭</li>
+        <li>보호자 일상 돌봄 소진</li>
+        <li>중증 당사자 표현 도구 부재</li>
+        <li>성인 자기결정권 미보장</li>
+      </ul>
+    </div>
+    <div class="lc-cell lc-uvp">
+      <h4>Unique Value Proposition</h4>
+      <p>전체 스펙트럼 연속 기록 + AAC 연동 + AI 맞춤 복지 매칭 + 카테고리별 자기결정<br><br><strong>— 국내 유일 —</strong></p>
+    </div>
+    <div class="lc-cell">
+      <h4>Solution</h4>
+      <ul>
+        <li>통합 Life-Log</li>
+        <li>AAC API 연동</li>
+        <li>AI 매칭 엔진 (하이브리드 DB)</li>
+        <li>Community Hub</li>
+        <li>권한 위임 시스템</li>
+      </ul>
+    </div>
+    <div class="lc-cell">
+      <h4>Customer Segments</h4>
+      <p><strong>주요:</strong> 지적장애 보호자(부모)<br><strong>부수:</strong> 당사자(전 스펙트럼), 전문가, 기관 운영자, 활동지원사</p>
+    </div>
+    <div class="lc-cell">
+      <h4>Channels</h4>
+      <ul>
+        <li>장애인부모회 네트워크</li>
+        <li>특수교사 커뮤니티</li>
+        <li>복지관 파트너십</li>
+        <li>SNS · 앱스토어 ASO</li>
+        <li>AAC 치료사 네트워크</li>
+      </ul>
+    </div>
+    <div class="lc-cell lc-metrics">
+      <h4>Key Metrics</h4>
+      <p>WAU · 보호자 기록 입력 시간 · 복지 매칭 전환율 · D7/D30 리텐션 · 당사자 직접 사용률 · 활동지원사 행동로그 건수</p>
+    </div>
+    <div class="lc-cell">
+      <h4>Revenue Streams</h4>
+      <p>Freemium: 무료(50건) / 유료(₩9,900/월)<br>기관 SaaS: ₩50,000/월<br>공익 보조금 (초기)</p>
+    </div>
+    <div class="lc-cell">
+      <h4>Cost Structure</h4>
+      <p>개발 인건비 · Flutter/클라우드 · 법무·컴플라이언스 · AAC API 계약 · 복지 DB 운영</p>
+    </div>
+    <div class="lc-cell lc-impact">
+      <h4>Unfair Advantage</h4>
+      <p>PwD-Inclusive 설계 · 국내 복지 DB 선점 · AAC 생태계 연결 · 커뮤니티 네트워크</p>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 20: Beachhead + GTM -->
+<div class="slide layout-content" data-slide="20">
+  <div class="slide-header">
+    <div class="slide-tag">Beachhead (Geoffrey Moore) + GTM</div>
+    <div class="slide-title">초기 시장 집중 전략</div>
+  </div>
+  <div class="highlight">
+    <p>🎯 Beachhead: <strong>"학령기(7~18세) 지적장애 자녀를 둔 30~50대 보호자 — IEP 진행 중, 수도권 거주"</strong></p>
+  </div>
+  <div class="two-col" style="margin-top:20px;gap:20px">
+    <div>
+      <h3 style="font-size:16px;font-weight:700;color:var(--dark);margin-bottom:14px">확장 경로</h3>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div class="card" style="border-left:4px solid var(--primary);border-radius:10px;padding:14px">
+          <strong style="color:var(--primary);font-size:13px">Phase 1</strong>
+          <p style="font-size:13px;margin-top:4px">학령기 지적장애 보호자 (수도권)</p>
+        </div>
+        <div style="text-align:center;color:var(--gray);font-size:20px">↓</div>
+        <div class="card" style="border-left:4px solid var(--secondary);border-radius:10px;padding:14px">
+          <strong style="color:var(--secondary);font-size:13px">Phase 2</strong>
+          <p style="font-size:13px;margin-top:4px">영유아 초기 진단 + 성인 전환기 + 활동지원사 온보딩</p>
+        </div>
+        <div style="text-align:center;color:var(--gray);font-size:20px">↓</div>
+        <div class="card" style="border-left:4px solid var(--accent);border-radius:10px;padding:14px">
+          <strong style="color:var(--accent);font-size:13px">Phase 3</strong>
+          <p style="font-size:13px;margin-top:4px">발달장애 전체(자폐 포함) + 지방 확산 + AAC 생태계</p>
+        </div>
+        <div style="text-align:center;color:var(--gray);font-size:20px">↓</div>
+        <div class="card" style="border-left:4px solid var(--purple);border-radius:10px;padding:14px">
+          <strong style="color:var(--purple);font-size:13px">Phase 4</strong>
+          <p style="font-size:13px;margin-top:4px">복지 기관 SaaS + 정부 연계 API + 교육부 파트너십</p>
+        </div>
+      </div>
+    </div>
+    <div>
+      <h3 style="font-size:16px;font-weight:700;color:var(--dark);margin-bottom:14px">GTM 초기 전술 (0~6개월)</h3>
+      <div class="table-wrap">
+        <table>
+          <tr><th>채널</th><th>목표</th></tr>
+          <tr><td>특수학교 3~5개교 파일럿</td><td>초기 사용자 300명</td></tr>
+          <tr><td>장애인부모 유튜버 협업</td><td>인지도·신뢰 구축</td></tr>
+          <tr><td>복지관 오프라인 강연</td><td>직접 온보딩 50명/회</td></tr>
+          <tr><td>특수교사 네트워크</td><td>전문가 유입 → 보호자 추천</td></tr>
+          <tr><td>AAC 치료사 네트워크</td><td>중증 가족 세그먼트 진입</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 21: Growth Loops -->
+<div class="slide layout-dark" data-slide="21">
+  <div class="slide-header">
+    <div class="slide-tag" style="color:var(--accent)">Growth Loops</div>
+    <div class="slide-title" style="color:white">성장 루프 설계</div>
+  </div>
+  <div class="two-col" style="gap:24px;margin-top:10px">
+    <div class="card-dark" style="border-radius:16px;padding:28px">
+      <h3 style="color:var(--accent);font-size:18px;margin-bottom:16px">🔄 Viral Loop</h3>
+      <div style="font-size:14px;color:rgba(255,255,255,0.85);line-height:2">
+        보호자 A 사용<br>
+        → 자조모임 개설·초대<br>
+        → 보호자 B 가입<br>
+        → 전문가 C 초대<br>
+        → 기관 SaaS 구독<br>
+        → 기관이 활동지원사 앱 안내<br>
+        → 활동지원사가 다른 당사자 가족 추천<br>
+        <strong style="color:var(--accent)">↩ 새 보호자 유입</strong>
+      </div>
+    </div>
+    <div class="card-dark" style="border-radius:16px;padding:28px">
+      <h3 style="color:var(--secondary);font-size:18px;margin-bottom:16px">🔄 AAC Loop <span class="new-badge">NEW</span></h3>
+      <div style="font-size:14px;color:rgba(255,255,255,0.85);line-height:2">
+        중증 당사자 활동지원사 사용<br>
+        → AAC 앱(Snap Core First 등) 연동 확인<br>
+        → AAC 치료사 추천<br>
+        → 치료사가 다른 중증 가족 소개<br>
+        <strong style="color:var(--secondary)">↩ 중증 세그먼트 확장</strong>
+      </div>
+      <div style="margin-top:20px;padding:14px;background:rgba(255,255,255,0.08);border-radius:10px">
+        <p style="font-size:13px;color:rgba(255,255,255,0.7)">💡 AAC 생태계 연결이 중증 가족 진입 장벽을 낮추고, 경쟁사가 복제하기 어려운 커뮤니티 해자(Moat)를 형성한다</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 22: Section 5 -->
+<div class="slide layout-section" data-slide="22" style="background:linear-gradient(135deg,#1E3A5F,#2563EB)">
+  <div class="section-num">05</div>
+  <div class="section-label">Core Features</div>
+  <div class="section-title">핵심 기능 요구사항</div>
+  <div class="section-desc">Life-Log · AAC · IEP · AI 매칭 · 커뮤니티 · QR 응급카드</div>
+</div>
+
+<!-- SLIDE 23: Life-Log -->
+<div class="slide layout-content" data-slide="23">
+  <div class="slide-header">
+    <div class="slide-tag">FR-01</div>
+    <div class="slide-title">통합 Life-Log — 생애주기 연속 기록</div>
+  </div>
+  <div class="table-wrap" style="margin-bottom:20px">
+    <table>
+      <tr><th>기능</th><th>상세</th><th>우선순위</th></tr>
+      <tr><td><strong>생애주기 연속 기록</strong></td><td>영유아→학령기→성인 전환→성인기 Append-Only</td><td><span class="p0">P0</span></td></tr>
+      <tr><td><strong>멀티미디어 입력</strong></td><td>텍스트·사진·영상(5분)·음성</td><td><span class="p0">P0</span></td></tr>
+      <tr><td><strong>오프라인 모드</strong></td><td>행동로그·복약체크·기분기록 로컬 저장 후 동기화</td><td><span class="p0">P0</span></td></tr>
+      <tr><td><strong>QR 응급카드</strong></td><td>혈액형·알레르기·응급연락처 즉시 조회 (계정 없이)</td><td><span class="p0">P0</span></td></tr>
+      <tr><td><strong>PDF 내보내기</strong></td><td>기관 제출용, 병원 공유용</td><td><span class="p0">P0</span></td></tr>
+      <tr><td><strong>NEIS PDF 가져오기</strong></td><td>NEIS 출력 PDF에서 학생 기본 정보 파싱·입력 보조</td><td><span class="p1">P1</span></td></tr>
+      <tr><td><strong>사전 제승인 설정</strong></td><td>보호자 사망 대비 제승인자 지정 및 자동 이전</td><td><span class="p1">P1</span></td></tr>
+    </table>
+  </div>
+  <div class="card-grid card-grid-3">
+    <div class="card" style="border-top:4px solid var(--primary)">
+      <span class="icon-sm">📱</span>
+      <h3>오프라인 우선</h3>
+      <p>현장 활동지원사·보호자 — 네트워크 없이도 핵심 기록 입력</p>
+    </div>
+    <div class="card" style="border-top:4px solid var(--secondary)">
+      <span class="icon-sm">🔗</span>
+      <h3>QR 응급카드</h3>
+      <p>계정 없이 QR 스캔 → 3초 내 응급 정보 조회. 활동지원사 교체 시 즉시 활용</p>
+    </div>
+    <div class="card" style="border-top:4px solid var(--accent)">
+      <span class="icon-sm">🔒</span>
+      <h3>사전 제승인</h3>
+      <p>보호자 사망·장기 입원 대비. 법무 검토 필수 항목 (OQ-08)</p>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 24: AAC -->
+<div class="slide layout-content" data-slide="24">
+  <div class="slide-header">
+    <div class="slide-tag">FR-02 — NEW ★</div>
+    <div class="slide-title">AAC 연동 — Simple UI v2 (중증 당사자 지원)</div>
+  </div>
+  <div class="two-col" style="gap:24px">
+    <div>
+      <div class="table-wrap" style="margin-bottom:20px">
+        <table>
+          <tr><th>기능</th><th>상세</th><th>우선순위</th></tr>
+          <tr><td><strong>AAC API 연동</strong></td><td>Open Symbols 기반 그림 상징 보드 내장<br>Snap Core First·Grid3 딥링크</td><td><span class="p1">P1</span></td></tr>
+          <tr><td><strong>Co-use 모드</strong></td><td>지원자와 함께 사용하는 협력 입력 모드</td><td><span class="p1">P1</span></td></tr>
+          <tr><td><strong>상징 커스터마이징</strong></td><td>당사자 선호 상징 추가·재배열</td><td><span class="p2">P2</span></td></tr>
+        </table>
+      </div>
+      <div class="card" style="border-left:4px solid var(--purple)">
+        <h3>연동 전략</h3>
+        <p style="font-size:13px;line-height:1.7">① <strong>Open Symbols (오픈소스)</strong> — 즉시 내장 가능, 무료<br>② <strong>Snap Core First / Grid3</strong> — 딥링크 연동, 계약 필요 (OQ-10)<br>③ 폴백: 계약 실패 시 Open Symbols만으로 MVP 가능</p>
+      </div>
+    </div>
+    <div>
+      <div class="card" style="background:linear-gradient(135deg,#F3E8FF,#EDE9FE);border:2px solid var(--purple);padding:24px">
+        <h3 style="color:var(--purple)">Co-use 모드 시나리오</h3>
+        <div style="font-size:13px;line-height:2;margin-top:10px">
+          <div>① 활동지원사가 기기 켜줌</div>
+          <div>② 현서(당사자)가 그림 상징 선택</div>
+          <div>③ 지원사가 "맞아요?" 확인</div>
+          <div>④ 저장 → 보호자·특수교사 자동 공유</div>
+        </div>
+      </div>
+      <div class="card" style="margin-top:16px;border-left:4px solid var(--secondary)">
+        <h3>접근성 테스트 기준</h3>
+        <p style="font-size:13px">AAC 상징 보드 → 그림 선택 → 저장 <strong>2탭 이내</strong><br>WCAG 2.1 AA 명암비 4.5:1 이상<br>진동 피드백 + 색상 코드 조합</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 25: IEP/ITP -->
+<div class="slide layout-content" data-slide="25">
+  <div class="slide-header">
+    <div class="slide-tag">FR-03</div>
+    <div class="slide-title">IEP·ITP 공동 작성 시스템</div>
+  </div>
+  <div class="two-col" style="gap:24px">
+    <div class="table-wrap">
+      <table>
+        <tr><th>역할</th><th>편집 가능 섹션</th></tr>
+        <tr><td><strong>특수교사</strong></td><td>교육 목표, 성취 기준, 평가 방법, 전환 계획</td></tr>
+        <tr><td><strong>사회복지사</strong></td><td>자립 기술, 지역사회 참여, 전환 지원</td></tr>
+        <tr><td><strong>치료사</strong></td><td>치료 영역별 현행 수준 및 목표</td></tr>
+        <tr><td><strong>보호자</strong></td><td>가정 관찰 내용, 우선 지원 요청</td></tr>
+        <tr><td><strong>일반교사</strong></td><td>통합학급 관찰 일지 (IEP 목표 편집 불가)</td></tr>
+      </table>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div class="card" style="border-top:4px solid var(--primary)">
+        <h3>현재 문제</h3>
+        <p>엑셀 + 카카오톡 + HWP 분리 운영 → 정보 불일치, 버전 혼선, 중복 작업</p>
+      </div>
+      <div class="card" style="border-top:4px solid var(--secondary)">
+        <h3>Cairn 해결</h3>
+        <p>역할별 편집 섹션 분리 + 실시간 동기화 + 보호자 승인 후 잠금 + 기관 보고서 자동 출력</p>
+      </div>
+      <div class="card" style="border-top:4px solid var(--accent)">
+        <h3>NEIS 연계</h3>
+        <p>단기: NEIS PDF 가져오기 지원<br>장기: 교육부 MOU 추진 (OQ-12)</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 26: AI Matching -->
+<div class="slide layout-content" data-slide="26">
+  <div class="slide-header">
+    <div class="slide-tag">FR-04</div>
+    <div class="slide-title">AI 복지 매칭 엔진 — 하이브리드 DB</div>
+  </div>
+  <div class="card-grid card-grid-4" style="margin-bottom:20px">
+    <div class="card-primary">
+      <span class="icon-sm">🏛️</span>
+      <h3>공공 API</h3>
+      <p>복지로 API · 지자체 코드로아 API 주기적 동기화</p>
+    </div>
+    <div class="card-green">
+      <span class="icon-sm">🏢</span>
+      <h3>기관 UGC</h3>
+      <p>기관 운영자 직접 등록 → 운영팀 승인 후 게시</p>
+    </div>
+    <div class="card-accent">
+      <span class="icon-sm">🤖</span>
+      <h3>AI 매칭</h3>
+      <p>당사자 프로파일(DABS·IEP·선호) × 복지 DB 매칭</p>
+    </div>
+    <div class="card" style="border-top:4px solid var(--purple)">
+      <span class="icon-sm">🔔</span>
+      <h3>신청 알림</h3>
+      <p>연간 급여 신청 기간 캘린더 자동 등록·알림</p>
+    </div>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <tr><th>기능</th><th>무료 (Freemium)</th><th>유료 (₩9,900/월)</th></tr>
+      <tr><td>AI 복지 매칭</td><td>기본 5개 추천</td><td>완전 개인화 + 상세 로드맵</td></tr>
+      <tr><td>패턴 분석 알림</td><td>없음</td><td>포함 (행동 이상·복약 패턴)</td></tr>
+    </table>
+  </div>
+  <div style="margin-top:16px">
+    <div class="highlight-green highlight">
+      <p>🔑 핵심 기술 과제: 룰 기반 폴백 + 추천 근거 투명 공개 + 피드백 루프 → AI 추천 품질 확보</p>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 27: Community Hub -->
+<div class="slide layout-content" data-slide="27">
+  <div class="slide-header">
+    <div class="slide-tag">FR-05</div>
+    <div class="slide-title">커뮤니티 허브 — 돌봄의 고립 해소</div>
+  </div>
+  <div class="card-grid card-grid-3" style="margin-bottom:20px">
+    <div class="card" style="border-top:4px solid var(--primary)">
+      <span class="icon">👥</span>
+      <h3>자조모임 플랫폼</h3>
+      <p>지역·연령·장애 유형별 모임 개설, 초대, 온라인 모임 지원</p>
+    </div>
+    <div class="card" style="border-top:4px solid var(--secondary)">
+      <span class="icon">🎓</span>
+      <h3>VOD 교육</h3>
+      <p>복지 제도 설명, 행동 지원 기술, 진로 탐색 콘텐츠</p>
+    </div>
+    <div class="card" style="border-top:4px solid var(--accent)">
+      <span class="icon">🤝</span>
+      <h3>선배 보호자 멘토링</h3>
+      <p>같은 경험을 가진 선배 부모와 1:1 연결, 정보 공유</p>
+    </div>
+  </div>
+  <div class="two-col" style="gap:20px">
+    <div class="card" style="border-left:4px solid var(--primary)">
+      <h3>Freemium 구분</h3>
+      <p style="font-size:13px">무료: 읽기만 가능<br>유료: 모임 개설·참여, 멘토링 신청</p>
+    </div>
+    <div class="card" style="border-left:4px solid var(--danger)">
+      <h3>Pre-Mortem: 기관 참여 저조</h3>
+      <p style="font-size:13px">예방: 파일럿 3개소 선 확보 + 무료 구독 6개월 제공 + 관리자 온보딩 전담팀</p>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 28: QR Emergency -->
+<div class="slide layout-split" data-slide="28">
+  <div class="split-left">
+    <div class="slide-tag">FR-06</div>
+    <div class="slide-title" style="font-size:32px;margin-bottom:20px">QR 응급카드<br>& 활동지원사 지원</div>
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div class="opp-item">
+        <div class="opp-num">1</div>
+        <div class="opp-content">
+          <h4>QR 응급카드 생성</h4>
+          <p>혈액형·알레르기·응급연락처·복약 중 약물 — 계정 없이 스캔 가능</p>
+        </div>
+      </div>
+      <div class="opp-item" style="border-left-color:var(--secondary)">
+        <div class="opp-num" style="background:var(--secondary)">2</div>
+        <div class="opp-content">
+          <h4>활동지원사 30초 기록</h4>
+          <p>현장 간소화 UI → 사진+텍스트 행동로그 30초 내 입력 + 오프라인 저장</p>
+        </div>
+      </div>
+      <div class="opp-item" style="border-left-color:var(--accent)">
+        <div class="opp-num" style="background:var(--accent);color:var(--dark)">3</div>
+        <div class="opp-content">
+          <h4>인수인계 QR</h4>
+          <p>교체 시 QR 스캔만으로 응급 정보 확인 — Cairn 계정 없이도 가능</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="split-right" style="background:var(--dark);justify-content:center;align-items:center">
+    <div style="text-align:center;color:white">
+      <div style="font-size:80px;margin-bottom:20px">📱</div>
+      <div style="font-size:18px;font-weight:700;margin-bottom:10px">QR 응급카드</div>
+      <div style="background:rgba(255,255,255,0.1);border-radius:16px;padding:20px;width:220px;margin:0 auto;text-align:left">
+        <div style="font-size:13px;line-height:2;color:rgba(255,255,255,0.85)">
+          👦 민준 (22세)<br>
+          🩸 혈액형: B형<br>
+          ⚠️ 알레르기: 페니실린<br>
+          💊 복약: 리스페리돈 1mg<br>
+          📞 응급연락처: 010-XXXX<br>
+          🏥 주치의: 서울 × 의원
+        </div>
+      </div>
+      <div style="margin-top:16px;font-size:13px;color:rgba(255,255,255,0.5)">계정 없이 3초 내 조회</div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 29: Offline + Test Scenarios -->
+<div class="slide layout-content" data-slide="29">
+  <div class="slide-header">
+    <div class="slide-tag">핵심 테스트 시나리오</div>
+    <div class="slide-title">9대 사용자 여정 테스트</div>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <tr><th>ID</th><th>사용자</th><th>시나리오</th><th>성공 기준</th></tr>
+      <tr><td>TS-01</td><td>신규 보호자</td><td>회원가입 → 자녀 프로파일 → 병력 입력 → PDF 내보내기</td><td>15분 이내, 오류 없음</td></tr>
+      <tr><td>TS-04</td><td>경도 당사자</td><td>Simple UI → 이모지 기분 선택 → 음성 메모 → 저장</td><td>3탭 이내, 음성 인식 90%+</td></tr>
+      <tr><td>TS-05</td><td><strong>중증 당사자</strong></td><td>AAC 상징 보드 → 그림 선택 → 저장 → 지원자 확인</td><td>2탭 이내, Co-use 정상 동작</td></tr>
+      <tr><td>TS-06</td><td>전문가</td><td>권한 수락 → IEP 공동 편집 → 보호자 공유</td><td>열람 로그 자동 기록</td></tr>
+      <tr><td>TS-07</td><td><strong>활동지원사</strong></td><td>현장 행동 로그 입력 → 오프라인 저장 → 동기화</td><td>30초 이내 입력 완료</td></tr>
+      <tr><td>TS-08</td><td><strong>일반교사</strong></td><td>통합학급 관찰 일지 입력 → 특수교사 자동 알림</td><td>5분 이내 완료</td></tr>
+      <tr><td>TS-09</td><td>보호자</td><td>QR 응급카드 생성 → 비계정 QR 스캔 → 응급 정보 확인</td><td>계정 없이 3초 내 조회</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- SLIDE 30: Section 6 -->
+<div class="slide layout-section" data-slide="30" style="background:linear-gradient(135deg,#1F2937,#374151)">
+  <div class="section-num">06</div>
+  <div class="section-label">Model Design</div>
+  <div class="section-title">권한 · 수익 · 프라이버시 모델</div>
+  <div class="section-desc">카테고리별 권한 위임 + Freemium + 연령별 프라이버시 차등</div>
+</div>
+
+<!-- SLIDE 31: Permission Model -->
+<div class="slide layout-content" data-slide="31">
+  <div class="slide-header">
+    <div class="slide-tag">Permission Model v2.0</div>
+    <div class="slide-title">카테고리 단위 권한 체계</div>
+  </div>
+  <div class="table-wrap" style="margin-bottom:20px">
+    <table>
+      <tr><th>카테고리</th><th>보호자</th><th>전문가</th><th>활동지원사</th><th>일반교사</th><th>당사자 (18세+)</th></tr>
+      <tr><td><strong>의료·약물</strong></td><td>전체 관리</td><td>열람(기간 한정)</td><td>응급카드만</td><td>없음</td><td>자신 기록 공개 선택</td></tr>
+      <tr><td><strong>IEP/ITP</strong></td><td>전체 관리</td><td>분업 편집(역할별)</td><td>없음</td><td>관찰일지만</td><td>열람</td></tr>
+      <tr><td><strong>행동로그(ABC)</strong></td><td>전체 관리</td><td>열람</td><td>입력(전용 UI)</td><td>없음</td><td>비공개 기본 (선택 공개)</td></tr>
+      <tr><td><strong>커뮤니티</strong></td><td>전체 관리</td><td>없음</td><td>없음</td><td>없음</td><td>독립 참여</td></tr>
+    </table>
+  </div>
+  <div class="two-col" style="gap:20px">
+    <div class="card" style="border-top:4px solid var(--accent)">
+      <h3>연령별 프라이버시 차등</h3>
+      <table style="font-size:13px;width:100%;border:none">
+        <tr><td style="padding:4px 0;border:none"><strong>18세 미만</strong></td><td style="border:none">→ 보호자 열람 가능 (기본 공개)</td></tr>
+        <tr><td style="padding:4px 0;border:none"><strong>18세 이상</strong></td><td style="border:none">→ 당사자 비공개 (기본 비공개)</td></tr>
+      </table>
+    </div>
+    <div class="card" style="border-top:4px solid var(--danger)">
+      <h3>사전 제승인 (OQ-08)</h3>
+      <p style="font-size:13px">보호자 사망·장기 입원 대비 — 앱 내 '긴급 계획' 섹션에서 1~3인 지정 + 활성화 조건 정의<br><strong>법적 검토 필수</strong></p>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 32: Freemium -->
+<div class="slide layout-content" data-slide="32">
+  <div class="slide-header">
+    <div class="slide-tag">Revenue Model</div>
+    <div class="slide-title">Freemium 기능 경계 & 수익 구조</div>
+  </div>
+  <div class="table-wrap freq-table" style="margin-bottom:20px">
+    <table>
+      <tr><th>기능</th><th style="background:#374151">무료</th><th style="background:var(--secondary)">유료 (₩9,900/월)</th></tr>
+      <tr><td>Life-Log 기록</td><td>최대 50건</td><td>무제한</td></tr>
+      <tr><td>의료 기록</td><td><span class="check">✓</span> 포함</td><td><span class="check">✓</span> 포함</td></tr>
+      <tr><td>복약 알림</td><td><span class="check">✓</span> 포함</td><td><span class="check">✓</span> 포함</td></tr>
+      <tr><td>PDF 내보내기</td><td>월 2회</td><td>무제한</td></tr>
+      <tr><td>AI 복지 매칭</td><td>기본 5개 추천</td><td>완전 개인화 + 상세 로드맵</td></tr>
+      <tr><td>패턴 분석 알림</td><td><span class="cross">✕</span> 없음</td><td><span class="check">✓</span> 포함</td></tr>
+      <tr><td>커뮤니티</td><td>읽기만</td><td>모임 개설·참여</td></tr>
+      <tr><td>권한 위임</td><td>1명</td><td>무제한</td></tr>
+    </table>
+  </div>
+  <div class="card-grid card-grid-3">
+    <div class="card" style="text-align:center;border-top:4px solid var(--primary)">
+      <div style="font-size:24px;font-weight:900;color:var(--primary)">₩9,900</div>
+      <div style="font-size:13px;color:var(--gray);margin-top:4px">개인 유료 / 월</div>
+    </div>
+    <div class="card" style="text-align:center;border-top:4px solid var(--secondary)">
+      <div style="font-size:24px;font-weight:900;color:var(--secondary)">₩50,000</div>
+      <div style="font-size:13px;color:var(--gray);margin-top:4px">기관 SaaS / 월</div>
+    </div>
+    <div class="card" style="text-align:center;border-top:4px solid var(--accent)">
+      <div style="font-size:24px;font-weight:900;color:var(--accent)">OQ-11</div>
+      <div style="font-size:13px;color:var(--gray);margin-top:4px">무료 50건 만료 방식<br>미결 사항</div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 33: Section 7 -->
+<div class="slide layout-section" data-slide="33" style="background:linear-gradient(135deg,#7F1D1D,#DC2626)">
+  <div class="section-num">07</div>
+  <div class="section-label">Risk & Metrics</div>
+  <div class="section-title">리스크 · KPI · 미결 사항</div>
+  <div class="section-desc">Pre-Mortem 8가지 · 성공 지표 9개 · 오픈 퀘스천 12개</div>
+</div>
+
+<!-- SLIDE 34: Pre-Mortem + KPI -->
+<div class="slide layout-content" data-slide="34">
+  <div class="slide-header">
+    <div class="slide-tag">Pre-Mortem</div>
+    <div class="slide-title">실패 시나리오 & 예방 전략</div>
+  </div>
+  <div class="table-wrap" style="margin-bottom:20px">
+    <table>
+      <tr><th>실패 시나리오</th><th>확률</th><th>예방 전략</th></tr>
+      <tr><td><strong>개인정보 사고</strong></td><td>중간</td><td>카테고리별 분리 저장, AES-256, 접근 감사 로그</td></tr>
+      <tr><td><strong>온보딩 이탈</strong></td><td>높음 ⚠️</td><td>3분 이내 첫 기록 경험, 소셜 로그인, 무료 티어</td></tr>
+      <tr><td><strong>AI 추천 품질 낮음</strong></td><td>중간</td><td>룰 기반 폴백, 추천 근거 투명 공개, 피드백 루프</td></tr>
+      <tr><td><strong>기관 참여 저조</strong></td><td>높음 ⚠️</td><td>파일럿 3개소 선 확보, 무료 구독 6개월</td></tr>
+      <tr><td><strong>당사자 직접 사용 낮음</strong></td><td>중간</td><td>AAC 연동, 중증 포함 접근성 테스트 5회+</td></tr>
+      <tr><td><strong>AAC 연동 계약 실패</strong></td><td>낮음</td><td>Open Symbols(오픈소스) 대안 폴백</td></tr>
+      <tr><td><strong>Flutter 전환 일정 지연</strong></td><td>중간</td><td>기술 평가 4주 내 완료 후 확정 (OQ-07)</td></tr>
+      <tr><td><strong>사전 제승인 법적 공백</strong></td><td>중간</td><td>법무 검토 완료 후 기능 출시 (OQ-08)</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- SLIDE 35: KPI + Open Questions -->
+<div class="slide layout-content" data-slide="35">
+  <div class="slide-header">
+    <div class="slide-tag">KPI (6개월 목표)</div>
+    <div class="slide-title">성공 지표 & 12대 미결 사항</div>
+  </div>
+  <div class="kpi-grid" style="margin-bottom:20px">
+    <div class="kpi-card"><div class="kpi-num">1,000</div><div class="kpi-label">WAU (주간 활성 사용자)</div></div>
+    <div class="kpi-card green"><div class="kpi-num" style="color:var(--secondary)">40%</div><div class="kpi-label">D30 리텐션</div></div>
+    <div class="kpi-card accent"><div class="kpi-num" style="color:var(--accent)">-50%</div><div class="kpi-label">보호자 기록 입력 시간</div></div>
+    <div class="kpi-card purple"><div class="kpi-num" style="color:var(--purple)">70%</div><div class="kpi-label">복지 매칭 전환율</div></div>
+    <div class="kpi-card green"><div class="kpi-num" style="color:var(--secondary)">20%</div><div class="kpi-label">당사자 직접 사용률 ★</div></div>
+    <div class="kpi-card accent"><div class="kpi-num" style="color:var(--accent)">500건</div><div class="kpi-label">월 활동지원사 행동로그 ★</div></div>
+  </div>
+  <div class="two-col" style="gap:16px">
+    <div>
+      <h3 style="font-size:14px;font-weight:700;color:var(--danger);margin-bottom:10px">긴급 미결 사항 (즉시 결정 필요)</h3>
+      <div style="font-size:13px;line-height:1.8;color:var(--dark)">
+        <div>🔴 OQ-01 의료정보 법적 동의 절차</div>
+        <div>🔴 OQ-07 Flutter vs React Native 기술 평가 (<strong>4주 내</strong>)</div>
+        <div>🔴 OQ-08 사전 제승인 법적 유효성</div>
+      </div>
+    </div>
+    <div>
+      <h3 style="font-size:14px;font-weight:700;color:var(--accent);margin-bottom:10px">높음 우선순위 미결 사항</h3>
+      <div style="font-size:13px;line-height:1.8;color:var(--dark)">
+        <div>🟡 OQ-02 복지로 API 활용 범위</div>
+        <div>🟡 OQ-04 AI 추천 데이터 동의 절차</div>
+        <div>🟡 OQ-09 기관 UGC 승인 프로세스</div>
+        <div>🟡 OQ-10 AAC API 연동 계약</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 36: Section 8 -->
+<div class="slide layout-section" data-slide="36" style="background:linear-gradient(135deg,#0F172A,#1E293B)">
+  <div class="section-num">08</div>
+  <div class="section-label">Stakeholders & Roadmap</div>
+  <div class="section-title">스테이크홀더 맵 + 개발 로드맵</div>
+  <div class="section-desc">이해관계자 7개 그룹 · 4단계 개발 계획 · 브레인스토밍 질문</div>
+</div>
+
+<!-- SLIDE 37: Stakeholder + Roadmap -->
+<div class="slide layout-content" data-slide="37">
+  <div class="slide-header">
+    <div class="slide-tag">Stakeholder Map + Roadmap</div>
+    <div class="slide-title">이해관계자 맵 & 4단계 개발 로드맵</div>
+  </div>
+  <div class="two-col" style="gap:20px">
+    <div>
+      <h3 style="font-size:15px;font-weight:700;color:var(--dark);margin-bottom:12px">스테이크홀더 맵</h3>
+      <div class="table-wrap">
+        <table style="font-size:12px">
+          <tr><th>스테이크홀더</th><th>관심사</th><th>참여 방식</th></tr>
+          <tr><td>보건복지부</td><td>개인정보·복지 품질</td><td>공공 API 연동</td></tr>
+          <tr><td>교육부</td><td>NEIS 연계, IEP 표준</td><td>MOU (장기)</td></tr>
+          <tr><td>특수학교·복지관</td><td>행정 경감, IEP 품질</td><td>파일럿 참여</td></tr>
+          <tr><td>장애인부모회</td><td>정보 공유, 권익</td><td>자조모임 개설</td></tr>
+          <tr><td>AAC 앱 개발사</td><td>사용자 확대, API</td><td>연동 계약</td></tr>
+          <tr><td>활동지원 기관</td><td>업무 효율화</td><td>활동지원사 온보딩</td></tr>
+          <tr><td>법무 자문사</td><td>리스크 최소화</td><td>의료정보·제승인 검토</td></tr>
+        </table>
+      </div>
+    </div>
+    <div>
+      <h3 style="font-size:15px;font-weight:700;color:var(--dark);margin-bottom:12px">4단계 개발 로드맵</h3>
+      <div class="roadmap" style="flex-direction:column;gap:10px">
+        <div class="roadmap-phase" style="padding:14px">
+          <h4>Phase 1 — 8주</h4>
+          <div class="duration">인증 + 기본 라이프로그 + 의료 템플릿</div>
+        </div>
+        <div class="roadmap-phase" style="padding:14px">
+          <h4>Phase 2 — 8주</h4>
+          <div class="duration">IEP/ITP + ABC 행동 로그 + Simple UI</div>
+        </div>
+        <div class="roadmap-phase" style="padding:14px">
+          <h4>Phase 3 — 8주</h4>
+          <div class="duration">AI 매칭 + 커뮤니티 허브 + AAC 연동</div>
+        </div>
+        <div class="roadmap-phase" style="padding:14px">
+          <h4>Phase 4 — 4주</h4>
+          <div class="duration">접근성 감사 + 베타 테스트 + 배포</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 38: Brainstorming Questions -->
+<div class="slide layout-dark" data-slide="38">
+  <div class="slide-header">
+    <div class="slide-tag" style="color:var(--accent)">PM팀 브레인스토밍</div>
+    <div class="slide-title" style="color:white">오늘 우리가 결정해야 할 질문들</div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px">
+    <div class="brainstorm-item">
+      <h4>🔴 Flutter vs React Native (OQ-07)</h4>
+      <p>4주 내 기술 평가 완료 필요. 평가 기준과 담당자를 지금 결정해야 한다. AAC SDK 지원 여부가 핵심 변수.</p>
+    </div>
+    <div class="brainstorm-item">
+      <h4>🔴 사전 제승인 법적 근거 (OQ-08)</h4>
+      <p>보호자 사망 시 데이터 상속의 법적 유효성. 법무팀 착수 시점과 범위를 확정해야 한다.</p>
+    </div>
+    <div class="brainstorm-item">
+      <h4>🟡 AAC API 계약 전략 (OQ-10)</h4>
+      <p>Snap Core First / Grid3 계약 협의 시작 vs Open Symbols만으로 MVP 출시? 트레이드오프는?</p>
+    </div>
+    <div class="brainstorm-item">
+      <h4>🟡 Simple UI — 별도 앱 vs 모드 전환? (OQ-05)</h4>
+      <p>경도·중증 당사자를 위한 UI를 별도 앱으로 분리할지, 모드 전환으로 할지. UX 테스트 설계 방안?</p>
+    </div>
+    <div class="brainstorm-item">
+      <h4>🟡 Freemium 50건 만료 방식 (OQ-11)</h4>
+      <p>누적 50건 초과 시 기존 기록 잠금? 추가 입력 차단? 사용자 경험 및 전환율 영향 분석 필요.</p>
+    </div>
+    <div class="brainstorm-item">
+      <h4>🟢 파일럿 기관 선정 기준</h4>
+      <p>3~5개 특수학교/복지관 — 어떤 기준으로 선정할 것인가? 수도권 집중 vs 지방 포함? 규모 기준?</p>
+    </div>
+  </div>
+  <div style="margin-top:16px;text-align:center;font-size:13px;color:rgba(255,255,255,0.4)">
+    Cairn PRD v2.0 · 전문가 PM팀 리뷰 완료 2026-05-07 · 다음 단계: OQ-07(Flutter 평가) + OQ-08(법무 검토) 선행
+  </div>
+</div>
+
+</div><!-- /deck -->
+
+<!-- Navigation -->
+<nav class="nav">
+  <button onclick="go(-1)">&#8592;</button>
+  <div class="nav-dots" id="dots"></div>
+  <div class="nav-counter" id="counter">1 / 38</div>
+  <button onclick="go(1)">&#8594;</button>
+</nav>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  const total = slides.length;
+  let cur = 0;
+
+  const dotsEl = document.getElementById('dots');
+  const counterEl = document.getElementById('counter');
+
+  // Build dots (grouped, max 19 visible)
+  const DOT_COUNT = Math.min(total, 38);
+  for (let i = 0; i < DOT_COUNT; i++) {
+    const d = document.createElement('div');
+    d.className = 'dot';
+    d.onclick = () => goTo(i);
+    dotsEl.appendChild(d);
+  }
+
+  function goTo(idx) {
+    slides[cur].classList.remove('active');
+    dotsEl.children[cur].classList.remove('active');
+    cur = Math.max(0, Math.min(total - 1, idx));
+    slides[cur].classList.add('active');
+    dotsEl.children[cur].classList.add('active');
+    counterEl.textContent = (cur + 1) + ' / ' + total;
+  }
+
+  function go(dir) { goTo(cur + dir); }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') { e.preventDefault(); go(1); }
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); go(-1); }
+    if (e.key === 'Home') goTo(0);
+    if (e.key === 'End') goTo(total - 1);
+  });
+
+  // Touch swipe
+  let tx = 0;
+  document.addEventListener('touchstart', e => tx = e.touches[0].clientX);
+  document.addEventListener('touchend', e => {
+    const dx = tx - e.changedTouches[0].clientX;
+    if (Math.abs(dx) > 50) go(dx > 0 ? 1 : -1);
+  });
+
+  goTo(0);
+</script>
+</body>
+</html>
