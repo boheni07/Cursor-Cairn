@@ -1,67 +1,53 @@
 import type { Metadata } from "next";
 import GlobalHeader from "@/components/landing/GlobalHeader";
 import GlobalFooter from "@/components/landing/GlobalFooter";
-
-// Design Ref: §1.2 라우트 그룹 전략 — 미들웨어 인증 제외 라우트
-// Design Ref: §7 SEO & 메타데이터
+import { CONTACT_EMAIL, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: {
-    default: "Cairn · 다음 사람을 위한 길잡이",
-    template: "%s | Cairn",
-  },
-  description:
-    "지적장애 가족의 생애주기를 함께 걷는 디지털 길잡이. 통합 기록, AI 복지 매칭, 커뮤니티, QR 응급카드.",
   openGraph: {
     type: "website",
     locale: "ko_KR",
-    url: "https://cairn.kr",
-    siteName: "Cairn",
+    url: SITE_URL,
+    siteName: SITE_NAME,
     images: [
       {
         url: "/opengraph-image.png",
         width: 1200,
         height: 630,
-        alt: "Cairn — 다음 사람을 위한 길잡이",
+        alt: `${SITE_NAME} — 다음 사람을 위한 길잡이`,
       },
     ],
   },
   twitter: { card: "summary_large_image" },
-  robots: { index: true, follow: true },
-  icons: {
-    icon: "/favicon.ico",
-  },
 };
 
-// Plan SC: SC-01 SEO — Organization + WebSite 구조화 데이터
-const JSON_LD_ORGANIZATION = {
+const ORGANIZATION_JSONLD = JSON.stringify({
   "@context": "https://schema.org",
   "@type": "Organization",
-  name: "Cairn",
-  url: "https://cairn.kr",
-  logo: "https://cairn.kr/favicon.ico",
-  description:
-    "지적장애 가족의 생애주기를 함께 걷는 디지털 길잡이",
+  name: SITE_NAME,
+  url: SITE_URL,
+  logo: `${SITE_URL}/favicon.ico`,
+  description: SITE_DESCRIPTION,
   contactPoint: {
     "@type": "ContactPoint",
-    email: "contact@cairn.kr",
+    email: CONTACT_EMAIL,
     contactType: "customer service",
     areaServed: "KR",
     availableLanguage: "Korean",
   },
-};
+});
 
-const JSON_LD_WEBSITE = {
+const WEBSITE_JSONLD = JSON.stringify({
   "@context": "https://schema.org",
   "@type": "WebSite",
-  name: "Cairn",
-  url: "https://cairn.kr",
+  name: SITE_NAME,
+  url: SITE_URL,
   potentialAction: {
     "@type": "SearchAction",
-    target: "https://cairn.kr/search?q={search_term_string}",
+    target: `${SITE_URL}/search?q={search_term_string}`,
     "query-input": "required name=search_term_string",
   },
-};
+});
 
 export default function PublicLayout({
   children,
@@ -70,17 +56,15 @@ export default function PublicLayout({
 }) {
   return (
     <>
-      {/* JSON-LD 구조화 데이터 */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD_ORGANIZATION) }}
+        dangerouslySetInnerHTML={{ __html: ORGANIZATION_JSONLD }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD_WEBSITE) }}
+        dangerouslySetInnerHTML={{ __html: WEBSITE_JSONLD }}
       />
 
-      {/* Plan SC: SC-02 WCAG AA — 건너뛰기 링크 */}
       <a href="#main-content" className="skip-link">
         본문으로 건너뛰기
       </a>
@@ -95,3 +79,5 @@ export default function PublicLayout({
     </>
   );
 }
+
+export { SITE_TITLE };

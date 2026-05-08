@@ -1,5 +1,3 @@
-// Design Ref: §5 constants/landing.ts — 모든 섹션 카피·데이터 중앙 관리
-
 export const FOUR_STONES = [
   {
     id: "trust" as const,
@@ -7,7 +5,6 @@ export const FOUR_STONES = [
     valueKo: "신뢰",
     description:
       "의료·민감 정보를 다루는 만큼 보안과 윤리를 최우선으로 합니다.",
-    icon: "ShieldIcon",
   },
   {
     id: "continuity" as const,
@@ -15,7 +12,6 @@ export const FOUR_STONES = [
     valueKo: "연속성",
     description:
       "파편화된 기록을 생애주기 6단계에 걸쳐 중단 없이 잇습니다.",
-    icon: "PathIcon",
   },
   {
     id: "community" as const,
@@ -23,7 +19,6 @@ export const FOUR_STONES = [
     valueKo: "연대",
     description:
       "한 가족의 경험은 공동체의 자산입니다. 우리는 서로의 이정표가 됩니다.",
-    icon: "StonesIcon",
   },
   {
     id: "agency" as const,
@@ -31,7 +26,6 @@ export const FOUR_STONES = [
     valueKo: "자기결정",
     description:
       "당사자가 자신의 삶과 길을 스스로 선택할 수 있도록 데이터로 조력합니다.",
-    icon: "CompassIcon",
   },
 ] as const;
 
@@ -97,30 +91,28 @@ export const AUDIENCE_COPY: Record<
   },
 };
 
+export const AUDIENCE_KEYS = Object.keys(AUDIENCE_COPY) as AudienceKey[];
+
 export const FEATURES = [
   {
     id: "lifelog",
-    icon: "TimelineIcon",
     title: "생애주기 연속 기록",
     description:
       "영유아기부터 성인기까지, 사진·음성·영상으로 단 하나의 타임라인.",
   },
   {
     id: "matching",
-    icon: "MapIcon",
     title: "AI 맞춤 복지 매칭",
     description:
       "당사자 프로파일에 맞는 복지 급여와 프로그램을 추천합니다.",
   },
   {
     id: "community",
-    icon: "StonesGroupIcon",
     title: "자조모임 커뮤니티",
     description: "먼저 걸은 가족과 연결되고, 경험을 나눕니다.",
   },
   {
     id: "qr",
-    icon: "QrIcon",
     title: "QR 응급카드",
     description: "계정 없이 3초 안에 응급 정보를 확인할 수 있습니다.",
   },
@@ -137,6 +129,7 @@ export const PRICING = {
       "커뮤니티 읽기",
     ],
     cta: "무료로 시작하기",
+    href: "/signup",
     featured: false,
   },
   personal: {
@@ -150,6 +143,7 @@ export const PRICING = {
       "PDF 무제한",
     ],
     cta: "14일 무료 체험",
+    href: "/signup",
     featured: true,
   },
   institution: {
@@ -163,6 +157,7 @@ export const PRICING = {
       "위수탁 계약",
     ],
     cta: "도입 문의하기",
+    href: "/contact",
     featured: false,
   },
 } as const;
@@ -174,18 +169,50 @@ export const NAV_LINKS = [
   { label: "파트너십", href: "#partners" },
 ] as const;
 
-export const MANIFESTO = `우리는 믿습니다.
+export const PARTNERS = [
+  {
+    type: "B2B",
+    category: "복지기관 · 특수학교",
+    headline: "기관 전체를 위한 통합 관리",
+    description:
+      "이용인 프로파일, IEP 공동 작성, 케이스 기록을 한 플랫폼에서. 사회복지사·특수교사·치료사가 함께 사용하는 기관 전용 워크스페이스.",
+    cta: "파일럿 신청하기",
+    href: "/contact",
+  },
+  {
+    type: "B2G",
+    category: "지자체 · 공공기관",
+    headline: "공공 데이터와 연계된 복지 전달 체계",
+    description:
+      "장애인 복지 급여 연계, 전환기 지원 데이터 모니터링, 지역 내 서비스 접근성 분석. 정책 근거를 만드는 데이터 파트너십.",
+    cta: "파트너십 문의",
+    href: "/contact",
+  },
+] as const;
 
-어떤 가족도 같은 길을 처음부터 다시 헤매서는 안 된다는 것을.
+export const FOOTER_LINKS = {
+  서비스: [
+    { label: "기능 소개", href: "#features" },
+    { label: "요금제", href: "#pricing" },
+    { label: "파트너십", href: "#partners" },
+  ],
+  회사: [
+    { label: "브랜드 소개", href: "/about" },
+    { label: "문의하기", href: "/contact" },
+  ],
+  정책: [
+    { label: "개인정보처리방침", href: "/privacy" },
+    { label: "이용약관", href: "/terms" },
+  ],
+} as const;
 
-한 사람의 막막함은 다른 사람의 지혜가 될 수 있다는 것을.
-
-작은 돌 하나가 누군가에게는 등대가 된다는 것을.
-
-우리는 길을 만들지 않습니다.
-
-길은 이미 그곳에 있었습니다.
-
-우리는 다만, 먼저 걸은 사람의 표식을 다음 사람에게 전할 뿐입니다.
-
-한 번에 한 돌씩. 한 가족씩. 끊기지 않는 길로.`;
+export const MANIFESTO_PARAGRAPHS = [
+  "우리는 믿습니다.",
+  "어떤 가족도 같은 길을 처음부터 다시 헤매서는 안 된다는 것을.",
+  "한 사람의 막막함은 다른 사람의 지혜가 될 수 있다는 것을.",
+  "작은 돌 하나가 누군가에게는 등대가 된다는 것을.",
+  "우리는 길을 만들지 않습니다.",
+  "길은 이미 그곳에 있었습니다.",
+  "우리는 다만, 먼저 걸은 사람의 표식을 다음 사람에게 전할 뿐입니다.",
+  "한 번에 한 돌씩. 한 가족씩. 끊기지 않는 길로.",
+] as const;
