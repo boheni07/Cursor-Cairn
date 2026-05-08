@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+/* Design Ref: §3 BI 디자인 토큰 — Trail at Dawn 컬러 팔레트 */
+
+@theme {
+  /* Color — Trail at Dawn */
+  --color-stone-gray: #5B6660;
+  --color-moss-green: #7A8B6E;
+  --color-lantern-amber: #C4923D;
+  --color-misty-cream: #F5F2EB;
+  --color-slate-charcoal: #2C3330;
+  --color-trail-red: #A24A3D;
+
+  /* Extended Palette */
+  --color-stone-10: #EEF0EE;
+  --color-stone-30: #C8CDC9;
+  --color-stone-70: #3F4744;
+  --color-stone-90: #1F2422;
+  --color-amber-10: #FBF1DD;
+  --color-amber-30: #E5C485;
+
+  /* Font Families */
+  --font-sans: 'Pretendard', 'Inter', system-ui, sans-serif;
+  --font-serif: 'KoPub 바탕체', 'Noto Serif KR', Georgia, serif;
+
+  /* Font Weights — Medium 500 ONLY, Bold 700 금지 (BI §5) */
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+
+  /* Type Scale (8px 기반) */
+  --text-display: 3rem;     /* 48px — Hero 헤드라인 */
+  --text-h1: 2rem;          /* 32px */
+  --text-h2: 1.5rem;        /* 24px */
+  --text-h3: 1.25rem;       /* 20px */
+  --text-body-l: 1.0625rem; /* 17px */
+  --text-body: 0.9375rem;   /* 15px */
+  --text-caption: 0.8125rem;/* 13px */
+
+  /* Spacing (8px grid) */
+  --spacing-1: 4px;
+  --spacing-2: 8px;
+  --spacing-3: 16px;
+  --spacing-4: 24px;
+  --spacing-5: 32px;
+  --spacing-6: 48px;
+  --spacing-7: 64px;
+  --spacing-8: 96px;
+
+  /* Motion — Standard 240ms, 바운스·스프링 없음 (BI §11) */
+  --duration-micro: 120ms;
+  --duration-standard: 240ms;
+  --duration-emphasis: 360ms;
+  --ease-standard: ease-in-out;
+  --ease-emphasis: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+:root {
+  /* Plan SC: SC-02 WCAG AA — Slate Charcoal on Misty Cream = 12.8:1 */
+  color-scheme: light only;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-misty-cream);
+  color: var(--color-slate-charcoal);
+  font-family: var(--font-sans);
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 건너뛰기 링크 — Plan SC: SC-02 WCAG AA */
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: 1rem;
+  z-index: 9999;
+  padding: 0.5rem 1rem;
+  background: var(--color-lantern-amber);
+  color: var(--color-slate-charcoal);
+  font-weight: 500;
+  text-decoration: none;
+  border-radius: 0 0 4px 4px;
+}
+.skip-link:focus {
+  top: 0;
+}
+
+/* 포커스 링 — Lantern Amber (BI §8) */
+:focus-visible {
+  outline: 2px solid var(--color-lantern-amber);
+  outline-offset: 2px;
+}
+
+/* prefers-reduced-motion — Plan SC: SC-02 */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

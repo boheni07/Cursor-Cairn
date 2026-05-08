@@ -26,6 +26,12 @@ desktop.ini
 *.suo
 *.user
 
-# bkit runtime (local only)
-.bkit/runtime/
-.bkit/snapshots/
+# bkit (local plugin cache)
+.bkit/
+
+# Lighthouse CI reports (generated artifacts)
+.lighthouseci/
+
+# Dev server logs
+npm-start.log
+npm-start-err.log
