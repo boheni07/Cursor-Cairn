@@ -107,7 +107,6 @@ cairn-platform/
 │   └── images/
 │       └── landing/
 │           ├── hero-bg.jpg        ← Hero 배경 (손·발걸음, 새벽 광원)
-│           ├── og-image.png       ← OG 이미지 1200×630
 │           └── favicon/           ← 파비콘 세트
 │
 └── styles/
@@ -595,7 +594,10 @@ export const metadata: Metadata = {
     locale: 'ko_KR',
     url: 'https://cairn.kr',
     siteName: 'Cairn',
-    images: [{ url: '/images/landing/og-image.png', width: 1200, height: 630 }],
+    // OG 이미지는 정적 파일 대신 Next.js App Router 파일 컨벤션을 사용합니다.
+    // app/(public)/opengraph-image.tsx → 빌드 시 /opengraph-image.png 자동 생성 (edge runtime, ImageResponse)
+    // metadata.openGraph.images 에는 자동 주입되므로 명시 불필요.
+    images: [{ url: '/opengraph-image.png', width: 1200, height: 630, alt: 'Cairn — 다음 사람을 위한 길잡이' }],
   },
   twitter: { card: 'summary_large_image' },
   robots: { index: true, follow: true },
@@ -605,6 +607,8 @@ export const metadata: Metadata = {
   },
 }
 ```
+
+> **구현 노트 (Act-1 2026-05-09)**: `app/(public)/opengraph-image.tsx` 파일이 Next.js App Router의 [OG image 파일 컨벤션](https://nextjs.org/docs/app/api-reference/file-conventions/opengraph-image)을 따라 구현되어 있습니다. 빌드 시 `/opengraph-image-{hash}` 경로로 자동 생성되며, `layout.tsx`의 `metadata.openGraph.images`에는 `/opengraph-image.png` 로 참조합니다. `public/images/landing/og-image.png` 정적 파일은 사용하지 않습니다.
 
 ---
 
