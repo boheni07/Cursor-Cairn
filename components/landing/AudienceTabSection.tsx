@@ -34,7 +34,7 @@ export default function AudienceTabSection() {
   return (
     <section
       aria-labelledby="audience-heading"
-      className="py-24 bg-misty-cream"
+      className="py-24 bg-cream"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
 
@@ -44,18 +44,19 @@ export default function AudienceTabSection() {
           </p>
           <h2
             id="audience-heading"
-            className="text-[28px] sm:text-h1 font-medium text-slate-charcoal leading-[1.3]"
+            className="text-[28px] sm:text-h1 font-medium text-ink leading-[1.3]"
           >
             Cairn은 당신의 여정을 압니다.
           </h2>
         </div>
 
-        {/* 탭 리스트 */}
-        <div
-          role="tablist"
-          aria-label="대상별 소개 탭"
-          className="flex gap-1 p-1 bg-stone-10 rounded-lg w-fit mb-10 flex-wrap sm:flex-nowrap"
-        >
+        {/* 탭 리스트 + 키보드 nav 시각 힌트 (최OO 권장) */}
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 mb-3">
+          <div
+            role="tablist"
+            aria-label="대상별 소개 탭"
+            className="flex gap-1 p-1 bg-stone-10 rounded-lg w-fit flex-wrap sm:flex-nowrap"
+          >
           {AUDIENCE_KEYS.map((key, index) => (
             <button
               key={key}
@@ -69,14 +70,24 @@ export default function AudienceTabSection() {
               className={[
                 "px-4 py-2 rounded-md text-[14px] font-medium transition-all duration-240",
                 active === key
-                  ? "bg-misty-cream text-slate-charcoal border border-stone-30"
-                  : "text-stone-gray hover:text-slate-charcoal",
+                  ? "bg-cream text-ink border border-stone-30"
+                  : "text-stone-gray hover:text-ink",
               ].join(" ")}
             >
               {AUDIENCE_COPY[key].label}
             </button>
           ))}
+          </div>
+
+          {/* 키보드 nav 힌트 (최OO 인지/접근성 권장) */}
+          <p className="text-[12px] text-stone-gray hidden sm:block" aria-hidden="true">
+            <kbd className="px-1.5 py-0.5 text-[11px] font-medium bg-stone-10 border border-stone-30 rounded">←</kbd>
+            {" "}
+            <kbd className="px-1.5 py-0.5 text-[11px] font-medium bg-stone-10 border border-stone-30 rounded">→</kbd>
+            <span className="ml-1.5">키로 전환</span>
+          </p>
         </div>
+        <div className="mb-10" aria-hidden="true" />
 
         {/* 탭 패널 */}
         {AUDIENCE_KEYS.map((key) => (
@@ -93,7 +104,7 @@ export default function AudienceTabSection() {
 
                 {/* 카피 블록 */}
                 <div>
-                  <blockquote className="text-[22px] sm:text-h2 font-medium text-slate-charcoal leading-[1.4] mb-5 not-italic">
+                  <blockquote className="text-[22px] sm:text-h2 font-medium text-ink leading-[1.4] mb-5 not-italic">
                     {copy.headline}
                   </blockquote>
                   <p className="text-body text-stone-gray leading-6.5 mb-8">
@@ -101,15 +112,15 @@ export default function AudienceTabSection() {
                   </p>
                   <Link
                     href="/signup"
-                    className="inline-flex items-center px-5 py-2.5 rounded-lg bg-lantern-amber text-slate-charcoal text-[14px] font-medium hover:opacity-90 transition-opacity duration-240"
+                    className="inline-flex items-center px-5 py-2.5 rounded-lg bg-lantern-amber text-ink text-[14px] font-medium hover:opacity-90 transition-opacity duration-240"
                   >
                     {copy.cta}
                   </Link>
                 </div>
 
-                {/* 인터뷰 카드 — 사회적 증거 */}
+                {/* 인터뷰 카드 — 사회적 증거 (A-2: 김미영 피드백 반영 가명 라벨) */}
                 <figure className="p-6 bg-stone-10 border border-stone-30 rounded-xl">
-                  <blockquote className="text-body-l font-medium text-slate-charcoal leading-[28px] mb-5">
+                  <blockquote className="text-body-l font-medium text-ink leading-[28px] mb-5">
                     &ldquo;{copy.testimonial.quote}&rdquo;
                   </blockquote>
                   <figcaption className="flex items-center gap-3">
@@ -123,7 +134,7 @@ export default function AudienceTabSection() {
                       </span>
                     </div>
                     <div>
-                      <p className="text-[14px] font-medium text-slate-charcoal">
+                      <p className="text-[14px] font-medium text-ink">
                         {copy.testimonial.name}
                       </p>
                       <p className="text-[12px] text-stone-gray">
@@ -131,6 +142,9 @@ export default function AudienceTabSection() {
                       </p>
                     </div>
                   </figcaption>
+                  <p className="mt-4 text-[11px] text-stone-gray italic" aria-label="인터뷰 출처 안내">
+                    * 베타 참여 가족 인터뷰 — 개인정보 보호를 위해 가명 처리
+                  </p>
                 </figure>
 
               </div>

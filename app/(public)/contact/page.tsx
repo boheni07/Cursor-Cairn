@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <section className="py-24 bg-misty-cream min-h-screen">
+    <section className="py-24 bg-cream min-h-screen">
       <div className="max-w-2xl mx-auto px-4 sm:px-6">
 
         {/* 헤더 */}
@@ -20,7 +20,7 @@ export default function ContactPage() {
           <p className="text-[12px] font-medium tracking-[0.08em] text-stone-gray uppercase mb-3">
             Contact
           </p>
-          <h1 className="text-[32px] font-medium text-slate-charcoal leading-[1.3] mb-4">
+          <h1 className="text-[32px] font-medium text-ink leading-[1.3] mb-4">
             함께 걷기 위한 첫 걸음
           </h1>
           <p className="text-[15px] text-stone-gray leading-[26px]">

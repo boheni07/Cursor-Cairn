@@ -1,0 +1,1468 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Cairn · 다음 사람을 위한 길잡이</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=IBM+Plex+Mono:wght@400;500&family=Noto+Serif+KR:wght@400;500&display=swap" rel="stylesheet" />
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet" />
+
+<script>
+  const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+    "heroVariant": "split",
+    "showAccent": true,
+    "density": "compact",
+    "stoneStyle": "outline"
+  }/*EDITMODE-END*/;
+</script>
+
+<style>
+:root {
+  /* Trail at Dawn */
+  --stone-gray: #5B6660;
+  --moss-green: #7A8B6E;
+  --lantern-amber: #C4923D;
+  --lantern-amber-deep: #A87929;
+  --misty-cream: #EFE7D5;
+  --dawn-blush: #E8DCC2;
+  --dawn-mist: #DED4BD;
+  --slate-charcoal: #1A1F1D;
+  --ink: #15191A;
+  --trail-red: #A24A3D;
+  --stone-10: #EEF0EE;
+  --stone-30: #C8CDC9;
+  --stone-70: #3F4744;
+  --stone-90: #1F2422;
+  --amber-10: #FBF1DD;
+  --amber-30: #E5C485;
+
+  --font-sans: "Pretendard", "Inter", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-serif: "Noto Serif KR", "KoPub 바탕체", serif;
+
+  --container: 1480px;
+  --gutter: 48px;
+  --radius: 4px;
+  --hairline: rgba(26, 31, 29, 0.16);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--misty-cream);
+  color: var(--slate-charcoal);
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 17px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: -0.005em;
+}
+
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; }
+img { display: block; max-width: 100%; }
+
+.container {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+/* ──────── Type ──────── */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--stone-gray);
+  font-weight: 400;
+}
+.display { font-size: clamp(48px, 5.4vw, 76px); line-height: 1.08; letter-spacing: -0.025em; font-weight: 500; color: var(--slate-charcoal); margin: 0; }
+.h1 { font-size: clamp(36px, 3.4vw, 52px); line-height: 1.16; letter-spacing: -0.02em; font-weight: 500; color: var(--slate-charcoal); margin: 0; }
+.h2 { font-size: 28px; line-height: 1.32; letter-spacing: -0.012em; font-weight: 500; color: var(--slate-charcoal); margin: 0; }
+.h3 { font-size: 22px; line-height: 1.4; letter-spacing: -0.005em; font-weight: 500; color: var(--slate-charcoal); margin: 0; }
+.body-l { font-size: 19px; line-height: 1.7; color: var(--stone-70); }
+.body { font-size: 17px; line-height: 1.65; color: var(--stone-70); }
+.caption { font-size: 14px; line-height: 1.55; color: var(--stone-gray); letter-spacing: 0.005em; }
+
+/* ──────── Buttons ──────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 26px;
+  border-radius: var(--radius);
+  border: 1px solid transparent;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  transition: all 240ms ease-in-out;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.btn-primary {
+  background: var(--ink);
+  color: var(--misty-cream);
+}
+.btn-primary:hover { background: #000; }
+.btn-amber {
+  background: var(--lantern-amber);
+  color: #fff;
+}
+.btn-amber:hover { background: var(--lantern-amber-deep); }
+.btn-secondary {
+  background: transparent;
+  color: var(--slate-charcoal);
+  border-color: var(--ink);
+}
+.btn-secondary:hover { background: var(--ink); color: var(--misty-cream); }
+.btn-ghost {
+  background: transparent;
+  color: var(--slate-charcoal);
+  padding: 10px 0;
+}
+.btn-ghost:hover { color: var(--lantern-amber); }
+.btn .arrow { transition: transform 240ms ease-out; }
+.btn:hover .arrow { transform: translateX(3px); }
+
+/* ──────── Header ──────── */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(239, 231, 213, 0.82);
+  backdrop-filter: saturate(140%) blur(12px);
+  -webkit-backdrop-filter: saturate(140%) blur(12px);
+  border-bottom: 1px solid transparent;
+  transition: border-color 240ms ease-in-out, background 240ms ease-in-out;
+}
+.site-header.scrolled { border-bottom-color: var(--hairline); background: rgba(239, 231, 213, 0.96); }
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 80px;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 500;
+  font-size: 21px;
+  color: var(--slate-charcoal);
+  letter-spacing: -0.02em;
+}
+.logo-mark {
+  width: 22px;
+  height: 22px;
+  display: block;
+}
+.nav {
+  display: flex;
+  gap: 32px;
+  flex-shrink: 0;
+}
+.nav a {
+  font-size: 15px;
+  color: var(--stone-70);
+  font-weight: 500;
+  position: relative;
+  padding: 6px 0;
+  transition: color 240ms ease-in-out;
+  white-space: nowrap;
+}
+@media (max-width: 980px) { .nav { gap: 22px; } .nav a { font-size: 13px; } }
+@media (max-width: 820px) { .nav { display: none; } }
+.nav a:hover { color: var(--slate-charcoal); }
+.header-actions { display: flex; align-items: center; gap: 18px; }
+.header-actions .login { font-size: 15px; color: var(--stone-70); font-weight: 500; }
+.header-actions .login:hover { color: var(--slate-charcoal); }
+.header-actions .btn { padding: 12px 20px; font-size: 15px; }
+
+/* ──────── Section ──────── */
+section { padding: 144px 0; }
+.section-tight { padding: 112px 0; }
+.section-stones { background: var(--dawn-blush); }
+.section-cream { background: var(--misty-cream); }
+.section-dark { background: var(--ink); color: var(--misty-cream); }
+
+.section-head {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 720px;
+  margin-bottom: 64px;
+}
+.section-head .eyebrow { color: var(--moss-green); }
+
+/* ──────── HERO ──────── */
+.hero { padding: 112px 0 144px; position: relative; overflow: hidden; }
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 96px;
+  align-items: center;
+}
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+.hero-eyebrow .dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--lantern-amber);
+}
+.hero h1 { margin-bottom: 24px; }
+.hero h1 .br { display: block; }
+.hero p.lead {
+  font-size: 22px;
+  line-height: 1.65;
+  color: var(--stone-70);
+  margin: 0 0 48px;
+  max-width: 600px;
+  letter-spacing: -0.005em;
+}
+.hero-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 40px;
+}
+.hero-meta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-top: 28px;
+  border-top: 1px solid var(--hairline);
+  max-width: 480px;
+}
+.hero-meta .avatars {
+  display: flex;
+}
+.hero-meta .avatars span {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid var(--misty-cream);
+  margin-left: -8px;
+  background: var(--stone-30);
+}
+.hero-meta .avatars span:first-child { margin-left: 0; background: #B7AE99; }
+.hero-meta .avatars span:nth-child(2) { background: #9AA493; }
+.hero-meta .avatars span:nth-child(3) { background: #C0A77A; }
+.hero-meta .avatars span:nth-child(4) { background: #8C8273; }
+.hero-meta .text { font-size: 14px; color: var(--stone-gray); line-height: 1.5; }
+.hero-meta .text strong { color: var(--slate-charcoal); font-weight: 500; }
+
+/* Hero image — placeholder */
+.hero-image {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border-radius: 2px;
+  overflow: hidden;
+  background:
+    linear-gradient(180deg, rgba(20,24,22,0.0) 0%, rgba(20,24,22,0.55) 75%, rgba(20,24,22,0.85) 100%),
+    radial-gradient(ellipse 70% 45% at 70% 20%, rgba(229, 196, 133, 0.7) 0%, transparent 55%),
+    linear-gradient(180deg, #2A312E 0%, #1A1F1D 100%);
+  border: 1px solid var(--ink);
+}
+.hero-image .placeholder-tag {
+  position: absolute;
+  bottom: 22px;
+  left: 22px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(239, 231, 213, 0.7);
+}
+.hero-image .stones-overlay {
+  position: absolute;
+  bottom: 12%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 140px;
+}
+.hero-figcaption {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: rgba(255,255,255,0.7);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 1200px) {
+  section { padding: 112px 0; }
+  :root { --container: 1200px; }
+}
+@media (max-width: 960px) {
+  .hero-grid { grid-template-columns: 1fr; gap: 48px; }
+  .hero { padding: 56px 0 80px; }
+  section { padding: 80px 0; }
+}
+
+/* ──────── Brand Story (S-02) ──────── */
+.story { text-align: center; }
+.story .stones-art { margin: 0 auto 48px; width: 220px; }
+.story .pron {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.18em;
+  color: var(--stone-gray);
+  text-transform: uppercase;
+  margin-bottom: 32px;
+}
+.story .source {
+  max-width: 640px;
+  margin: 0 auto 48px;
+  font-size: 18px;
+  line-height: 1.85;
+  color: var(--stone-70);
+}
+.story .divider {
+  width: 56px;
+  height: 1px;
+  background: var(--stone-30);
+  margin: 0 auto 40px;
+}
+.story .lead {
+  max-width: 760px;
+  margin: 0 auto;
+  font-size: 32px;
+  line-height: 1.45;
+  font-weight: 500;
+  color: var(--slate-charcoal);
+  letter-spacing: -0.015em;
+}
+
+/* ──────── Four Stones (S-03) ──────── */
+.stones-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+.stone-card {
+  background: transparent;
+  border: none;
+  border-top: 1px solid var(--ink);
+  border-radius: 0;
+  padding: 32px 0 0;
+  transition: all 240ms ease-in-out;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-height: 320px;
+  position: relative;
+}
+.stone-card::before {
+  content: "";
+  position: absolute;
+  top: -1px; left: 0;
+  width: 0; height: 2px;
+  background: var(--lantern-amber);
+  transition: width 360ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.stone-card:hover::before { width: 60%; }
+.stone-card .icon {
+  width: 36px;
+  height: 36px;
+  color: var(--ink);
+}
+.stone-card:hover .icon { color: var(--lantern-amber); }
+.stone-card .label-en {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--moss-green);
+  margin-top: auto;
+}
+.stone-card .label-ko {
+  font-size: 26px;
+  font-weight: 500;
+  color: var(--slate-charcoal);
+  letter-spacing: -0.012em;
+}
+.stone-card .desc {
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--stone-70);
+}
+.stone-num {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--stone-30);
+  letter-spacing: 0.1em;
+}
+@media (max-width: 960px) { .stones-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 540px) { .stones-grid { grid-template-columns: 1fr; } }
+
+/* ──────── Audience Tabs (S-04) ──────── */
+.audience-tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 56px;
+  border-bottom: 1px solid var(--hairline);
+  flex-wrap: wrap;
+}
+.audience-tabs button {
+  background: transparent;
+  border: none;
+  padding: 20px 28px;
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--stone-gray);
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  transition: all 240ms ease-in-out;
+  position: relative;
+}
+.audience-tabs button:hover { color: var(--slate-charcoal); }
+.audience-tabs button.active {
+  color: var(--slate-charcoal);
+  border-bottom-color: var(--lantern-amber);
+}
+.audience-tabs button .tab-num {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--stone-30);
+  margin-right: 8px;
+}
+.audience-tabs button.active .tab-num { color: var(--amber-30); }
+
+.audience-panel {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: start;
+}
+.audience-quote {
+  font-size: 36px;
+  line-height: 1.4;
+  letter-spacing: -0.018em;
+  font-weight: 500;
+  color: var(--slate-charcoal);
+  font-style: italic;
+  margin: 0 0 28px;
+}
+.audience-quote::before { content: "\201C"; color: var(--lantern-amber); margin-right: 4px; }
+.audience-quote::after { content: "\201D"; color: var(--lantern-amber); margin-left: 4px; }
+.audience-desc { font-size: 19px; line-height: 1.75; color: var(--stone-70); margin: 0 0 40px; max-width: 560px; }
+.audience-pain {
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  gap: 16px;
+  padding: 16px 0;
+  border-top: 1px solid var(--hairline);
+  font-size: 14px;
+}
+.audience-pain .label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--stone-gray);
+  padding-top: 2px;
+}
+.audience-pain .text { color: var(--stone-70); line-height: 1.6; }
+.audience-pain:last-of-type { border-bottom: 1px solid var(--hairline); margin-bottom: 36px; }
+
+.testimonial {
+  background: var(--stone-10);
+  border-radius: var(--radius);
+  padding: 36px;
+  border: 1px solid transparent;
+}
+.testimonial .stamp {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--moss-green);
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.testimonial .stamp::before { content: ""; width: 16px; height: 1px; background: var(--moss-green); }
+.testimonial blockquote {
+  margin: 0 0 28px;
+  font-size: 22px;
+  line-height: 1.55;
+  color: var(--slate-charcoal);
+  font-weight: 500;
+  letter-spacing: -0.005em;
+}
+.testimonial .author {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.testimonial .author .avatar {
+  width: 44px; height: 44px; border-radius: 50%;
+  background: linear-gradient(135deg, #C0A77A, #8C8273);
+}
+.testimonial .author .who { font-size: 14px; color: var(--slate-charcoal); font-weight: 500; }
+.testimonial .author .role { font-size: 13px; color: var(--stone-gray); }
+@media (max-width: 960px) { .audience-panel { grid-template-columns: 1fr; gap: 40px; } .audience-quote { font-size: 24px; } }
+
+/* ──────── Features (S-05) ──────── */
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
+  background: rgba(239, 231, 213, 0.08);
+  border: none;
+  border-radius: 0;
+  overflow: hidden;
+}
+.feature-card {
+  background: var(--ink);
+  color: var(--misty-cream);
+  padding: 64px 56px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-height: 320px;
+  transition: background 240ms ease-in-out;
+  position: relative;
+}
+.feature-card:hover { background: #0A0D0C; }
+.feature-card .icon-wrap {
+  width: 48px; height: 48px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid rgba(239, 231, 213, 0.25);
+  border-radius: 50%;
+  color: var(--misty-cream);
+  margin-bottom: 12px;
+  transition: all 240ms ease-in-out;
+}
+.feature-card:hover .icon-wrap { border-color: var(--lantern-amber); color: var(--lantern-amber); }
+.feature-card .index {
+  position: absolute;
+  top: 28px; right: 32px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: rgba(239, 231, 213, 0.4);
+  letter-spacing: 0.14em;
+}
+.feature-card h3 { font-size: 28px; font-weight: 500; letter-spacing: -0.015em; margin: 0; color: var(--misty-cream); }
+.feature-card p { font-size: 17px; line-height: 1.7; color: rgba(239, 231, 213, 0.7); margin: 0; max-width: 440px; }
+@media (max-width: 720px) { .features-grid { grid-template-columns: 1fr; } }
+
+/* ──────── Pricing (S-06) ──────── */
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  max-width: 1240px;
+  margin: 0 auto;
+}
+.pricing-card {
+  background: transparent;
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+  padding: 48px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  min-height: 540px;
+  position: relative;
+}
+.pricing-card.featured {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--misty-cream);
+}
+.pricing-card.featured .plan-name { color: var(--lantern-amber); }
+.pricing-card.featured .plan-price { color: var(--misty-cream); }
+.pricing-card.featured .plan-price .unit { color: rgba(239, 231, 213, 0.55); }
+.pricing-card.featured .plan-tagline { color: rgba(239, 231, 213, 0.75); }
+.pricing-card.featured ul { border-top-color: rgba(239, 231, 213, 0.18); }
+.pricing-card.featured ul li { color: rgba(239, 231, 213, 0.85); }
+.pricing-card.featured::before {
+  content: "\2605  추천";
+  position: absolute;
+  top: -12px;
+  left: 32px;
+  background: var(--lantern-amber);
+  color: var(--ink);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  padding: 5px 12px;
+  font-weight: 500;
+  border-radius: 2px;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+}
+.pricing-card .plan-name {
+  font-size: 15px;
+  font-family: var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--stone-gray);
+}
+.pricing-card .plan-price {
+  font-size: 44px;
+  font-weight: 500;
+  color: var(--slate-charcoal);
+  letter-spacing: -0.022em;
+}
+.pricing-card .plan-price .unit { font-size: 16px; color: var(--stone-gray); font-weight: 400; }
+.pricing-card .plan-tagline { font-size: 16px; color: var(--stone-70); line-height: 1.6; min-height: 48px; }
+.pricing-card ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border-top: 1px solid var(--hairline);
+  padding-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+}
+.pricing-card ul li {
+  font-size: 15px;
+  color: var(--stone-70);
+  line-height: 1.55;
+  padding-left: 24px;
+  position: relative;
+}
+.pricing-card ul li::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 8px;
+  width: 12px; height: 1px;
+  background: var(--moss-green);
+}
+.pricing-card .btn { width: 100%; justify-content: center; }
+@media (max-width: 880px) { .pricing-grid { grid-template-columns: 1fr; } }
+
+/* ──────── Partners (S-07) ──────── */
+.partners-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.partner-card {
+  background: var(--misty-cream);
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+  padding: 60px 52px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-height: 360px;
+  transition: all 240ms ease-in-out;
+}
+.partner-card:nth-child(2) { background: var(--ink); color: var(--misty-cream); }
+.partner-card:nth-child(2) h3 { color: var(--misty-cream); }
+.partner-card:nth-child(2) p { color: rgba(239, 231, 213, 0.75); }
+.partner-card:nth-child(2) .tag { color: var(--lantern-amber); }
+.partner-card:nth-child(2) .audience-list span { border-color: rgba(239, 231, 213, 0.25); color: rgba(239, 231, 213, 0.75); }
+.partner-card:nth-child(2) .btn-secondary { color: var(--misty-cream); border-color: var(--misty-cream); }
+.partner-card:nth-child(2) .btn-secondary:hover { background: var(--misty-cream); color: var(--ink); }
+.partner-card .tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--moss-green);
+}
+.partner-card h3 { font-size: 30px; font-weight: 500; letter-spacing: -0.018em; margin: 0; }
+.partner-card p { font-size: 17px; line-height: 1.7; color: var(--stone-70); margin: 0; flex: 1; }
+.partner-card .audience-list {
+  display: flex; gap: 8px; flex-wrap: wrap;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--stone-gray);
+}
+.partner-card .audience-list span { padding: 4px 10px; border: 1px solid var(--stone-30); border-radius: 100px; }
+.partner-card .btn { align-self: flex-start; margin-top: 8px; }
+@media (max-width: 880px) { .partners-grid { grid-template-columns: 1fr; } }
+
+/* ──────── Manifesto (S-08) ──────── */
+.manifesto {
+  background: var(--ink);
+  color: var(--misty-cream);
+  padding: 168px 0;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.manifesto::before {
+  content: "";
+  position: absolute;
+  top: -20%; left: 50%;
+  transform: translateX(-50%);
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(196, 146, 61, 0.18) 0%, transparent 65%);
+  pointer-events: none;
+}
+.manifesto .container { position: relative; }
+.manifesto .container { max-width: 820px; }
+.manifesto .eyebrow { color: var(--amber-30); display: inline-flex; gap: 10px; align-items: center; margin-bottom: 40px; }
+.manifesto .eyebrow::before { content: ""; width: 24px; height: 1px; background: var(--amber-30); }
+.manifesto .eyebrow::after { content: ""; width: 24px; height: 1px; background: var(--amber-30); }
+.manifesto blockquote {
+  font-family: var(--font-serif);
+  font-size: 26px;
+  line-height: 1.95;
+  margin: 0;
+  color: var(--stone-10);
+  font-weight: 400;
+  letter-spacing: 0.005em;
+}
+.manifesto blockquote p { margin: 0 0 24px; }
+.manifesto blockquote p:last-child { margin-bottom: 0; }
+.manifesto .signature {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  color: var(--amber-30);
+  margin-top: 56px;
+  text-transform: uppercase;
+}
+
+/* ──────── Footer ──────── */
+.site-footer {
+  background: var(--ink);
+  color: var(--misty-cream);
+  padding: 96px 0 48px;
+  border-top: none;
+}
+.site-footer .logo { color: var(--misty-cream); }
+.site-footer .logo svg { color: var(--misty-cream) !important; }
+.site-footer .footer-tagline { color: var(--lantern-amber); }
+.site-footer .newsletter-blurb { color: rgba(239, 231, 213, 0.65); }
+.site-footer .footer-grid h4 { color: rgba(239, 231, 213, 0.5); }
+.site-footer .footer-grid ul a { color: rgba(239, 231, 213, 0.85); }
+.site-footer .footer-grid ul a:hover { color: var(--lantern-amber); }
+.site-footer .newsletter-form { border-bottom-color: rgba(239, 231, 213, 0.25); }
+.site-footer .newsletter-form input { color: var(--misty-cream); }
+.site-footer .newsletter-form input::placeholder { color: rgba(239, 231, 213, 0.4); }
+.site-footer .newsletter-form button { color: rgba(239, 231, 213, 0.65); }
+.site-footer .footer-base { color: rgba(239, 231, 213, 0.5); border-top-color: rgba(239, 231, 213, 0.12); }
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr repeat(3, 1fr);
+  gap: 48px;
+  margin-bottom: 64px;
+}
+.footer-grid h4 {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--stone-gray);
+  margin: 0 0 18px;
+  font-weight: 500;
+}
+.footer-grid ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+.footer-grid ul a { font-size: 14px; color: var(--stone-70); transition: color 240ms ease-in-out; }
+.footer-grid ul a:hover { color: var(--slate-charcoal); }
+.newsletter-blurb { font-size: 14px; color: var(--stone-70); line-height: 1.6; margin: 12px 0 16px; max-width: 320px; }
+.newsletter-form {
+  display: flex;
+  border-bottom: 1px solid var(--stone-30);
+  padding-bottom: 12px;
+  max-width: 320px;
+}
+.newsletter-form input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  padding: 8px 0;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--slate-charcoal);
+  outline: none;
+}
+.newsletter-form input::placeholder { color: var(--stone-gray); }
+.newsletter-form button {
+  background: transparent;
+  border: none;
+  color: var(--stone-gray);
+  padding: 4px 8px;
+  transition: color 240ms ease-in-out;
+}
+.newsletter-form button:hover { color: var(--lantern-amber); }
+.footer-base {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  padding-top: 32px;
+  border-top: 1px solid var(--hairline);
+  font-size: 12px;
+  color: var(--stone-gray);
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.footer-base .legal-links { display: flex; gap: 20px; }
+.footer-tagline {
+  font-size: 14px;
+  color: var(--slate-charcoal);
+  font-weight: 500;
+  margin: 16px 0 0;
+}
+@media (max-width: 880px) {
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 36px; }
+}
+@media (max-width: 540px) {
+  .footer-grid { grid-template-columns: 1fr; }
+  .nav { display: none; }
+}
+
+/* Stones illustration responsive */
+.stones-art svg, .logo-mark svg, .feature-card svg, .stone-card svg { display: block; }
+
+/* Subtle in-view animation */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal { opacity: 0; transform: translateY(12px); transition: opacity 480ms ease-out, transform 480ms ease-out; }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+<body>
+
+<!-- ─────────── SVG defs / symbols ─────────── -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- Stones logomark -->
+    <symbol id="i-logo" viewBox="0 0 24 24">
+      <ellipse cx="12" cy="20" rx="9" ry="1.5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="1 2" opacity="0.5"/>
+      <ellipse cx="12" cy="17" rx="7" ry="2.5" fill="currentColor"/>
+      <ellipse cx="13" cy="12.5" rx="4.5" ry="2.4" fill="currentColor"/>
+      <ellipse cx="12" cy="8.5" rx="2.6" ry="1.8" fill="currentColor"/>
+    </symbol>
+    <!-- Trust: shield -->
+    <symbol id="i-trust" viewBox="0 0 32 32">
+      <path d="M16 4 L26 8 V16 C26 22 21 26 16 28 C11 26 6 22 6 16 V8 Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M11 16 L15 20 L21 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <!-- Continuity: path -->
+    <symbol id="i-path" viewBox="0 0 32 32">
+      <path d="M5 26 C 9 22, 11 18, 13 14 S 19 6, 27 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      <circle cx="5" cy="26" r="1.6" fill="currentColor"/>
+      <circle cx="13" cy="14" r="1.6" fill="currentColor"/>
+      <circle cx="27" cy="6" r="1.6" fill="currentColor"/>
+    </symbol>
+    <!-- Community: stones -->
+    <symbol id="i-stones" viewBox="0 0 32 32">
+      <ellipse cx="10" cy="24" rx="5" ry="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      <ellipse cx="22" cy="24" rx="5" ry="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      <ellipse cx="16" cy="17" rx="4.5" ry="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      <ellipse cx="16" cy="11" rx="3" ry="1.8" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    </symbol>
+    <!-- Agency: compass -->
+    <symbol id="i-compass" viewBox="0 0 32 32">
+      <circle cx="16" cy="16" r="11" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      <path d="M16 8 L19 16 L16 24 L13 16 Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+      <circle cx="16" cy="16" r="1" fill="currentColor"/>
+    </symbol>
+    <!-- Feature icons -->
+    <symbol id="i-timeline" viewBox="0 0 24 24">
+      <line x1="4" y1="12" x2="20" y2="12" stroke="currentColor" stroke-width="1.5"/>
+      <circle cx="6" cy="12" r="2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      <circle cx="12" cy="12" r="2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      <circle cx="18" cy="12" r="2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    </symbol>
+    <symbol id="i-map" viewBox="0 0 24 24">
+      <path d="M9 4 L3 6 V20 L9 18 L15 20 L21 18 V4 L15 6 Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+      <line x1="9" y1="4" x2="9" y2="18" stroke="currentColor" stroke-width="1.5"/>
+      <line x1="15" y1="6" x2="15" y2="20" stroke="currentColor" stroke-width="1.5"/>
+    </symbol>
+    <symbol id="i-people" viewBox="0 0 24 24">
+      <circle cx="9" cy="9" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      <circle cx="17" cy="10" r="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      <path d="M3 20 C3 16 6 14 9 14 C12 14 15 16 15 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M15 20 C15 17 17 15 17 15 C17 15 21 16 21 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-qr" viewBox="0 0 24 24">
+      <rect x="4" y="4" width="6" height="6" fill="none" stroke="currentColor" stroke-width="1.5" rx="1"/>
+      <rect x="14" y="4" width="6" height="6" fill="none" stroke="currentColor" stroke-width="1.5" rx="1"/>
+      <rect x="4" y="14" width="6" height="6" fill="none" stroke="currentColor" stroke-width="1.5" rx="1"/>
+      <rect x="14" y="14" width="2.5" height="2.5" fill="currentColor"/>
+      <rect x="18.5" y="14" width="1.5" height="1.5" fill="currentColor"/>
+      <rect x="14" y="18.5" width="1.5" height="1.5" fill="currentColor"/>
+      <rect x="17" y="17" width="3" height="3" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-arrow" viewBox="0 0 16 16">
+      <path d="M3 8 H13 M9 4 L13 8 L9 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+
+    <!-- Hero stones overlay -->
+    <symbol id="hero-stones" viewBox="0 0 140 110">
+      <ellipse cx="70" cy="100" rx="60" ry="6" fill="rgba(0,0,0,0.18)"/>
+      <ellipse cx="50" cy="92" rx="28" ry="9" fill="#3F4744"/>
+      <ellipse cx="92" cy="92" rx="22" ry="8" fill="#5B6660"/>
+      <ellipse cx="68" cy="76" rx="26" ry="9" fill="#4A5450"/>
+      <ellipse cx="74" cy="58" rx="18" ry="7" fill="#3F4744"/>
+      <ellipse cx="70" cy="44" rx="11" ry="5" fill="#5B6660"/>
+      <ellipse cx="69" cy="34" rx="6" ry="3" fill="#C4923D"/>
+    </symbol>
+
+    <!-- Brand story stones art -->
+    <symbol id="story-stones" viewBox="0 0 220 180">
+      <line x1="10" y1="160" x2="210" y2="160" stroke="#C8CDC9" stroke-width="1" stroke-dasharray="2 4"/>
+      <ellipse cx="110" cy="158" rx="80" ry="2" fill="#C8CDC9" opacity="0.5"/>
+      <!-- bottom row -->
+      <ellipse cx="78" cy="148" rx="34" ry="11" fill="none" stroke="#5B6660" stroke-width="1.5"/>
+      <ellipse cx="138" cy="148" rx="28" ry="10" fill="none" stroke="#5B6660" stroke-width="1.5"/>
+      <!-- middle row -->
+      <ellipse cx="108" cy="124" rx="32" ry="11" fill="none" stroke="#5B6660" stroke-width="1.5"/>
+      <!-- next row -->
+      <ellipse cx="100" cy="100" rx="22" ry="9" fill="none" stroke="#5B6660" stroke-width="1.5"/>
+      <ellipse cx="128" cy="102" rx="14" ry="7" fill="none" stroke="#5B6660" stroke-width="1.5"/>
+      <!-- top -->
+      <ellipse cx="110" cy="80" rx="14" ry="7" fill="none" stroke="#5B6660" stroke-width="1.5"/>
+      <!-- amber crown -->
+      <ellipse cx="110" cy="64" rx="8" ry="4.5" fill="#C4923D"/>
+      <!-- sun rays / dawn -->
+      <circle cx="180" cy="52" r="14" fill="#FBF1DD"/>
+      <circle cx="180" cy="52" r="6" fill="#E5C485" opacity="0.6"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ─────────── HEADER ─────────── -->
+<header class="site-header" id="siteHeader" data-screen-label="Header">
+  <div class="container header-inner">
+    <a href="#top" class="logo" aria-label="Cairn home">
+      <svg class="logo-mark" aria-hidden="true" style="color: var(--slate-charcoal)"><use href="#i-logo"/></svg>
+      <span>cairn</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#story">소개</a>
+      <a href="#stones">가치</a>
+      <a href="#features">기능</a>
+      <a href="#pricing">요금</a>
+      <a href="#partners">파트너십</a>
+    </nav>
+    <div class="header-actions">
+      <a href="#" class="login">로그인</a>
+      <a href="#" class="btn btn-primary">시작하기 <svg width="14" height="14" class="arrow"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</header>
+
+<!-- ─────────── HERO ─────────── -->
+<section class="hero" id="top" data-screen-label="01 Hero">
+  <div class="container hero-grid">
+    <div>
+      <div class="hero-eyebrow">
+        <span class="dot"></span>
+        <span class="eyebrow">Cairn · 다음 사람을 위한 길잡이</span>
+      </div>
+      <h1 class="display">
+        <span class="br">한 사람이 남긴 돌이,</span>
+        <span class="br">다음 사람의 길이 됩니다.</span>
+      </h1>
+      <p class="lead">
+        지적장애 가족의 생애주기를 함께 걷는 디지털 길잡이.
+        흩어진 기록을 한 길로 잇고, 먼저 걸은 가족의 표식을 다음 가족에게 전합니다.
+      </p>
+      <div class="hero-actions">
+        <a href="#" class="btn btn-primary">시작하기 — 무료로 첫 돌 쌓기 <svg width="14" height="14" class="arrow"><use href="#i-arrow"/></svg></a>
+        <a href="#features" class="btn btn-secondary">서비스 소개 보기</a>
+      </div>
+      <div class="hero-meta">
+        <div class="avatars" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <div class="text">
+          현재 <strong>1,204가족</strong>이 함께 걷고 있습니다.<br/>
+          12개 복지관 · 4개 특수학교 파트너 운영 중
+        </div>
+      </div>
+    </div>
+    <div class="hero-image" role="img" aria-label="새벽 산길에 쌓인 돌무더기">
+      <span class="hero-figcaption">FIG 01 · TRAIL AT DAWN</span>
+      <svg class="stones-overlay" viewBox="0 0 140 110" aria-hidden="true"><use href="#hero-stones"/></svg>
+      <span class="placeholder-tag">photography // 새벽 산길 · 발걸음 · 손</span>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────── S-02 BRAND STORY ─────────── -->
+<section class="story section-cream" id="story" data-screen-label="02 Cairn 소개">
+  <div class="container">
+    <div style="text-align:center">
+      <svg class="stones-art" viewBox="0 0 220 180" style="color: var(--stone-gray)" aria-hidden="true"><use href="#story-stones"/></svg>
+      <div class="pron">Cairn  /  keərn  /  케언</div>
+      <p class="source">
+        스코틀랜드 게일어 <em>càrn</em>에서 유래.<br/>
+        등산로에서 앞서간 사람이 다음 사람을 위해 쌓아둔 돌무더기.<br/>
+        길을 잃지 않도록, 다음 사람이 같은 헤맴을 겪지 않도록 남기는 표식.
+      </p>
+      <div class="divider"></div>
+      <p class="lead">
+        한 가족의 기록이,<br/>다음 가족의 이정표가 됩니다.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────── S-03 FOUR STONES ─────────── -->
+<section class="section-stones" id="stones" data-screen-label="03 Four Stones">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">— Four Stones · 네 개의 돌</span>
+      <h2 class="h1">Cairn을 지탱하는<br/>네 개의 돌.</h2>
+      <p class="body-l" style="max-width:560px;margin-top:8px">
+        어느 하나라도 빠지면 무너집니다. 우리가 흔들릴 때마다 돌아오는 네 개의 기준입니다.
+      </p>
+    </div>
+
+    <div class="stones-grid">
+      <article class="stone-card">
+        <div class="stone-num">— 01</div>
+        <svg class="icon" viewBox="0 0 32 32" aria-hidden="true"><use href="#i-trust"/></svg>
+        <div class="label-en">Trust</div>
+        <div class="label-ko">신뢰</div>
+        <p class="desc">의료·민감 정보를 다루는 만큼 보안과 윤리를 토대로. ISMS-P · 외부 감사 · 임상 자문단.</p>
+      </article>
+      <article class="stone-card">
+        <div class="stone-num">— 02</div>
+        <svg class="icon" viewBox="0 0 32 32" aria-hidden="true"><use href="#i-path"/></svg>
+        <div class="label-en">Continuity</div>
+        <div class="label-ko">연속성</div>
+        <p class="desc">파편화된 기록을 생애주기 6단계에 걸쳐 중단 없이 잇습니다. 기관과 기관을 잇는 한 길.</p>
+      </article>
+      <article class="stone-card">
+        <div class="stone-num">— 03</div>
+        <svg class="icon" viewBox="0 0 32 32" aria-hidden="true"><use href="#i-stones"/></svg>
+        <div class="label-en">Community</div>
+        <div class="label-ko">연대</div>
+        <p class="desc">한 가족의 경험은 공동체의 자산입니다. 우리는 서로의 이정표가 됩니다.</p>
+      </article>
+      <article class="stone-card">
+        <div class="stone-num">— 04</div>
+        <svg class="icon" viewBox="0 0 32 32" aria-hidden="true"><use href="#i-compass"/></svg>
+        <div class="label-en">Agency</div>
+        <div class="label-ko">자기결정</div>
+        <p class="desc">당사자가 자신의 삶과 길을 스스로 선택할 수 있도록 데이터로 조력합니다.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────── S-04 AUDIENCE TABS ─────────── -->
+<section class="section-cream" id="audience" data-screen-label="04 대상별">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">— Who walks with us</span>
+      <h2 class="h1">당신의 자리에 맞는,<br/>당신의 카피.</h2>
+    </div>
+
+    <div class="audience-tabs" role="tablist">
+      <button class="active" data-aud="guardian" role="tab"><span class="tab-num">01</span>보호자</button>
+      <button data-aud="person" role="tab"><span class="tab-num">02</span>당사자</button>
+      <button data-aud="professional" role="tab"><span class="tab-num">03</span>전문가</button>
+      <button data-aud="support" role="tab"><span class="tab-num">04</span>활동지원사</button>
+    </div>
+
+    <div class="audience-panel" id="audPanel">
+      <!-- filled by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ─────────── S-05 FEATURES ─────────── -->
+<section class="section-stones" id="features" data-screen-label="05 Features">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">— Layer 3 · 기능</span>
+      <h2 class="h1">한 곳에서, 생애 전체를.</h2>
+      <p class="body-l" style="max-width:580px">
+        통합 기록부터 응급 대응까지. 흩어진 정보를 끊김 없는 하나의 길로 잇습니다.
+      </p>
+    </div>
+
+    <div class="features-grid">
+      <article class="feature-card">
+        <span class="index">— 01 / Lifelog</span>
+        <span class="icon-wrap"><svg width="20" height="20"><use href="#i-timeline"/></svg></span>
+        <h3>생애주기 연속 기록</h3>
+        <p>영유아기부터 성인기까지, 사진·음성·영상으로 단 하나의 타임라인. 기관이 바뀌어도 끊기지 않습니다.</p>
+      </article>
+      <article class="feature-card">
+        <span class="index">— 02 / Matching</span>
+        <span class="icon-wrap"><svg width="20" height="20"><use href="#i-map"/></svg></span>
+        <h3>AI 맞춤 복지 매칭</h3>
+        <p>당사자 프로파일에 맞는 복지 급여와 프로그램을 추천. 흩어진 신청 절차를 한 줄로 정리합니다.</p>
+      </article>
+      <article class="feature-card">
+        <span class="index">— 03 / Community</span>
+        <span class="icon-wrap"><svg width="20" height="20"><use href="#i-people"/></svg></span>
+        <h3>자조모임 커뮤니티</h3>
+        <p>먼저 걸은 가족과 연결되어 경험을 나눕니다. "당신이 헤맸던 길에, 누군가는 헤매지 않도록."</p>
+      </article>
+      <article class="feature-card">
+        <span class="index">— 04 / Safety</span>
+        <span class="icon-wrap"><svg width="20" height="20"><use href="#i-qr"/></svg></span>
+        <h3>QR 응급카드</h3>
+        <p>계정 없이 3초 안에 응급 정보를 확인. 긴급 상황에서도 동의된 정보만 정확히 전달됩니다.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────── S-06 PRICING ─────────── -->
+<section class="section-cream" id="pricing" data-screen-label="06 Pricing">
+  <div class="container">
+    <div class="section-head" style="text-align:center;align-items:center;margin-left:auto;margin-right:auto">
+      <span class="eyebrow">— Pricing</span>
+      <h2 class="h1" style="text-align:center">당신의 여정에 맞게.</h2>
+      <p class="body-l" style="text-align:center;max-width:520px;margin:0 auto">
+        무료로 시작해, 필요한 만큼만 더하세요. 기관 도입은 별도 협의합니다.
+      </p>
+    </div>
+
+    <div class="pricing-grid">
+      <article class="pricing-card">
+        <div class="plan-name">Free · 무료</div>
+        <div>
+          <div class="plan-price">0<span class="unit"> 원 / 월</span></div>
+          <div class="plan-tagline" style="margin-top:8px">첫 돌을 쌓는 모든 보호자에게.</div>
+        </div>
+        <ul>
+          <li>복약·기분·일과 기록 무제한</li>
+          <li>기본 복지 추천 월 5건</li>
+          <li>커뮤니티 읽기 권한</li>
+          <li>QR 응급카드 1매</li>
+        </ul>
+        <a href="#" class="btn btn-secondary">무료로 시작하기</a>
+      </article>
+
+      <article class="pricing-card featured">
+        <div class="plan-name">Personal · 개인</div>
+        <div>
+          <div class="plan-price">9,900<span class="unit"> 원 / 월</span></div>
+          <div class="plan-tagline" style="margin-top:8px">기록을 깊게, 매칭을 정밀하게.</div>
+        </div>
+        <ul>
+          <li>모든 기록 무제한 + 음성 메모</li>
+          <li>AI 완전 개인화 매칭</li>
+          <li>커뮤니티 모임 개설 권한</li>
+          <li>IEP·복지 신청서 PDF 무제한</li>
+          <li>가족 4인 공유 계정</li>
+        </ul>
+        <a href="#" class="btn btn-primary">14일 무료 체험 <svg width="14" height="14" class="arrow"><use href="#i-arrow"/></svg></a>
+      </article>
+
+      <article class="pricing-card">
+        <div class="plan-name">Institution · 기관</div>
+        <div>
+          <div class="plan-price">50,000<span class="unit"> 원~ / 월</span></div>
+          <div class="plan-tagline" style="margin-top:8px">복지관·특수학교·지자체.</div>
+        </div>
+        <ul>
+          <li>전문가 계정 포함 (5석~)</li>
+          <li>기관 관리 포털 + 권한 관리</li>
+          <li>당사자 단체 이용 라이선스</li>
+          <li>위·수탁 계약, 데이터 처리 동의서</li>
+        </ul>
+        <a href="#contact" class="btn btn-secondary">도입 문의하기</a>
+      </article>
+    </div>
+    <p class="caption" style="text-align:center;margin-top:32px">
+      복지관·특수학교 단체 이용은 기관 플랜을 확인하세요. 모든 플랜은 ISMS-P 보안 기준을 따릅니다.
+    </p>
+  </div>
+</section>
+
+<!-- ─────────── S-07 PARTNERS ─────────── -->
+<section class="section-stones" id="partners" data-screen-label="07 Partners">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">— Partnership</span>
+      <h2 class="h1">함께 길을 만드는<br/>기관·지자체에게.</h2>
+      <p class="body-l" style="max-width:560px">
+        한 기관의 데이터가 한 도시의 정책이 됩니다. 파일럿부터 전국 확산까지 함께합니다.
+      </p>
+    </div>
+
+    <div class="partners-grid">
+      <article class="partner-card">
+        <span class="tag">B2B · 복지기관 · 특수학교</span>
+        <h3>"한 명의 이용자, 한 화면에서."</h3>
+        <p>흩어진 기록을 매번 새로 취합하지 않아도 됩니다. 동의 기반 통합 뷰, IEP 공동 작성, 케이스 관리 — 전문가의 첫 만남을 30분 단축합니다.</p>
+        <div class="audience-list">
+          <span>복지관</span><span>특수학교</span><span>주간보호</span><span>발달센터</span>
+        </div>
+        <a href="#contact" class="btn btn-secondary">파일럿 신청하기 <svg width="14" height="14" class="arrow"><use href="#i-arrow"/></svg></a>
+      </article>
+      <article class="partner-card">
+        <span class="tag">B2G · 지자체</span>
+        <h3>"어떤 주민도 혼자 헤매지 않도록."</h3>
+        <p>익명 통계 기반 정책 인사이트와 위기 조기 신호. 사각지대를 미리 발견하고, 부서 간 데이터를 동의 기반으로 연계합니다.</p>
+        <div class="audience-list">
+          <span>지자체</span><span>보건소</span><span>복지부</span><span>교육청</span>
+        </div>
+        <a href="#contact" class="btn btn-secondary">파트너십 문의 <svg width="14" height="14" class="arrow"><use href="#i-arrow"/></svg></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────── S-08 MANIFESTO ─────────── -->
+<section class="manifesto" data-screen-label="08 Manifesto">
+  <div class="container">
+    <span class="eyebrow">Manifesto</span>
+    <blockquote>
+      <p>우리는 믿습니다.</p>
+      <p>어떤 가족도 같은 길을<br/>처음부터 다시 헤매서는 안 된다는 것을.</p>
+      <p>한 사람의 막막함은<br/>다른 사람의 지혜가 될 수 있다는 것을.</p>
+      <p>작은 돌 하나가,<br/>누군가에게는 등대가 된다는 것을.</p>
+      <p>우리는 길을 만들지 않습니다.<br/>길은 이미 그곳에 있었습니다.</p>
+      <p>한 번에 한 돌씩.<br/>한 가족씩. 끊기지 않는 길로.</p>
+    </blockquote>
+    <div class="signature">— Cairn</div>
+  </div>
+</section>
+
+<!-- ─────────── FOOTER ─────────── -->
+<footer class="site-footer" id="contact" data-screen-label="09 Footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a href="#top" class="logo" style="margin-bottom:0">
+          <svg class="logo-mark" aria-hidden="true" style="color: var(--slate-charcoal)"><use href="#i-logo"/></svg>
+          <span>cairn</span>
+        </a>
+        <p class="footer-tagline">Marking the path forward.</p>
+        <p class="newsletter-blurb">전환기 알림·신규 기능·정책 인사이트를 격주로 보내드립니다.</p>
+        <form class="newsletter-form" onsubmit="event.preventDefault(); this.querySelector('input').value=''; this.querySelector('button').textContent='✓ 등록됨';">
+          <input type="email" placeholder="email@example.com" aria-label="이메일 주소" required />
+          <button type="submit" aria-label="구독">→</button>
+        </form>
+      </div>
+      <div>
+        <h4>Service</h4>
+        <ul>
+          <li><a href="#story">소개</a></li>
+          <li><a href="#stones">가치</a></li>
+          <li><a href="#features">기능</a></li>
+          <li><a href="#pricing">요금</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Partnership</h4>
+        <ul>
+          <li><a href="#partners">B2B 복지기관</a></li>
+          <li><a href="#partners">B2G 지자체</a></li>
+          <li><a href="#contact">파일럿 신청</a></li>
+          <li><a href="mailto:team@cairn.kr">team@cairn.kr</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About</a></li>
+          <li><a href="#">언론·미디어</a></li>
+          <li><a href="#">채용</a></li>
+          <li><a href="#">블로그</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-base">
+      <div>
+        © 2026 Cairn Inc. · 사업자등록번호 000-00-00000<br/>
+        서울특별시 OO구 OO로 00, 00층 · 대표 OOO
+      </div>
+      <div class="legal-links">
+        <a href="#">개인정보처리방침</a>
+        <a href="#">서비스 이용약관</a>
+        <a href="#">ISMS-P</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="tweaks-panel.jsx"></script>
+
+<script>
+/* ──────── Audience tab logic ──────── */
+const AUDIENCE = {
+  guardian: {
+    quote: "매번 처음부터 설명하지 않아도 되는 곳.",
+    desc: "한 번 기록하면 다음 기관에도 이어집니다. 복약, 병력, IEP, 복지 급여를 한 곳에서 — 22년의 돌봄이 흩어지지 않도록.",
+    pain: "병원·복지관·학교를 옮길 때마다 같은 이야기를 반복해야 한다.",
+    promise: "한 번 쓴 기록이 평생 따라간다.",
+    cta: "보호자로 시작하기",
+    quoteBlock: "22년 돌봄의 기록이 이제 한 앱에 있어요. 처음 만나는 선생님께도 5분이면 우리 아이를 소개해요.",
+    name: "김미영", role: "보호자 · 52세 · 서울"
+  },
+  person: {
+    quote: "내 길은 내가 표시합니다.",
+    desc: "이모지와 내 사진으로 오늘 기분을 기록하고, 내가 좋아하는 프로그램을 직접 찾아보세요. 의사 결정에 내가 함께합니다.",
+    pain: "내 의사가 보호자의 의사로 대체되곤 한다.",
+    promise: "자기 기록·자기 결정의 도구.",
+    cta: "당사자로 시작하기",
+    quoteBlock: "저도 제 이야기를 할 수 있어요. 오늘 좋았던 일, 싫었던 일을 사진으로 남겨요.",
+    name: "이민준", role: "당사자 · 22세 · 인천"
+  },
+  professional: {
+    quote: "한 명의 이용자, 한 화면에서.",
+    desc: "동의 기반 통합 뷰로 케이스를 빠르게 파악하고, IEP를 함께 작성하세요. 첫 만남이 30분 단축됩니다.",
+    pain: "흩어진 기록을 매번 새로 취합해야 한다.",
+    promise: "동의 기반 통합 뷰, 더 빠른 첫 만남.",
+    cta: "전문가로 시작하기",
+    quoteBlock: "12명 케이스를 하나의 앱으로 관리해요. 신규 이용자도 첫 미팅에서 바로 IEP를 시작할 수 있어요.",
+    name: "이수진", role: "특수교사 · 34세 · 광주"
+  },
+  support: {
+    quote: "30초 안에 기록하고, 바로 현장으로.",
+    desc: "음성 메모로 행동로그를 빠르게 남기고, QR로 응급 정보를 즉시 확인하세요. 한 손으로도 충분합니다.",
+    pain: "이동 중·현장에서 기록하기 어렵다.",
+    promise: "음성·QR 기반 30초 기록.",
+    cta: "활동지원사로 시작하기",
+    quoteBlock: "현장에서 한 손으로도 기록할 수 있어요. 음성 메모면 충분해요.",
+    name: "장현수", role: "활동지원사 · 28세 · 부산"
+  }
+};
+
+const tabs = document.querySelectorAll(".audience-tabs button");
+const panel = document.getElementById("audPanel");
+
+function renderAud(key) {
+  const a = AUDIENCE[key];
+  panel.innerHTML = `
+    <div>
+      <p class="audience-quote">${a.quote}</p>
+      <p class="audience-desc">${a.desc}</p>
+      <div class="audience-pain">
+        <div class="label">Pain</div>
+        <div class="text">${a.pain}</div>
+      </div>
+      <div class="audience-pain">
+        <div class="label">Promise</div>
+        <div class="text">${a.promise}</div>
+      </div>
+      <a href="#" class="btn btn-primary">${a.cta} <svg width="14" height="14" class="arrow"><use href="#i-arrow"/></svg></a>
+    </div>
+    <aside class="testimonial">
+      <div class="stamp">user voice · 인터뷰 발췌</div>
+      <blockquote>"${a.quoteBlock}"</blockquote>
+      <div class="author">
+        <span class="avatar"></span>
+        <div>
+          <div class="who">${a.name}</div>
+          <div class="role">${a.role}</div>
+        </div>
+      </div>
+    </aside>
+  `;
+}
+
+tabs.forEach(t => {
+  t.addEventListener("click", () => {
+    tabs.forEach(x => x.classList.remove("active"));
+    t.classList.add("active");
+    renderAud(t.dataset.aud);
+  });
+});
+renderAud("guardian");
+
+/* ──────── Header scrolled state ──────── */
+const header = document.getElementById("siteHeader");
+function onScroll() {
+  if (window.scrollY > 8) header.classList.add("scrolled");
+  else header.classList.remove("scrolled");
+}
+window.addEventListener("scroll", onScroll, { passive: true });
+onScroll();
+
+/* ──────── Reveal on scroll ──────── */
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add("in"); });
+}, { threshold: 0.1 });
+document.querySelectorAll("section .section-head, .stone-card, .feature-card, .pricing-card, .partner-card, .testimonial").forEach(el => {
+  el.classList.add("reveal");
+  io.observe(el);
+});
+</script>
+
+<!-- ──────── Tweaks panel ──────── -->
+<script type="text/babel" data-presets="env,react">
+const { useEffect } = React;
+const root = document.createElement("div");
+document.body.appendChild(root);
+
+function TweaksApp() {
+  const [t, setTweak] = useTweaks(TWEAK_DEFAULTS);
+
+  useEffect(() => {
+    const r = document.documentElement.style;
+    // accent visibility
+    const amber = t.showAccent ? "#C4923D" : "#5B6660";
+    r.setProperty("--lantern-amber", amber);
+    // density
+    document.body.style.setProperty("--gutter", t.density === "compact" ? "24px" : "32px");
+    document.querySelectorAll("section").forEach(s => {
+      if (s.classList.contains("manifesto")) return;
+      s.style.padding = t.density === "compact" ? "96px 0" : "144px 0";
+    });
+    // hero variant
+    const heroImg = document.querySelector(".hero-image");
+    const heroGrid = document.querySelector(".hero-grid");
+    if (heroImg && heroGrid) {
+      if (t.heroVariant === "centered") {
+        heroImg.style.display = "none";
+        heroGrid.style.gridTemplateColumns = "1fr";
+        heroGrid.style.maxWidth = "780px";
+        heroGrid.style.margin = "0 auto";
+        heroGrid.style.textAlign = "center";
+      } else {
+        heroImg.style.display = "";
+        heroGrid.style.gridTemplateColumns = "";
+        heroGrid.style.maxWidth = "";
+        heroGrid.style.textAlign = "";
+      }
+    }
+    // stone style
+    document.querySelectorAll(".stone-card").forEach(c => {
+      if (t.stoneStyle === "filled") {
+        c.style.background = "var(--stone-90)";
+        c.style.color = "var(--stone-10)";
+        c.style.borderColor = "var(--stone-70)";
+      } else {
+        c.style.background = "";
+        c.style.color = "";
+        c.style.borderColor = "";
+      }
+    });
+  }, [t]);
+
+  return (
+    <TweaksPanel title="Tweaks">
+      <TweakSection title="Hero">
+        <TweakRadio label="Layout" value={t.heroVariant} options={[{value:"split",label:"Split"},{value:"centered",label:"Centered"}]} onChange={v => setTweak("heroVariant", v)} />
+      </TweakSection>
+      <TweakSection title="Brand">
+        <TweakToggle label="Lantern Amber 강조" value={t.showAccent} onChange={v => setTweak("showAccent", v)} />
+        <TweakRadio label="Stone cards" value={t.stoneStyle} options={[{value:"outline",label:"Outline"},{value:"filled",label:"Dark"}]} onChange={v => setTweak("stoneStyle", v)} />
+      </TweakSection>
+      <TweakSection title="Density">
+        <TweakRadio label="Section padding" value={t.density} options={[{value:"spacious",label:"Spacious"},{value:"compact",label:"Compact"}]} onChange={v => setTweak("density", v)} />
+      </TweakSection>
+    </TweaksPanel>
+  );
+}
+
+ReactDOM.createRoot(root).render(<TweaksApp />);
+</script>
+
+</body>
+</html>

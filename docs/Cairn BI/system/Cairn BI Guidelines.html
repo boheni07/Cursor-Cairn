@@ -1,0 +1,1650 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Cairn · Brand Identity Guidelines</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet" />
+<style>
+:root {
+  --cream: #EFE7D5;
+  --cream-2: #E8DCC2;
+  --cream-3: #DED4BD;
+  --ink: #15191A;
+  --ink-soft: #1A1F1D;
+  --amber: #C4923D;
+  --amber-soft: #E5C485;
+  --stone: #5B6660;
+  --hairline: rgba(26, 31, 29, 0.18);
+  --grid: rgba(26, 31, 29, 0.08);
+  --font-sans: "Pretendard", "Inter", -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: #cfc6b3;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: -0.005em;
+}
+
+/* Each "page" is an A-shaped editorial spread, stacked */
+.page {
+  width: 1280px;
+  min-height: 860px;
+  margin: 32px auto;
+  background: var(--cream);
+  padding: 64px 72px;
+  position: relative;
+  box-shadow: 0 6px 32px rgba(0,0,0,0.08);
+}
+.page.dark { background: var(--ink); color: var(--cream); }
+.page.cream2 { background: var(--cream-2); }
+
+/* Page chrome */
+.page-chrome {
+  position: absolute;
+  top: 32px; left: 72px; right: 72px;
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--stone);
+}
+.page.dark .page-chrome { color: rgba(239,231,213,0.55); }
+.page-chrome .pgnum::before { content: "/ "; opacity: 0.6; }
+.page-foot {
+  position: absolute;
+  bottom: 32px; left: 72px; right: 72px;
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--stone);
+  padding-top: 16px;
+  border-top: 1px solid var(--hairline);
+}
+.page.dark .page-foot { color: rgba(239,231,213,0.55); border-top-color: rgba(239,231,213,0.18); }
+
+.page-body { margin-top: 56px; padding-bottom: 64px; }
+
+h1, h2, h3, h4 { margin: 0; font-weight: 500; letter-spacing: -0.02em; }
+
+/* ── Cover ── */
+.cover { padding: 0; height: 920px; display: flex; flex-direction: column; }
+.cover-top {
+  flex: 0 0 auto;
+  padding: 56px 72px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--stone);
+}
+.cover-mid {
+  flex: 1;
+  padding: 0 72px;
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 56px;
+  align-items: end;
+}
+.cover-mid h1 {
+  font-size: 144px;
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+  font-weight: 500;
+}
+.cover-mid h1 em { font-style: normal; color: var(--amber); }
+.cover-bot {
+  border-top: 1px solid var(--ink);
+  padding: 32px 72px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--stone);
+}
+.cover-bot strong { display: block; color: var(--ink); font-weight: 500; font-size: 13px; letter-spacing: 0; text-transform: none; font-family: var(--font-sans); margin-top: 4px; }
+
+/* ── TOC ── */
+.toc {
+  border-top: 1px solid var(--ink);
+}
+.toc-row {
+  display: grid;
+  grid-template-columns: 80px 1fr 80px;
+  border-bottom: 1px solid var(--hairline);
+  padding: 24px 0;
+  align-items: baseline;
+  transition: background 0.15s ease;
+}
+.toc-row:hover { background: rgba(26, 31, 29, 0.02); }
+.toc-num {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  color: var(--stone);
+}
+.toc-title {
+  font-size: 24px;
+  letter-spacing: -0.018em;
+  font-weight: 500;
+}
+.toc-title small {
+  display: block;
+  font-size: 13px;
+  font-weight: 400;
+  color: rgba(26, 31, 29, 0.6);
+  letter-spacing: -0.005em;
+  margin-top: 2px;
+}
+.toc-page {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  text-align: right;
+  color: var(--stone);
+}
+
+/* ── Section title page ── */
+.sec-title {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 64px;
+  align-items: center;
+  min-height: 600px;
+}
+.sec-title .sec-mark {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.2em;
+  color: var(--amber);
+  text-transform: uppercase;
+}
+.sec-title h2 {
+  font-size: 96px;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+}
+.sec-title .lede {
+  font-size: 18px;
+  line-height: 1.7;
+  color: rgba(26,31,29,0.75);
+  margin-top: 32px;
+  max-width: 560px;
+}
+.page.dark .sec-title .lede { color: rgba(239,231,213,0.7); }
+
+/* ── Two-column spread ── */
+.spread {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 64px;
+}
+.spread .col-left h3 {
+  font-size: 36px;
+  line-height: 1.1;
+  letter-spacing: -0.022em;
+  margin-bottom: 20px;
+}
+.spread .col-left .kicker {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  color: var(--amber);
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+.spread .col-left p {
+  font-size: 15px;
+  line-height: 1.75;
+  color: rgba(26,31,29,0.75);
+  margin: 0 0 18px;
+  max-width: 460px;
+}
+.page.dark .spread .col-left p { color: rgba(239,231,213,0.72); }
+
+.spread .col-right { display: flex; flex-direction: column; gap: 24px; }
+
+/* ── Cards / blocks ── */
+.block {
+  border: 1px solid var(--hairline);
+  padding: 32px;
+  position: relative;
+}
+.page.dark .block { border-color: rgba(239,231,213,0.18); }
+.block .block-tag {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.16em;
+  color: var(--stone);
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+.page.dark .block .block-tag { color: rgba(239,231,213,0.55); }
+
+/* Color tokens */
+.color-stack { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.color-card {
+  border: 1px solid var(--hairline);
+  overflow: hidden;
+}
+.swatch { aspect-ratio: 1.2; }
+.color-info { padding: 16px 18px; background: var(--cream); border-top: 1px solid var(--hairline); }
+.color-info .name { font-size: 14px; font-weight: 500; }
+.color-info .hex { font-family: var(--font-mono); font-size: 11px; color: var(--stone); margin-top: 4px; letter-spacing: 0.04em; }
+.color-info .role { font-family: var(--font-mono); font-size: 10.5px; color: var(--stone); margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--hairline); letter-spacing: 0.12em; text-transform: uppercase; }
+
+/* Type specimens */
+.type-row {
+  border-top: 1px solid var(--hairline);
+  padding: 24px 0;
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 32px;
+  align-items: baseline;
+}
+.type-row:first-child { border-top: none; padding-top: 0; }
+.type-meta {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--stone);
+}
+.type-meta .name { color: var(--ink); font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 4px; }
+.type-spec { line-height: 1; letter-spacing: -0.02em; }
+
+/* Voice grid */
+.voice-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 1px solid var(--ink);
+}
+.voice-grid > div { padding: 28px; border-right: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+.voice-grid > div:nth-child(2n) { border-right: none; }
+.voice-grid > div:nth-last-child(-n+2) { border-bottom: none; }
+.voice-grid .yes { background: var(--cream); }
+.voice-grid .no { background: var(--cream-2); }
+.voice-grid .vh {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--stone);
+  margin-bottom: 16px;
+  display: flex; align-items: center; gap: 8px;
+}
+.voice-grid .vh::before {
+  content: "";
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--amber);
+}
+.voice-grid .no .vh::before { background: var(--stone); }
+.voice-grid p { font-size: 15px; line-height: 1.6; color: rgba(26,31,29,0.78); margin: 0 0 8px; }
+.voice-grid p.example { font-style: italic; color: rgba(26,31,29,0.65); border-left: 2px solid var(--amber); padding-left: 14px; }
+.voice-grid .no p.example { border-left-color: var(--stone); opacity: 0.65; }
+
+/* Imagery */
+.img-tile {
+  background: var(--cream-3);
+  aspect-ratio: 4 / 3;
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+.img-tile.tall { aspect-ratio: 3 / 4; }
+.img-tile .ph {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.18em;
+  color: var(--stone);
+  text-transform: uppercase;
+}
+.img-tile .ph::before {
+  content: "";
+  display: block;
+  width: 1px; height: 32px;
+  background: var(--stone);
+  margin: 0 auto 14px;
+  opacity: 0.4;
+}
+
+/* Application mosaic */
+.mosaic {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 12px;
+  height: 560px;
+}
+.mosaic > div { background: var(--cream-2); padding: 28px; position: relative; display: flex; flex-direction: column; justify-content: space-between; }
+.mosaic .biz { grid-row: 1 / span 2; background: var(--cream); border: 1px solid var(--hairline); }
+.mosaic .web { background: var(--ink); color: var(--cream); }
+.mosaic .pkg { background: var(--amber); color: var(--ink); }
+.mosaic .merch { background: var(--cream-3); }
+.mosaic .ad { background: var(--cream-2); border: 1px solid var(--hairline); }
+.mosaic .mtag { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; opacity: 0.65; }
+
+/* Co-brand */
+.co-row {
+  display: grid;
+  grid-template-columns: 1fr 80px 1fr;
+  align-items: center;
+  padding: 32px 0;
+  border-bottom: 1px solid var(--hairline);
+  gap: 32px;
+}
+.co-row:last-child { border-bottom: none; }
+.co-cell { text-align: center; }
+.co-divider {
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--stone);
+}
+.co-divider::before, .co-divider::after { content: ""; display: block; width: 1px; height: 24px; background: var(--hairline); margin: 8px auto; }
+
+/* Legal */
+.legal-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--ink);
+  border: 1px solid var(--ink);
+}
+.legal-grid > div { background: var(--cream); padding: 28px 32px; }
+.legal-grid .label { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.18em; color: var(--stone); text-transform: uppercase; margin-bottom: 12px; }
+.legal-grid .v { font-size: 18px; font-weight: 500; letter-spacing: -0.01em; line-height: 1.4; }
+.legal-grid .sub { margin-top: 8px; font-size: 13px; color: rgba(26,31,29,0.65); line-height: 1.55; }
+
+/* Closing */
+.closing {
+  text-align: center;
+  padding: 96px 0 72px;
+}
+.closing p {
+  font-size: 40px;
+  line-height: 1.25;
+  letter-spacing: -0.022em;
+  font-weight: 500;
+  margin: 0 auto;
+  max-width: 760px;
+}
+.closing .by {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--stone);
+  margin-top: 32px;
+  text-transform: uppercase;
+}
+
+/* Mark size helper */
+.mark-row { display: flex; align-items: flex-end; gap: 32px; padding: 24px 0; }
+.mark-row .it { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.mark-row .it span { font-family: var(--font-mono); font-size: 10px; color: var(--stone); letter-spacing: 0.1em; }
+
+@media (max-width: 1340px) {
+  .page { width: calc(100vw - 32px); padding: 48px 40px; }
+  .page-chrome, .page-foot { left: 40px; right: 40px; }
+  .cover-mid h1 { font-size: 92px; }
+  .cover-top, .cover-mid, .cover-bot { padding-left: 40px; padding-right: 40px; }
+  .sec-title h2 { font-size: 64px; }
+  .spread, .sec-title { grid-template-columns: 1fr; gap: 32px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ─────────────────────────────────────────────────────────
+     Shared SVG: the Cairn mark
+     ───────────────────────────────────────────────────────── -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="cairn-mark" viewBox="0 0 240 240">
+      <path d="M 24 200 C 24 184, 64 168, 120 168 C 176 168, 216 184, 216 200 C 216 216, 176 226, 120 226 C 64 226, 24 216, 24 200 Z" fill="currentColor"/>
+      <path d="M 36 138 C 36 124, 70 112, 116 112 C 162 112, 196 124, 196 138 C 196 152, 162 162, 116 162 C 70 162, 36 152, 36 138 Z" fill="currentColor"/>
+      <path d="M 64 88 C 64 78, 90 70, 122 70 C 154 70, 178 78, 178 88 C 178 98, 154 106, 122 106 C 90 106, 64 98, 64 88 Z" fill="currentColor"/>
+      <circle cx="120" cy="40" r="14" fill="#C4923D"/>
+    </symbol>
+    <symbol id="cairn-mark-mono" viewBox="0 0 240 240">
+      <path d="M 24 200 C 24 184, 64 168, 120 168 C 176 168, 216 184, 216 200 C 216 216, 176 226, 120 226 C 64 226, 24 216, 24 200 Z" fill="currentColor"/>
+      <path d="M 36 138 C 36 124, 70 112, 116 112 C 162 112, 196 124, 196 138 C 196 152, 162 162, 116 162 C 70 162, 36 152, 36 138 Z" fill="currentColor"/>
+      <path d="M 64 88 C 64 78, 90 70, 122 70 C 154 70, 178 78, 178 88 C 178 98, 154 106, 122 106 C 90 106, 64 98, 64 88 Z" fill="currentColor"/>
+      <circle cx="120" cy="40" r="14" fill="currentColor"/>
+    </symbol>
+    <symbol id="cairn-wordmark" viewBox="0 0 240 80">
+      <g fill="currentColor">
+        <path d="M 30 60 a 18 18 0 1 1 0 -28 l -7 6 a 11 11 0 1 0 0 16 z"/>
+        <path d="M 44 46 a 14 14 0 0 1 28 0 v 18 h -6 v -3 a 12 12 0 0 1 -22 -1 c 0 -6 5 -10 11 -11 l 11 -2 v -1 a 8 8 0 0 0 -16 0 z M 51 58 a 5 5 0 0 0 11 0 v -2 l -8 1 c -2 0.4 -3 1 -3 1 z" fill-rule="evenodd"/>
+        <rect x="78" y="32" width="6" height="32"/>
+        <circle cx="81" cy="24" r="4"/>
+        <path d="M 92 32 v 32 h 6 v -14 c 0 -6 4 -10 10 -10 v -7 c -4 0 -8 2 -10 5 v -6 z"/>
+        <path d="M 114 32 v 32 h 6 v -16 a 8 8 0 0 1 16 0 v 9 h 6 v -22 a 14 14 0 0 0 -22 -5 v -3 z"/>
+        <rect x="136" y="18" width="6" height="26"/>
+      </g>
+      <circle cx="139" cy="11" r="4" fill="#C4923D"/>
+    </symbol>
+  </defs>
+</svg>
+
+
+<!-- ╔═══════════════════════════════════════════════════════
+     PAGE 01 — COVER
+     ═══════════════════════════════════════════════════════╗ -->
+<section class="page cover">
+  <div class="cover-top">
+    <span>Cairn  ·  Brand Identity Guidelines</span>
+    <span>v 1.0  ·  2026</span>
+  </div>
+  <div class="cover-mid">
+    <svg width="200" height="200" viewBox="0 0 240 240" style="color: var(--ink)" aria-hidden="true"><use href="#cairn-mark"/></svg>
+    <h1>How to<br/>carry the<br/><em>cairn.</em></h1>
+  </div>
+  <div class="cover-bot">
+    <div>Document<strong>BI Usage Guide</strong></div>
+    <div>Issued<strong>2026 · 05 · 08</strong></div>
+    <div>Audience<strong>Internal · Partners · Press</strong></div>
+    <div>Custodian<strong>Brand Council</strong></div>
+  </div>
+</section>
+
+
+<!-- ╔═══════════════════════════════════════════════════════
+     PAGE 02 — TOC
+     ═══════════════════════════════════════════════════════╗ -->
+<section class="page">
+  <div class="page-chrome">
+    <span>— Table of Contents</span>
+    <span class="pgnum">02</span>
+  </div>
+  <div class="page-body">
+    <h2 style="font-size: 48px; letter-spacing: -0.025em; margin-bottom: 48px;">목차</h2>
+    <div class="toc">
+      <a class="toc-row" style="text-decoration:none;color:inherit;">
+        <span class="toc-num">§ 01</span>
+        <span class="toc-title">The Essence<small>케언이 무엇이며, 무엇이 아닌가</small></span>
+        <span class="toc-page">p. 03</span>
+      </a>
+      <a class="toc-row" style="text-decoration:none;color:inherit;">
+        <span class="toc-num">§ 02</span>
+        <span class="toc-title">Logo System<small>마크 · 워드마크 · Lockup · Clearspace · Min size</small></span>
+        <span class="toc-page">p. 05</span>
+      </a>
+      <a class="toc-row" style="text-decoration:none;color:inherit;">
+        <span class="toc-num">§ 03</span>
+        <span class="toc-title">Color<small>Ink · Cream · Lantern Amber와 보조 톤</small></span>
+        <span class="toc-page">p. 08</span>
+      </a>
+      <a class="toc-row" style="text-decoration:none;color:inherit;">
+        <span class="toc-num">§ 04</span>
+        <span class="toc-title">Typography<small>Pretendard / Inter / IBM Plex Mono — 위계와 사용</small></span>
+        <span class="toc-page">p. 10</span>
+      </a>
+      <a class="toc-row" style="text-decoration:none;color:inherit;">
+        <span class="toc-num">§ 05</span>
+        <span class="toc-title">Voice & Tone<small>케언이 말하는 법 — Yes / No</small></span>
+        <span class="toc-page">p. 12</span>
+      </a>
+      <a class="toc-row" style="text-decoration:none;color:inherit;">
+        <span class="toc-num">§ 06</span>
+        <span class="toc-title">Imagery<small>사진·일러스트의 톤과 구성 원칙</small></span>
+        <span class="toc-page">p. 14</span>
+      </a>
+      <a class="toc-row" style="text-decoration:none;color:inherit;">
+        <span class="toc-num">§ 07</span>
+        <span class="toc-title">Applications<small>웹 · 앱 · 인쇄 · 환경 · 유니폼 · 패키지</small></span>
+        <span class="toc-page">p. 16</span>
+      </a>
+      <a class="toc-row" style="text-decoration:none;color:inherit;">
+        <span class="toc-num">§ 08</span>
+        <span class="toc-title">Co-branding<small>파트너 로고와의 결합 규칙</small></span>
+        <span class="toc-page">p. 18</span>
+      </a>
+      <a class="toc-row" style="text-decoration:none;color:inherit;">
+        <span class="toc-num">§ 09</span>
+        <span class="toc-title">Legal & Trademark<small>출원 정보, 사용 허가, 저작권</small></span>
+        <span class="toc-page">p. 20</span>
+      </a>
+    </div>
+  </div>
+  <div class="page-foot">
+    <span>Cairn  ·  Brand Identity Guidelines  ·  v1.0</span>
+    <span>02 / 21</span>
+  </div>
+</section>
+
+
+<!-- ╔═══════════════════════════════════════════════════════
+     PAGE 03 — § 01 ESSENCE (section title)
+     ═══════════════════════════════════════════════════════╗ -->
+<section class="page">
+  <div class="page-chrome">
+    <span>§ 01  ·  The Essence</span>
+    <span class="pgnum">03</span>
+  </div>
+  <div class="page-body">
+    <div class="sec-title">
+      <div class="sec-mark">— Chapter One</div>
+      <div>
+        <h2>한 번에<br/>한 돌씩.</h2>
+        <p class="lede">
+          Cairn은 산행의 케언(돌탑)에서 출발한다. 먼저 걸은 사람이 다음 사람을 위해
+          남긴 표식. 우리는 만성질환이라는 긴 산을 함께 오르는 가족들에게,
+          오늘의 한 발과 내일의 한 발을 잇는 표식이 되고자 한다.
+        </p>
+      </div>
+    </div>
+  </div>
+  <div class="page-foot">
+    <span>§ 01 The Essence</span>
+    <span>03 / 21</span>
+  </div>
+</section>
+
+
+<!-- ╔═══════════════════════════════════════════════════════
+     PAGE 04 — Essence: Promise / Personality
+     ═══════════════════════════════════════════════════════╗ -->
+<section class="page">
+  <div class="page-chrome">
+    <span>§ 01.2  ·  Promise & Personality</span>
+    <span class="pgnum">04</span>
+  </div>
+  <div class="page-body">
+    <div class="spread">
+      <div class="col-left">
+        <div class="kicker">— Brand Promise</div>
+        <h3>당신의 다음 한 걸음을 위해, 우리가 먼저 표식을 세웁니다.</h3>
+        <p>
+          케언의 모든 결정은 이 한 문장에 정렬된다. 제품의 기능, 카피의 어휘,
+          상담사의 말투, 디자인의 여백 — 모두가 '먼저 걸은 사람이 다음 사람을 위해
+          남기는 표식'이라는 약속의 다른 표현이다.
+        </p>
+        <p>
+          따라서 우리는 과장된 약속이나 즉각적 해결을 말하지 않는다. 대신 한 번에
+          한 돌, 한 가족씩 끊기지 않는 길을 만든다.
+        </p>
+      </div>
+      <div class="col-right">
+        <div class="block">
+          <div class="block-tag">— Personality / 인격</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px 32px;">
+            <div>
+              <div style="font-size:14px;font-weight:500;margin-bottom:6px;">Calm</div>
+              <div style="font-size:13px;color:rgba(26,31,29,0.65);line-height:1.55;">조용하지만 또렷하게. 결코 외치지 않는다.</div>
+            </div>
+            <div>
+              <div style="font-size:14px;font-weight:500;margin-bottom:6px;">Honest</div>
+              <div style="font-size:13px;color:rgba(26,31,29,0.65);line-height:1.55;">한계를 정직하게. 모르는 것은 모른다고 말한다.</div>
+            </div>
+            <div>
+              <div style="font-size:14px;font-weight:500;margin-bottom:6px;">Steady</div>
+              <div style="font-size:13px;color:rgba(26,31,29,0.65);line-height:1.55;">한결같이. 화려한 변화보다 매일의 한 걸음.</div>
+            </div>
+            <div>
+              <div style="font-size:14px;font-weight:500;margin-bottom:6px;">Warm</div>
+              <div style="font-size:13px;color:rgba(26,31,29,0.65);line-height:1.55;">데우는 따뜻함, 끓이는 열기는 아닌.</div>
+            </div>
+          </div>
+        </div>
+        <div class="block" style="background: var(--cream-2);">
+          <div class="block-tag">— What We Are NOT</div>
+          <ul style="margin:0;padding-left:18px;font-size:14px;line-height:1.8;color:rgba(26,31,29,0.78);">
+            <li>의료적 단정과 만능 약속</li>
+            <li>기술 과시와 AI 만능론</li>
+            <li>두려움을 자극하는 마케팅</li>
+            <li>속도·즉시성·기적 같은 단어</li>
+            <li>차가운 임상 톤 또는 과한 위로</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="page-foot">
+    <span>§ 01 The Essence</span>
+    <span>04 / 21</span>
+  </div>
+</section>
+
+
+<!-- ╔═══════════════════════════════════════════════════════
+     PAGE 05 — § 02 LOGO SYSTEM (title)
+     ═══════════════════════════════════════════════════════╗ -->
+<section class="page dark">
+  <div class="page-chrome">
+    <span>§ 02  ·  Logo System</span>
+    <span class="pgnum">05</span>
+  </div>
+  <div class="page-body">
+    <div class="sec-title">
+      <div class="sec-mark">— Chapter Two</div>
+      <div>
+        <h2>마크는<br/>약속의 형상.</h2>
+        <p class="lede">
+          마크는 한 번 정의되고 변하지 않는다. 비례, 색, 간격, 해상도—모든 사용은
+          이 절(節)의 규칙을 따른다. 본 챕터의 어떤 규칙도 마케팅 캠페인의 편의로
+          예외를 허용하지 않는다.
+        </p>
+      </div>
+    </div>
+  </div>
+  <div class="page-foot">
+    <span>§ 02 Logo System</span>
+    <span>05 / 21</span>
+  </div>
+</section>
+
+
+<!-- ╔═══════════════════════════════════════════════════════
+     PAGE 06 — Logo: clearspace + min sizes
+     ═══════════════════════════════════════════════════════╗ -->
+<section class="page">
+  <div class="page-chrome">
+    <span>§ 02.1  ·  Clearspace · Minimum Size</span>
+    <span class="pgnum">06</span>
+  </div>
+  <div class="page-body">
+    <div class="spread">
+      <div class="col-left">
+        <div class="kicker">— 보호 영역과 최소 크기</div>
+        <h3>마크 주위에 항상 'x'만큼의 빈 호흡.</h3>
+        <p>
+          x는 마크 높이의 1/5에 해당하는 단위. 이 영역 안에는 어떠한 텍스트, 이미지,
+          그래픽 요소도 침범할 수 없다. 인쇄·웹·환경 그래픽 모두 동일하게 적용된다.
+        </p>
+        <p>
+          최소 크기는 다음을 따른다. <strong>디지털: 24px (마크 단독) / 88px (lockup)</strong>,
+          <strong>인쇄: 8mm (마크 단독) / 28mm (lockup)</strong>, <strong>파비콘: 16px Mono 버전 한정</strong>.
+        </p>
+      </div>
+      <div class="col-right">
+        <div class="block">
+          <div class="block-tag">— Clearspace · 보호 영역</div>
+          <div style="background: var(--cream-2); padding: 32px; display:flex; align-items:center; justify-content:center; position:relative;">
+            <svg width="320" height="320" viewBox="0 0 360 360" aria-hidden="true">
+              <g stroke="rgba(196,146,61,0.6)" stroke-dasharray="3 4" fill="none" stroke-width="0.8">
+                <rect x="40" y="40" width="280" height="280"/>
+              </g>
+              <g transform="translate(80 80)" fill="#15191A">
+                <use href="#cairn-mark"/>
+              </g>
+              <g font-family="IBM Plex Mono, monospace" font-size="11" fill="#C4923D" letter-spacing="2">
+                <text x="180" y="26" text-anchor="middle">x</text>
+                <text x="180" y="350" text-anchor="middle">x</text>
+                <text x="22" y="184" text-anchor="middle">x</text>
+                <text x="338" y="184" text-anchor="middle">x</text>
+              </g>
+              <g stroke="#C4923D" stroke-width="0.5">
+                <line x1="180" y1="6" x2="180" y2="40"/>
+                <line x1="180" y1="320" x2="180" y2="354"/>
+                <line x1="6" y1="180" x2="40" y2="180"/>
+                <line x1="320" y1="180" x2="354" y2="180"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+        <div class="block">
+          <div class="block-tag">— Minimum Size · 최소 크기</div>
+          <div class="mark-row">
+            <div class="it"><svg width="16" height="16" viewBox="0 0 240 240" style="color: var(--ink)"><use href="#cairn-mark-mono"/></svg><span>16 px / mono</span></div>
+            <div class="it"><svg width="24" height="24" viewBox="0 0 240 240" style="color: var(--ink)"><use href="#cairn-mark"/></svg><span>24 px / digital</span></div>
+            <div class="it"><svg width="48" height="48" viewBox="0 0 240 240" style="color: var(--ink)"><use href="#cairn-mark"/></svg><span>48 px / app</span></div>
+            <div class="it"><svg width="88" height="88" viewBox="0 0 240 240" style="color: var(--ink)"><use href="#cairn-mark"/></svg><span>88 px / lockup</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="page-foot">
+    <span>§ 02 Logo System</span>
+    <span>06 / 21</span>
+  </div>
+</section>
+
+
+<!-- ╔═══════════════════════════════════════════════════════
+     PAGE 07 — Logo: do / don't
+     ═══════════════════════════════════════════════════════╗ -->
+<section class="page">
+  <div class="page-chrome">
+    <span>§ 02.2  ·  Do / Don't</span>
+    <span class="pgnum">07</span>
+  </div>
+  <div class="page-body">
+    <div class="spread">
+      <div class="col-left">
+        <div class="kicker">— 사용 금지 사항</div>
+        <h3>마크의 형(形)·기(氣)·색(色)을 바꾸지 않는다.</h3>
+        <p>
+          비례·간격·색은 본 가이드의 사양을 따른다. 회전·기울임, 그림자·외곽선·블러,
+          비표준 색 사용, 등불 분리 또는 위치 변경, 경쟁 그래픽과의 겹침은 모두 금지된다.
+        </p>
+        <p>
+          어떤 캠페인이라도 '예외적으로' 사용하려는 시도는 사전에 Brand Council의
+          서면 승인을 받아야 한다. 승인 없는 변형은 상표권 침해로 간주될 수 있다.
+        </p>
+      </div>
+      <div class="col-right">
+        <div class="block">
+          <div class="block-tag">— ✕ Don't</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--hairline);border:1px solid var(--hairline);">
+            <div style="background:var(--cream);padding:24px;display:flex;flex-direction:column;align-items:center;gap:12px;">
+              <svg width="60" height="60" viewBox="0 0 240 240" style="color:var(--ink);transform:rotate(20deg);"><use href="#cairn-mark"/></svg>
+              <span style="font-family:var(--font-mono);font-size:11px;color:var(--stone);letter-spacing:0.04em;">회전 / Rotate</span>
+            </div>
+            <div style="background:var(--cream);padding:24px;display:flex;flex-direction:column;align-items:center;gap:12px;">
+              <svg width="100" height="44" viewBox="0 0 240 240" preserveAspectRatio="none" style="color:var(--ink);"><use href="#cairn-mark"/></svg>
+              <span style="font-family:var(--font-mono);font-size:11px;color:var(--stone);letter-spacing:0.04em;">왜곡 / Distort</span>
+            </div>
+            <div style="background:var(--cream);padding:24px;display:flex;flex-direction:column;align-items:center;gap:12px;">
+              <svg width="60" height="60" viewBox="0 0 240 240" style="color:#2A6FDB"><use href="#cairn-mark-mono"/></svg>
+              <span style="font-family:var(--font-mono);font-size:11px;color:var(--stone);letter-spacing:0.04em;">팔레트 외 색</span>
+            </div>
+            <div style="background:var(--cream);padding:24px;display:flex;flex-direction:column;align-items:center;gap:12px;">
+              <svg width="60" height="60" viewBox="0 0 240 240" style="color:var(--ink);filter:drop-shadow(3px 5px 0 rgba(196,146,61,0.6));"><use href="#cairn-mark-mono"/></svg>
+              <span style="font-family:var(--font-mono);font-size:11px;color:var(--stone);letter-spacing:0.04em;">그림자 / 외곽선</span>
+            </div>
+            <div style="background:var(--cream);padding:24px;display:flex;flex-direction:column;align-items:center;gap:12px;">
+              <svg width="60" height="60" viewBox="0 0 240 240" style="color:var(--ink);opacity:0.35;"><use href="#cairn-mark"/></svg>
+              <span style="font-family:var(--font-mono);font-size:11px;color:var(--stone);letter-spacing:0.04em;">투명도 / Opacity</span>
+            </div>
+            <div style="background:var(--cream);padding:24px;display:flex;flex-direction:column;align-items:center;gap:12px;background-image:url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2280%22 height=%2280%22><rect width=%2240%22 height=%2240%22 fill=%22%23E8DCC2%22/><rect x=%2240%22 y=%2240%22 width=%2240%22 height=%2240%22 fill=%22%23E8DCC2%22/></svg>');">
+              <svg width="60" height="60" viewBox="0 0 240 240" style="color:var(--ink);"><use href="#cairn-mark"/></svg>
+              <span style="font-family:var(--font-mono);font-size:11px;color:var(--stone);letter-spacing:0.04em;">배경 패턴 위 직접 배치</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="page-foot">
+    <span>§ 02 Logo System</span>
+    <span>07 / 21</span>
+  </div>
+</section>
+
+
+<!-- ╔═══════════════════════════════════════════════════════
+     PAGE 08 — § 03 COLOR (title + palette)
+     ═══════════════════════════════════════════════════════╗ -->
+<section class="page">
+  <div class="page-chrome">
+    <span>§ 03  ·  Color</span>
+    <span class="pgnum">08</span>
+  </div>
+  <div class="page-body">
+    <div class="sec-title" style="min-height:auto;margin-bottom:48px;">
+      <div class="sec-mark">— Chapter Three</div>
+      <div>
+        <h2 style="font-size: 64px;">새벽의<br/>다섯 색.</h2>
+        <p class="lede">
+          케언의 색은 새벽의 산을 닮았다. 깊은 잉크의 어둠, 미명의 크림, 그 위로
+          돋는 호박빛. 모든 색은 텍스트 가독성 AAA를 통과한 조합 안에서만 사용된다.
+        </p>
+      </div>
+    </div>
+
+    <div class="color-stack">
+      <div class="color-card">
+        <div class="swatch" style="background:#15191A;"></div>
+        <div class="color-info">
+          <div class="name">Ink</div>
+          <div class="hex">#15191A · OKLCH 0.18 0 0</div>
+          <div class="role">Primary text · Mark</div>
+        </div>
+      </div>
+      <div class="color-card">
+        <div class="swatch" style="background:#EFE7D5;"></div>
+        <div class="color-info">
+          <div class="name">Cream</div>
+          <div class="hex">#EFE7D5 · OKLCH 0.92 0.03 92</div>
+          <div class="role">Default background</div>
+        </div>
+      </div>
+      <div class="color-card">
+        <div class="swatch" style="background:#C4923D;"></div>
+        <div class="color-info">
+          <div class="name">Lantern Amber</div>
+          <div class="hex">#C4923D · Pantone 7563 C</div>
+          <div class="role">Accent  ·  ≤ 5% surface</div>
+        </div>
+      </div>
+      <div class="color-card">
+        <div class="swatch" style="background:#5B6660;"></div>
+        <div class="color-info">
+          <div class="name">Stone</div>
+          <div class="hex">#5B6660</div>
+          <div class="role">Secondary text · Meta</div>
+        </div>
+      </div>
+      <div class="color-card">
+        <div class="swatch" style="background:#E8DCC2;"></div>
+        <div class="color-info">
+          <div class="name">Cream Dawn</div>
+          <div class="hex">#E8DCC2</div>
+          <div class="role">Sub-surface · Card</div>
+        </div>
+      </div>
+      <div class="color-card">
+        <div class="swatch" style="background:#E5C485;"></div>
+        <div class="color-info">
+          <div class="name">Amber Soft</div>
+          <div class="hex">#E5C485</div>
+          <div class="role">Dark mode amber</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="page-foot">
+    <span>§ 03 Color</span>
+    <span>08 / 21</span>
+  </div>
+</section>
+
+
+<!-- ╔═══════════════════════════════════════════════════════
+     PAGE 09 — Color: ratio + pairing
+     ═══════════════════════════════════════════════════════╗ -->
+<section class="page">
+  <div class="page-chrome">
+    <span>§ 03.2  ·  Ratio · Pairing</span>
+    <span class="pgnum">09</span>
+  </div>
+  <div class="page-body">
+    <div class="spread">
+      <div class="col-left">
+        <div class="kicker">— 60 / 33 / 5 / 2</div>
+        <h3>Cream 60% · Ink 33% · Stone 5% · Amber 2%.</h3>
+        <p>
+          어느 매체에서든 이 비율이 시각적 기준이다. Amber는 한 페이지·한 화면에 단 한 번,
+          시선의 결정적 지점에만 사용한다. 두 곳 이상 등장하면 등불의 의미가 사라진다.
+        </p>
+        <p>
+          다크 모드에서는 60/33의 자리가 바뀐다. Cream Dawn이 텍스트가 되고 Ink가 배경이 되며,
+          Amber는 Amber Soft(#E5C485)로 한 단계 부드럽게 전환된다.
+        </p>
+      </div>
+      <div class="col-right">
+        <div class="block">
+          <div class="block-tag">— Surface Ratio</div>
+          <div style="display:flex;height:60px;">
+            <div style="background:#EFE7D5;flex:60;border:1px solid var(--hairline);"></div>
+            <div style="background:#15191A;flex:33;"></div>
+            <div style="background:#5B6660;flex:5;"></div>
+            <div style="background:#C4923D;flex:2;"></div>
+          </div>
+          <div style="display:flex;font-family:var(--font-mono);font-size:10.5px;color:var(--stone);letter-spacing:0.1em;margin-top:8px;">
+            <span style="flex:60;">CREAM 60%</span>
+            <span style="flex:33;">INK 33%</span>
+            <span style="flex:5;">STONE 5%</span>
+            <span style="flex:2;">AMBER 2%</span>
+          </div>
+        </div>
+        <div class="block">
+          <div class="block-tag">— Approved Pairings  ·  WCAG AAA</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+            <div style="background:#EFE7D5;color:#15191A;padding:18px;font-size:14px;">Ink on Cream<br/><span style="font-family:var(--font-mono);font-size:11px;color:var(--stone);">14.8 : 1  ·  AAA</span></div>
+            <div style="background:#15191A;color:#EFE7D5;padding:18px;font-size:14px;">Cream on Ink<br/><span style="font-family:var(--font-mono);font-size:11px;color:#9AA39E;">14.8 : 1  ·  AAA</span></div>
+            <div style="background:#15191A;color:#E5C485;padding:18px;font-size:14px;">Amber Soft on Ink<br/><span style="font-family:var(--font-mono);font-size:11px;color:#9AA39E;">8.2 : 1  ·  AAA</span></div>
+            <div style="background:#EFE7D5;color:#5B6660;padding:18px;font-size:14px;">Stone on Cream<br/><span style="font-family:var(--font-mono);font-size:11px;color:#7C857F;">5.7 : 1  ·  AA Large</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="page-foot">
+    <span>§ 03 Color</span>
+    <span>09 / 21</span>
+  </div>
+</section>
+
+
+<!-- ╔═══════════════════════════════════════════════════════
+     PAGE 10 — § 04 TYPOGRAPHY
+     ═══════════════════════════════════════════════════════╗ -->
+<section class="page">
+  <div class="page-chrome">
+    <span>§ 04  ·  Typography</span>
+    <span class="pgnum">10</span>
+  </div>
+  <div class="page-body">
+    <div class="sec-title" style="min-height:auto;margin-bottom:32px;">
+      <div class="sec-mark">— Chapter Four</div>
+      <div>
+        <h2 style="font-size:64px;">한 가족의<br/>세 목소리.</h2>
+        <p class="lede">
+          본문은 Pretendard와 Inter, 메타·코드는 IBM Plex Mono. 세 서체는 한 가족처럼
+          쓰이되, 각자의 자리를 넘지 않는다.
+        </p>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-tag">— Type Specimens</div>
+      <div class="type-row">
+        <div class="type-meta">
+          <div class="name">— Display</div>
+          Pretendard · 500<br/>96 / 0.95 / -3.5
+        </div>
+        <div class="type-spec" style="font-size:96px;font-weight:500;letter-spacing:-0.035em;line-height:0.95;">한 번에 한 돌씩.</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta">
+          <div class="name">— H1</div>
+          Pretendard · 500<br/>52 / 1.1 / -2
+        </div>
+        <div class="type-spec" style="font-size:52px;font-weight:500;letter-spacing:-0.022em;line-height:1.1;">먼저 걸은 사람의 표식</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta">
+          <div class="name">— H3</div>
+          Pretendard · 500<br/>28 / 1.2 / -1.2
+        </div>
+        <div class="type-spec" style="font-size:28px;font-weight:500;letter-spacing:-0.015em;line-height:1.2;">다음 사람을 위해 남기는 길</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta">
+          <div class="name">— Body</div>
+          Pretendard · 400<br/>17 / 1.7 / -0.5
+        </div>
+        <div class="type-spec" style="font-size:17px;font-weight:400;line-height:1.7;letter-spacing:-0.005em;color:rgba(26,31,29,0.78);max-width:560px;">케언의 본문은 한 호흡으로 읽히도록 충분한 행간과 짧은 단락을 유지한다. 의료 정보를 다룰 때에도 차가운 임상 톤이 아닌, 옆에서 함께 걷는 사람의 어조로 쓴다.</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta">
+          <div class="name">— Meta · Mono</div>
+          IBM Plex Mono · 400<br/>11 / 0.18em / Upper
+        </div>
+        <div class="type-spec" style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--stone);">Cairn  /  Brand Identity Guidelines  /  v 1.0  /  2026 · 05 · 08</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta">
+          <div class="name">— Number</div>
+          Pretendard · 300<br/>tabular nums
+        </div>
+        <div class="type-spec" style="font-size:48px;font-weight:300;letter-spacing:-0.025em;font-variant-numeric:tabular-nums;">2 6,4 8 0  /  3 0,0 0 0</div>
+      </div>
+    </div>
+  </div>
+  <div class="page-foot">
+    <span>§ 04 Typography</span>
+    <span>10 / 21</span>
+  </div>
+</section>
+
+
+<!-- ╔═══════════════════════════════════════════════════════
+     PAGE 11 — Typography rules
+     ═══════════════════════════════════════════════════════╗ -->
+<section class="page">
+  <div class="page-chrome">
+    <span>§ 04.2  ·  Typesetting Rules</span>
+    <span class="pgnum">11</span>
+  </div>
+  <div class="page-body">
+    <div class="spread">
+      <div class="col-left">
+        <div class="kicker">— Setting</div>
+        <h3>읽히는 글이 좋은 글이다.</h3>
+        <p>
+          본문 행간은 1.65–1.75배. 한 줄은 한국어 38–46자, 영문 60–72자를 넘지 않는다.
+          단락 끝에 고아·과부(orphan·widow)가 생기면 한 단어를 끌어올려 정리한다.
+          숫자는 본문에서도 tabular-nums 옵션을 적용하여 정렬을 맞춘다.
+        </p>
+        <p>
+          모든 한국어 본문에는 <code style="font-family:var(--font-mono);font-size:13px;background:var(--cream-2);padding:2px 6px;">word-break: keep-all</code>과
+          <code style="font-family:var(--font-mono);font-size:13px;background:var(--cream-2);padding:2px 6px;">text-wrap: pretty</code>를 적용한다.
+        </p>
+      </div>
+      <div class="col-right">
+        <div class="block">
+          <div class="block-tag">— Hierarchy in use</div>
+          <div style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.18em;color:var(--amber);text-transform:uppercase;margin-bottom:14px;">— PRIMARY CARE</div>
+          <div style="font-size:36px;font-weight:500;letter-spacing:-0.022em;line-height:1.15;margin-bottom:14px;">한 번에 한 돌씩,<br/>가족의 길을 잇습니다.</div>
+          <div style="font-size:15px;line-height:1.7;color:rgba(26,31,29,0.75);max-width:480px;">케언은 만성질환 가족을 위한 24/7 동반 플랫폼입니다. 의사·간호사·돌봄 코디네이터가 한 팀으로, 매일의 한 걸음을 함께 걷습니다.</div>
+          <div style="display:flex;gap:24px;margin-top:24px;font-family:var(--font-mono);font-size:11px;letter-spacing:0.16em;color:var(--stone);text-transform:uppercase;">
+            <span>— READ NEXT</span>
+            <span>03 min · ESSAY</span>
+          </div>
+        </div>
+        <div class="block" style="background: var(--cream-2);">
+          <div class="block-tag">— Korean / English Mix</div>
+          <p style="font-size:14px;line-height:1.7;margin:0;color:rgba(26,31,29,0.78);">
+            한국어 본문 안에 영문이 섞일 때, 영문 자간은 0에 두고 글자 사이 공백을
+            그대로 둔다. 약어(KPI, ICU 등)는 위첨자 처리하지 않는다. 숫자 단위(개월·시간·%)는
+            숫자와 띄어 쓰지 않으며, 천 단위 콤마는 한국어 본문에서도 사용한다.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="page-foot">
+    <span>§ 04 Typography</span>
+    <span>11 / 21</span>
+  </div>
+</section>
+
+
+<!-- ╔═══════════════════════════════════════════════════════
+     PAGE 12 — § 05 VOICE & TONE
+     ═══════════════════════════════════════════════════════╗ -->
+<section class="page">
+  <div class="page-chrome">
+    <span>§ 05  ·  Voice & Tone</span>
+    <span class="pgnum">12</span>
+  </div>
+  <div class="page-body">
+    <div class="sec-title" style="min-height:auto;margin-bottom:40px;">
+      <div class="sec-mark">— Chapter Five</div>
+      <div>
+        <h2 style="font-size:64px;">옆에서<br/>함께 걷는 어조.</h2>
+        <p class="lede">
+          케언은 위에서 내려다보지 않고, 앞에서 끌지도 않는다. 옆에서 같은 보폭으로 걷는다.
+          그 어조는 모든 카피·이메일·푸시·상담 멘트에 일관되게 흐른다.
+        </p>
+      </div>
+    </div>
+
+    <div class="voice-grid">
+      <div class="yes">
+        <div class="vh">YES  ·  이렇게 말합니다</div>
+        <p>"오늘 한 잔의 물부터 함께 시작해요."</p>
+        <p class="example">제안형. 사용자의 결정권을 존중하며 작은 단위의 행동을 권한다.</p>
+      </div>
+      <div class="no">
+        <div class="vh">NO  ·  이렇게는 말하지 않습니다</div>
+        <p>"오늘 안에 반드시 2L를 마셔야 합니다."</p>
+        <p class="example">단정·강제형. 의료적 명령처럼 들리며 사용자에게 죄책감을 준다.</p>
+      </div>
+      <div class="yes">
+        <div class="vh">YES</div>
+        <p>"어머님의 약 복용 시간이 1시간 지났어요. 함께 확인해볼까요?"</p>
+        <p class="example">관찰 + 동행. 문제만 알리지 않고 다음 단계를 같이 제안.</p>
+      </div>
+      <div class="no">
+        <div class="vh">NO</div>
+        <p>"⚠️ 복약 미완료. 즉시 조치 필요."</p>
+        <p class="example">시스템 경고 톤. 가족을 환자 데이터로 환원시킨다.</p>
+      </div>
+      <div class="yes">
+        <div class="vh">YES</div>
+        <p>"확실하지 않은 일은 솔직하게 모른다고 말합니다. 그리고 알 수 있는 사람을 연결합니다."</p>
+        <p class="example">정직 + 책임. 한계를 인정하되 다음 자원을 잇는다.</p>
+      </div>
+      <div class="no">
+        <div class="vh">NO</div>
+        <p>"AI가 모든 답을 드립니다. 걱정 마세요."</p>
+        <p class="example">과장된 약속. 신뢰를 주지 않는다.</p>
+      </div>
+    </div>
+  </div>
+  <div class="page-foot">
+    <span>§ 05 Voice & Tone</span>
+    <span>12 / 21</span>
+  </div>
+</section>
+
+
+<!-- ╔═══════════════════════════════════════════════════════
+     PAGE 13 — Voice: vocab list
+     ═══════════════════════════════════════════════════════╗ -->
+<section class="page">
+  <div class="page-chrome">
+    <span>§ 05.2  ·  Vocabulary</span>
+    <span class="pgnum">13</span>
+  </div>
+  <div class="page-body">
+    <div class="spread">
+      <div class="col-left">
+        <div class="kicker">— Words to use, words to avoid</div>
+        <h3>어휘는<br/>정체성의 가장 작은 단위.</h3>
+        <p>
+          한 단어가 브랜드를 만들고 깬다. 케언이 즐겨 쓰는 단어와, 절대 쓰지 않는
+          단어를 정해 모든 콘텐츠 작성자에게 공유한다.
+        </p>
+      </div>
+      <div class="col-right">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;">
+          <div class="block">
+            <div class="block-tag" style="color:var(--amber);">— Use</div>
+            <ul style="margin:0;padding-left:18px;font-size:15px;line-height:2;color:rgba(26,31,29,0.85);">
+              <li>함께 걷다 / 동행</li>
+              <li>한 걸음 / 한 돌</li>
+              <li>표식 · 길 · 이정표</li>
+              <li>가족 (≠ 환자/보호자)</li>
+              <li>오늘 · 내일 · 매일</li>
+              <li>호흡 · 여백 · 천천히</li>
+              <li>잇다 · 연결하다</li>
+              <li>함께 살피다</li>
+            </ul>
+          </div>
+          <div class="block" style="background:var(--cream-2);">
+            <div class="block-tag">— Avoid</div>
+            <ul style="margin:0;padding-left:18px;font-size:15px;line-height:2;color:rgba(26,31,29,0.85);">
+              <li>완치 · 만능 · 즉시</li>
+              <li>혁신적 · 차세대</li>
+              <li>AI가 알아서 / 자동으로</li>
+              <li>당신의 환자 (소유격)</li>
+              <li>관리하다 (피동성 강조)</li>
+              <li>걱정 마세요 (가벼운 위로)</li>
+              <li>긴급 · 경고 · 위험</li>
+              <li>최고의 · 1등의</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="page-foot">
+    <span>§ 05 Voice & Tone</span>
+    <span>13 / 21</span>
+  </div>
+</section>
+
+
+<!-- ╔═══════════════════════════════════════════════════════
+     PAGE 14 — § 06 IMAGERY
+     ═══════════════════════════════════════════════════════╗ -->
+<section class="page">
+  <div class="page-chrome">
+    <span>§ 06  ·  Imagery</span>
+    <span class="pgnum">14</span>
+  </div>
+  <div class="page-body">
+    <div class="sec-title" style="min-height:auto;margin-bottom:40px;">
+      <div class="sec-mark">— Chapter Six</div>
+      <div>
+        <h2 style="font-size:64px;">자연광,<br/>가까운 거리.</h2>
+        <p class="lede">
+          사진은 새벽·아침의 자연광 아래 촬영된 정직한 다큐멘터리 스타일을 따른다.
+          연출된 미소, 흰 가운, 클로즈업된 의료기기는 사용하지 않는다.
+        </p>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;">
+      <div class="img-tile"><div class="ph">— Hands · 03</div></div>
+      <div class="img-tile tall" style="grid-row:span 2;"><div class="ph">— Walking together</div></div>
+      <div class="img-tile"><div class="ph">— Tea · morning</div></div>
+      <div class="img-tile"><div class="ph">— Hands · 04</div></div>
+      <div class="img-tile" style="background:#15191A;"><div class="ph" style="color:rgba(239,231,213,0.5);">— Lantern · night</div></div>
+      <div class="img-tile" style="background:var(--amber);"><div class="ph" style="color:rgba(21,25,26,0.6);">— Foil texture</div></div>
+      <div class="img-tile" style="grid-column:span 2;"><div class="ph">— Family at home · wide</div></div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:32px;">
+      <div class="block">
+        <div class="block-tag">— Yes</div>
+        <ul style="margin:0;padding-left:18px;font-size:14px;line-height:1.85;color:rgba(26,31,29,0.78);">
+          <li>자연광 · 아침/늦은 오후</li>
+          <li>사람의 손·뒷모습·옆모습</li>
+          <li>일상의 사물(찻잔, 약통, 지팡이, 식탁)</li>
+          <li>차분한 흙·숲·돌의 톤</li>
+          <li>여백 있는 와이드 프레임</li>
+        </ul>
+      </div>
+      <div class="block" style="background:var(--cream-2);">
+        <div class="block-tag">— No</div>
+        <ul style="margin:0;padding-left:18px;font-size:14px;line-height:1.85;color:rgba(26,31,29,0.78);">
+          <li>스튜디오 인공조명 · 흰 배경</li>
+          <li>의료기기·차트의 클로즈업</li>
+          <li>과장된 표정·연출된 포즈</li>
+          <li>생성형 AI 합성 인물 이미지</li>
+          <li>채도 높은 비-팔레트 색</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="page-foot">
+    <span>§ 06 Imagery</span>
+    <span>14 / 21</span>
+  </div>
+</section>
+
+
+<!-- ╔═══════════════════════════════════════════════════════
+     PAGE 15 — Imagery: art direction notes
+     ═══════════════════════════════════════════════════════╗ -->
+<section class="page">
+  <div class="page-chrome">
+    <span>§ 06.2  ·  Direction Notes</span>
+    <span class="pgnum">15</span>
+  </div>
+  <div class="page-body">
+    <div class="spread">
+      <div class="col-left">
+        <div class="kicker">— Direction</div>
+        <h3>찍는 순간이 아니라,<br/>지나간 순간.</h3>
+        <p>
+          케언의 사진은 카메라를 의식하지 않는 순간을 담는다. 함께 걷고, 함께 끓이고,
+          함께 앉아 있는 시간 — 이미 일어난 일을 기록하는 어조다. 인물은 정면을 응시하지 않으며,
+          시선은 항상 다음 행동을 향한다.
+        </p>
+        <p>
+          색 보정은 amber 1단계, shadow +1, highlight -1로 통일한다. 채도는 -10%
+          가량 낮춰 새벽의 톤을 유지한다.
+        </p>
+      </div>
+      <div class="col-right">
+        <div class="block">
+          <div class="block-tag">— Composition Grid</div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--hairline);">
+            <div style="aspect-ratio:1;border-right:1px solid var(--hairline);border-bottom:1px solid var(--hairline);"></div>
+            <div style="aspect-ratio:1;border-right:1px solid var(--hairline);border-bottom:1px solid var(--hairline);background:var(--cream-3);"></div>
+            <div style="aspect-ratio:1;border-bottom:1px solid var(--hairline);"></div>
+            <div style="aspect-ratio:1;border-right:1px solid var(--hairline);border-bottom:1px solid var(--hairline);background:var(--cream-3);"></div>
+            <div style="aspect-ratio:1;border-right:1px solid var(--hairline);border-bottom:1px solid var(--hairline);background:#15191A;display:flex;align-items:center;justify-content:center;">
+              <svg width="40" height="40" viewBox="0 0 240 240" style="color:var(--cream)" aria-hidden="true"><use href="#cairn-mark"/></svg>
+            </div>
+            <div style="aspect-ratio:1;border-bottom:1px solid var(--hairline);"></div>
+            <div style="aspect-ratio:1;border-right:1px solid var(--hairline);"></div>
+            <div style="aspect-ratio:1;border-right:1px solid var(--hairline);background:var(--cream-3);"></div>
+            <div style="aspect-ratio:1;"></div>
+          </div>
+          <div style="font-family:var(--font-mono);font-size:11px;color:var(--stone);letter-spacing:0.04em;margin-top:12px;line-height:1.7;">
+            중심에 마크 또는 인물의 시선 교차점. 1/3 격자 위에 호흡할 빈 칸을 두고,
+            사람은 중앙선의 좌측 또는 우측에 배치한다.
+          </div>
+        </div>
+        <div class="block">
+          <div class="block-tag">— Color grading preset</div>
+          <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px;">
+            <div style="aspect-ratio:1;background:#15191A;"></div>
+            <div style="aspect-ratio:1;background:#5B6660;"></div>
+            <div style="aspect-ratio:1;background:#9C8E7A;"></div>
+            <div style="aspect-ratio:1;background:#C4923D;"></div>
+            <div style="aspect-ratio:1;background:#EFE7D5;"></div>
+          </div>
+          <div style="font-family:var(--font-mono);font-size:11px;color:var(--stone);letter-spacing:0.04em;margin-top:12px;">— Tonal anchor: shadows lift +12, highlights -8, saturation -10%</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="page-foot">
+    <span>§ 06 Imagery</span>
+    <span>15 / 21</span>
+  </div>
+</section>
+
+
+<!-- ╔═══════════════════════════════════════════════════════
+     PAGE 16 — § 07 APPLICATIONS (mosaic)
+     ═══════════════════════════════════════════════════════╗ -->
+<section class="page">
+  <div class="page-chrome">
+    <span>§ 07  ·  Applications</span>
+    <span class="pgnum">16</span>
+  </div>
+  <div class="page-body">
+    <div class="sec-title" style="min-height:auto;margin-bottom:40px;">
+      <div class="sec-mark">— Chapter Seven</div>
+      <div>
+        <h2 style="font-size:64px;">현장에서,<br/>같은 표식.</h2>
+        <p class="lede">
+          웹·앱·인쇄·환경 그래픽·유니폼·패키지 — 매체가 달라져도 마크와 보호 영역, 색의
+          비율은 동일하게 유지된다.
+        </p>
+      </div>
+    </div>
+
+    <div class="mosaic">
+      <div class="biz">
+        <span class="mtag">— Business Card</span>
+        <div style="flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:18px;">
+          <svg width="64" height="64" viewBox="0 0 240 240" style="color:var(--ink)"><use href="#cairn-mark"/></svg>
+          <svg width="120" height="40" viewBox="0 0 240 80" style="color:var(--ink)"><use href="#cairn-wordmark"/></svg>
+        </div>
+        <div style="font-family:var(--font-mono);font-size:11px;color:var(--stone);letter-spacing:0.04em;line-height:1.7;">
+          김 소 라  ·  K i m   S o r a<br/>
+          Brand Council  ·  cairn.health<br/>
+          + 8 2  1 0  3 1 4 1  9 2 6 0
+        </div>
+      </div>
+      <div class="web">
+        <span class="mtag" style="color:rgba(239,231,213,0.55);">— Web</span>
+        <div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;">
+          <div style="font-size:32px;font-weight:500;letter-spacing:-0.02em;line-height:1.15;">한 번에<br/>한 돌씩.</div>
+          <div style="font-size:12px;color:rgba(239,231,213,0.55);font-family:var(--font-mono);letter-spacing:0.16em;text-transform:uppercase;margin-top:14px;">— cairn.health</div>
+        </div>
+      </div>
+      <div class="pkg">
+        <span class="mtag">— Welcome Kit</span>
+        <div style="flex:1;display:flex;align-items:center;justify-content:center;">
+          <svg width="80" height="80" viewBox="0 0 240 240" style="color:var(--ink)"><use href="#cairn-mark-mono"/></svg>
+        </div>
+        <div style="font-family:var(--font-mono);font-size:11px;color:rgba(21,25,26,0.7);letter-spacing:0.16em;text-transform:uppercase;">CARRY THE LANTERN</div>
+      </div>
+      <div class="merch">
+        <span class="mtag">— Tote · Goods</span>
+        <div style="flex:1;display:flex;align-items:center;justify-content:center;">
+          <svg width="60" height="60" viewBox="0 0 240 240" style="color:var(--ink);opacity:0.85;"><use href="#cairn-mark-mono"/></svg>
+        </div>
+        <div style="font-size:14px;color:rgba(26,31,29,0.7);">cotton 12oz · ink screen print</div>
+      </div>
+      <div class="ad">
+        <span class="mtag">— OOH · Print Ad</span>
+        <div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;">
+          <div style="font-size:22px;font-weight:500;letter-spacing:-0.015em;line-height:1.2;">먼저 걸은 사람의 표식,<br/>다음 사람의 길.</div>
+          <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:14px;">
+            <div style="font-family:var(--font-mono);font-size:11px;color:var(--stone);letter-spacing:0.16em;text-transform:uppercase;">CAIRN  ·  cairn.health</div>
+            <svg width="32" height="32" viewBox="0 0 240 240" style="color:var(--ink)"><use href="#cairn-mark"/></svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="page-foot">
+    <span>§ 07 Applications</span>
+    <span>16 / 21</span>
+  </div>
+</section>
+
+
+<!-- ╔═══════════════════════════════════════════════════════
+     PAGE 17 — Applications: digital UI
+     ═══════════════════════════════════════════════════════╗ -->
+<section class="page">
+  <div class="page-chrome">
+    <span>§ 07.2  ·  Digital · Email · Push</span>
+    <span class="pgnum">17</span>
+  </div>
+  <div class="page-body">
+    <div class="spread">
+      <div class="col-left">
+        <div class="kicker">— Email · Push</div>
+        <h3>알림은 가장 작은 브랜드 접점.</h3>
+        <p>
+          매일 사용자에게 가장 자주 도달하는 표면이 푸시·이메일이다. 모든 알림은
+          Voice & Tone의 'YES' 어조와 보호 영역 규칙을 따른다.
+        </p>
+        <p>
+          이메일 헤더는 64px 마크 + Cream 배경. 푸시 제목은 32자 이내, 본문은 96자
+          이내로 작성한다. 긴급 알림이라 해도 '⚠'·'!' 등 시각적 충격 기호를
+          사용하지 않는다.
+        </p>
+      </div>
+      <div class="col-right">
+        <div class="block" style="padding:0;overflow:hidden;">
+          <div style="background:var(--ink);padding:18px 24px;display:flex;align-items:center;gap:14px;">
+            <svg width="28" height="28" viewBox="0 0 240 240" style="color:var(--cream)"><use href="#cairn-mark"/></svg>
+            <div style="flex:1;">
+              <div style="color:var(--cream);font-size:14px;font-weight:500;">Cairn</div>
+              <div style="color:rgba(239,231,213,0.55);font-size:12px;font-family:var(--font-mono);letter-spacing:0.04em;">오늘 오전 8:30</div>
+            </div>
+          </div>
+          <div style="padding:24px;">
+            <div style="font-size:18px;font-weight:500;letter-spacing:-0.012em;margin-bottom:6px;">어머님의 산책, 함께 시작해볼까요?</div>
+            <div style="font-size:14px;color:rgba(26,31,29,0.7);line-height:1.65;">날씨가 산책에 좋습니다. 어제 두 번 걸으셨던 코스로 8시 45분에 알림 보내드릴게요.</div>
+          </div>
+        </div>
+        <div class="block">
+          <div class="block-tag">— Email Header</div>
+          <div style="background:var(--cream-2);padding:32px;display:flex;align-items:center;gap:24px;">
+            <svg width="56" height="56" viewBox="0 0 240 240" style="color:var(--ink)"><use href="#cairn-mark"/></svg>
+            <div>
+              <div style="font-size:22px;font-weight:500;letter-spacing:-0.015em;">이번 주의 한 걸음</div>
+              <div style="font-family:var(--font-mono);font-size:11px;color:var(--stone);letter-spacing:0.18em;text-transform:uppercase;margin-top:6px;">— Weekly Cairn  ·  Vol. 12</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="page-foot">
+    <span>§ 07 Applications</span>
+    <span>17 / 21</span>
+  </div>
+</section>
+
+
+<!-- ╔═══════════════════════════════════════════════════════
+     PAGE 18 — § 08 CO-BRANDING
+     ═══════════════════════════════════════════════════════╗ -->
+<section class="page">
+  <div class="page-chrome">
+    <span>§ 08  ·  Co-branding</span>
+    <span class="pgnum">18</span>
+  </div>
+  <div class="page-body">
+    <div class="sec-title" style="min-height:auto;margin-bottom:24px;">
+      <div class="sec-mark">— Chapter Eight</div>
+      <div>
+        <h2 style="font-size:64px;">파트너의 로고와<br/>함께 설 때.</h2>
+        <p class="lede">
+          병원·보험·정부·연구기관과 함께 설 때, 케언의 마크는 항상 균형 잡힌 위치에 놓인다.
+          고저(高低)와 크기는 본 절의 기준을 따른다.
+        </p>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-tag">— Lockup Patterns</div>
+      <div class="co-row">
+        <div class="co-cell">
+          <div style="display:flex;align-items:center;gap:14px;justify-content:center;">
+            <svg width="48" height="48" viewBox="0 0 240 240" style="color:var(--ink)"><use href="#cairn-mark"/></svg>
+            <svg width="84" height="28" viewBox="0 0 240 80" style="color:var(--ink)"><use href="#cairn-wordmark"/></svg>
+          </div>
+        </div>
+        <div class="co-divider">+</div>
+        <div class="co-cell">
+          <div style="font-size:24px;font-weight:500;letter-spacing:-0.015em;color:var(--ink);font-family:var(--font-sans);">SAMSUNG MEDICAL</div>
+        </div>
+      </div>
+      <div class="co-row">
+        <div class="co-cell">
+          <div style="display:flex;align-items:center;gap:14px;justify-content:center;">
+            <svg width="48" height="48" viewBox="0 0 240 240" style="color:var(--ink)"><use href="#cairn-mark"/></svg>
+            <svg width="84" height="28" viewBox="0 0 240 80" style="color:var(--ink)"><use href="#cairn-wordmark"/></svg>
+          </div>
+        </div>
+        <div class="co-divider">×</div>
+        <div class="co-cell">
+          <div style="font-size:24px;font-weight:500;letter-spacing:-0.015em;color:var(--ink);font-family:var(--font-sans);">국민건강보험공단</div>
+        </div>
+      </div>
+      <div class="co-row">
+        <div class="co-cell">
+          <div style="display:flex;align-items:center;gap:14px;justify-content:center;">
+            <svg width="48" height="48" viewBox="0 0 240 240" style="color:var(--ink)"><use href="#cairn-mark"/></svg>
+            <svg width="84" height="28" viewBox="0 0 240 80" style="color:var(--ink)"><use href="#cairn-wordmark"/></svg>
+          </div>
+        </div>
+        <div class="co-divider">in partnership with</div>
+        <div class="co-cell">
+          <div style="font-size:20px;font-weight:500;letter-spacing:-0.012em;color:var(--ink);font-family:var(--font-sans);">서울아산병원<br/><span style="font-size:13px;color:var(--stone);font-weight:400;">Asan Medical Center</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px;">
+      <div class="block">
+        <div class="block-tag">— Rules</div>
+        <ul style="margin:0;padding-left:18px;font-size:14px;line-height:1.85;color:rgba(26,31,29,0.78);">
+          <li>두 로고 사이 간격은 케언 마크 높이의 1×</li>
+          <li>두 로고는 시각적으로 같은 광학 무게로 보정</li>
+          <li>구분 기호는 ' + ', ' × ', ' in partnership with ' 중 택일</li>
+          <li>케언이 호스트일 때만 좌측에, 그 외엔 알파벳 순</li>
+        </ul>
+      </div>
+      <div class="block" style="background:var(--cream-2);">
+        <div class="block-tag">— Forbidden</div>
+        <ul style="margin:0;padding-left:18px;font-size:14px;line-height:1.85;color:rgba(26,31,29,0.78);">
+          <li>마크와 파트너 로고를 한 도형 안에 통합 (lock-up 강제)</li>
+          <li>마크 색을 파트너 색으로 바꿔 사용</li>
+          <li>케언 마크 위에 파트너 워드마크 겹쳐 놓기</li>
+          <li>승인 없는 공동 로고(combined mark) 제작</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="page-foot">
+    <span>§ 08 Co-branding</span>
+    <span>18 / 21</span>
+  </div>
+</section>
+
+
+<!-- ╔═══════════════════════════════════════════════════════
+     PAGE 19 — § 09 LEGAL · TM
+     ═══════════════════════════════════════════════════════╗ -->
+<section class="page">
+  <div class="page-chrome">
+    <span>§ 09  ·  Legal & Trademark</span>
+    <span class="pgnum">19</span>
+  </div>
+  <div class="page-body">
+    <div class="sec-title" style="min-height:auto;margin-bottom:32px;">
+      <div class="sec-mark">— Chapter Nine</div>
+      <div>
+        <h2 style="font-size:64px;">우리가<br/>지키는 것.</h2>
+        <p class="lede">
+          마크와 워드마크는 모두 등록 출원된 상표이며, 케언㈜의 자산이다.
+          본 가이드라인을 벗어난 사용은 어떠한 경우에도 허용되지 않는다.
+        </p>
+      </div>
+    </div>
+
+    <div class="legal-grid">
+      <div>
+        <div class="label">출원 상표 명칭</div>
+        <div class="v">CAIRN / 케언 (Composite Mark)</div>
+        <div class="sub">로고 + 워드마크 + 색채 청구 결합표장</div>
+      </div>
+      <div>
+        <div class="label">등록 분류 (Nice 11th)</div>
+        <div class="v">Class 09 · 42 · 44</div>
+        <div class="sub">Software · IT services · Medical & care services</div>
+      </div>
+      <div>
+        <div class="label">색채 청구</div>
+        <div class="v">Ink #15191A · Lantern Amber #C4923D</div>
+        <div class="sub">결합표장의 색채는 권리 청구 범위에 포함</div>
+      </div>
+      <div>
+        <div class="label">주관 / 권리자</div>
+        <div class="v">Cairn Inc. (케언 주식회사)</div>
+        <div class="sub">All rights reserved · 2026</div>
+      </div>
+      <div>
+        <div class="label">국제 출원</div>
+        <div class="v">KR (priority) → US · EU · JP</div>
+        <div class="sub">Madrid Protocol 우선권 활용</div>
+      </div>
+      <div>
+        <div class="label">사용 허가</div>
+        <div class="v">Brand Council 서면 승인 必</div>
+        <div class="sub">brand@cairn.health · 영업일 5일 이내 회신</div>
+      </div>
+    </div>
+
+    <div class="block" style="margin-top:24px;background:var(--cream-2);">
+      <div class="block-tag">— Notice / 표시</div>
+      <p style="font-size:14px;line-height:1.8;color:rgba(26,31,29,0.8);margin:0;">
+        본 가이드라인은 케언㈜의 사내 자산이며, 외부 공유 시 마지막 페이지의 NDA 조항을
+        함께 전달해야 한다. 디자인 에셋(SVG, PNG, 폰트 라이선스 키 등)은 cairn.health/brand
+        포털을 통해서만 배포되며, 임의 재배포는 금지된다. 마크는 등록 후 ® 표시,
+        등록 전엔 ™ 표시를 사용한다 (예: <strong>Cairn™</strong> · 등록 완료 후 <strong>Cairn®</strong>).
+      </p>
+    </div>
+  </div>
+  <div class="page-foot">
+    <span>§ 09 Legal & Trademark</span>
+    <span>19 / 21</span>
+  </div>
+</section>
+
+
+<!-- ╔═══════════════════════════════════════════════════════
+     PAGE 20 — Asset & Contact
+     ═══════════════════════════════════════════════════════╗ -->
+<section class="page">
+  <div class="page-chrome">
+    <span>— Asset Library · Contact</span>
+    <span class="pgnum">20</span>
+  </div>
+  <div class="page-body">
+    <h2 style="font-size:48px;letter-spacing:-0.025em;margin-bottom:32px;">에셋과 문의처.</h2>
+    <div class="spread">
+      <div class="col-left">
+        <div class="kicker">— Where to find</div>
+        <h3>모든 자산은 한 곳에서.</h3>
+        <p>
+          마크 SVG/PNG, 폰트, 색 스펙, 사진 큐레이션, Figma 라이브러리, 프레젠테이션 템플릿
+          —모든 자산은 케언 브랜드 포털에서 다운로드한다. 외부 협력사는 NDA 체결 후
+          제한된 권한의 게스트 계정으로 접근한다.
+        </p>
+        <p>
+          본 가이드라인을 벗어난 사용 또는 새로운 응용이 필요한 경우 Brand Council에 문의.
+          영업일 5일 이내에 검토 결과를 회신한다.
+        </p>
+      </div>
+      <div class="col-right">
+        <div class="block">
+          <div class="block-tag">— Asset Portal</div>
+          <div style="font-family:var(--font-mono);font-size:18px;letter-spacing:0.04em;color:var(--ink);">cairn.health / brand</div>
+          <div style="font-size:13px;color:var(--stone);margin-top:8px;line-height:1.65;">SVG · PNG · WebP · Figma Library · PPT/Keynote 템플릿</div>
+        </div>
+        <div class="block">
+          <div class="block-tag">— Brand Council</div>
+          <div style="font-family:var(--font-mono);font-size:18px;letter-spacing:0.04em;color:var(--ink);">brand@cairn.health</div>
+          <div style="font-size:13px;color:var(--stone);margin-top:8px;line-height:1.65;">사용 승인 · 가이드 해석 · 응용 컨설팅</div>
+        </div>
+        <div class="block">
+          <div class="block-tag">— Press · Media</div>
+          <div style="font-family:var(--font-mono);font-size:18px;letter-spacing:0.04em;color:var(--ink);">press@cairn.health</div>
+          <div style="font-size:13px;color:var(--stone);margin-top:8px;line-height:1.65;">보도자료 · 인터뷰 · 마크 외부 사용 검토</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="page-foot">
+    <span>Cairn  ·  BI Guidelines  ·  v1.0</span>
+    <span>20 / 21</span>
+  </div>
+</section>
+
+
+<!-- ╔═══════════════════════════════════════════════════════
+     PAGE 21 — Closing
+     ═══════════════════════════════════════════════════════╗ -->
+<section class="page dark" style="position:relative;overflow:hidden;">
+  <div class="page-chrome">
+    <span>— End of Document</span>
+    <span class="pgnum">21</span>
+  </div>
+  <div style="position:absolute;top:-10%;right:-10%;width:520px;height:520px;background:radial-gradient(circle, rgba(196,146,61,0.18) 0%, transparent 70%);pointer-events:none;"></div>
+  <div class="page-body" style="position:relative;">
+    <div class="closing">
+      <svg width="80" height="80" viewBox="0 0 240 240" style="color:var(--cream);margin-bottom:48px;" aria-hidden="true"><use href="#cairn-mark"/></svg>
+      <p>"한 번에 한 돌씩.<br/>한 가족씩. 끊기지 않는 길로."</p>
+      <div class="by" style="color:rgba(239,231,213,0.55);">— Cairn  ·  Brand Manifesto</div>
+    </div>
+  </div>
+  <div class="page-foot" style="border-top-color:rgba(239,231,213,0.18);color:rgba(239,231,213,0.55);">
+    <span>© 2026 Cairn Inc.  ·  All rights reserved</span>
+    <span>21 / 21</span>
+  </div>
+</section>
+
+</body>
+</html>

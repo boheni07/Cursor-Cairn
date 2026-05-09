@@ -6,6 +6,8 @@
 import Link from "next/link";
 import { useActionState } from "react";
 import { subscribeNewsletter, type NewsletterFormState } from "@/lib/actions/newsletter";
+import CairnMark from "@/components/landing/ui/CairnMark";
+import CairnWordmark from "@/components/landing/ui/CairnWordmark";
 
 const FOOTER_LINKS = {
   서비스: [
@@ -35,11 +37,12 @@ export default function GlobalFooter() {
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-16">
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
-          {/* 브랜드 블록 */}
+          {/* 브랜드 블록 — BI System §3 Lockup (다크 환경 reverse) */}
           <div className="lg:col-span-1">
-            <p className="text-stone-10 font-medium text-xl tracking-[-0.04em] mb-3">
-              cairn
-            </p>
+            <div className="flex items-center gap-2 mb-3 text-stone-10">
+              <CairnMark variant="primary" size={26} ariaLabel="Cairn 마크" />
+              <CairnWordmark width={70} className="text-stone-10" ariaLabel="cairn" />
+            </div>
             <p className="text-caption leading-5.5 text-stone-30">
               한 사람이 남긴 돌이,
               <br />
@@ -119,7 +122,7 @@ export default function GlobalFooter() {
               <button
                 type="submit"
                 disabled={isPending}
-                className="px-4 py-2 rounded-lg bg-lantern-amber text-slate-charcoal text-[14px] font-medium hover:opacity-90 transition-opacity duration-240 whitespace-nowrap disabled:opacity-60"
+                className="px-4 py-2 rounded-lg bg-lantern-amber text-ink text-[14px] font-medium hover:opacity-90 transition-opacity duration-240 whitespace-nowrap disabled:opacity-60"
               >
                 {isPending ? "처리 중..." : "구독하기"}
               </button>

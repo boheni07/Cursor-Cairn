@@ -13,16 +13,16 @@ export default function FeaturesSection() {
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
 
         <div className="max-w-xl mb-12">
-          <p className="text-[12px] font-medium tracking-[0.08em] text-stone-gray uppercase mb-3">
+          <p className="text-[12px] font-medium tracking-[0.08em] text-stone-gray uppercase mb-3 inline-flex items-center gap-2.5 before:content-[''] before:block before:w-6 before:h-px before:bg-lantern-amber">
             핵심 기능
           </p>
           <h2
             id="features-heading"
-            className="text-[28px] sm:text-[32px] font-medium text-slate-charcoal leading-[1.3]"
+            className="text-[28px] sm:text-[32px] font-medium text-ink leading-[1.3]"
           >
             한 곳에서, 생애 전체를
           </h2>
-          <p className="mt-3 text-[15px] text-stone-gray leading-[26px]">
+          <p className="mt-4 text-body text-stone-gray leading-[1.7]">
             영유아기부터 성인기까지, Cairn 하나로 이어집니다.
           </p>
         </div>

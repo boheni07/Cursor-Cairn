@@ -33,7 +33,7 @@ export default function StoneCard({ stone }: { stone: Stone }) {
 
   return (
     <article
-      className="group flex flex-col gap-4 p-6 bg-misty-cream border border-stone-30 rounded-xl transition-colors duration-[240ms] hover:border-lantern-amber"
+      className="group flex flex-col gap-4 p-6 bg-cream border border-stone-30 rounded-xl transition-colors duration-[240ms] hover:bg-amber-10 hover:border-lantern-amber"
       aria-label={`${stone.valueKo} — ${stone.description}`}
     >
       {/* 아이콘 — stone-gray, hover 시 lantern-amber */}
@@ -45,10 +45,10 @@ export default function StoneCard({ stone }: { stone: Stone }) {
           {stone.valueEn}
         </p>
         {/* valueKo: 한글 타이틀 */}
-        <h3 className="text-[17px] font-medium text-slate-charcoal mb-2">
+        <h3 className="text-[17px] font-medium text-ink mb-2">
           {stone.valueKo}
         </h3>
-        <p className="text-[14px] text-stone-gray leading-[22px]">
+        <p className="text-[15px] text-stone-gray leading-[1.65]">
           {stone.description}
         </p>
       </div>

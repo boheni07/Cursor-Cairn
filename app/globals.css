@@ -3,7 +3,7 @@
 /* Design Ref: §3 BI 디자인 토큰 — Trail at Dawn 컬러 팔레트 */
 
 @theme {
-  /* Color — Trail at Dawn */
+  /* Color — Trail at Dawn (legacy, 유지) */
   --color-stone-gray: #5B6660;
   --color-moss-green: #7A8B6E;
   --color-lantern-amber: #C4923D;
@@ -19,6 +19,14 @@
   --color-amber-10: #FBF1DD;
   --color-amber-30: #E5C485;
 
+  /* BI System v1.0 — Editorial Deep Cream + Ink (handoff 2026-05-08) */
+  --color-cream: #EFE7D5;        /* primary surface — 깊은 크림 */
+  --color-cream-2: #E8DCC2;      /* card warm */
+  --color-cream-3: #DED4BD;      /* deboss/하이라이트 */
+  --color-ink: #15191A;          /* primary text/CTA — 깊은 잉크 */
+  --color-amber-soft: #E5C485;   /* lantern soft (= amber-30 alias) */
+  --color-hairline: rgba(21, 25, 26, 0.18); /* BI System hairline */
+
   /* Font Families */
   --font-sans: 'Pretendard', 'Inter', system-ui, sans-serif;
   --font-serif: 'KoPub 바탕체', 'Noto Serif KR', Georgia, serif;
@@ -27,14 +35,14 @@
   --font-weight-regular: 400;
   --font-weight-medium: 500;
 
-  /* Type Scale (8px 기반) */
+  /* Type Scale — 가독성 합의 후 ↑ (당사자·보호자·접근성 컨설턴트 합의 2026-05-09) */
   --text-display: 3rem;     /* 48px — Hero 헤드라인 */
   --text-h1: 2rem;          /* 32px */
   --text-h2: 1.5rem;        /* 24px */
   --text-h3: 1.25rem;       /* 20px */
-  --text-body-l: 1.0625rem; /* 17px */
-  --text-body: 0.9375rem;   /* 15px */
-  --text-caption: 0.8125rem;/* 13px */
+  --text-body-l: 1.125rem;  /* 18px (구 17px) — 강조 본문 */
+  --text-body: 1rem;        /* 16px (구 15px) — 본문 기본 */
+  --text-caption: 0.875rem; /* 14px (구 13px) — 캡션 */
 
   /* Spacing (8px grid) */
   --spacing-1: 4px;
@@ -65,15 +73,23 @@
 
 html {
   scroll-behavior: smooth;
+  /* sticky 헤더(h-16=64px) 아래로 앵커 점프 시 섹션이 숨지 않도록 여백 확보 */
+  scroll-padding-top: 5rem;
 }
 
 body {
-  background-color: var(--color-misty-cream);
-  color: var(--color-slate-charcoal);
+  /* BI System v1.0: cream(#EFE7D5) + ink(#15191A)로 한 단계 깊은 톤 */
+  background-color: var(--color-cream);
+  color: var(--color-ink);
   font-family: var(--font-sans);
   font-weight: 400;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  /* 한글 가독성 — 단어 중간 줄바꿈 방지 (조사·어미 분리 방지) */
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  /* 본문 미세 조정 — BI System 표준 */
+  letter-spacing: -0.005em;
 }
 
 /* 건너뛰기 링크 — Plan SC: SC-02 WCAG AA */

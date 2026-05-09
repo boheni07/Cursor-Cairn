@@ -1,11 +1,9 @@
 // Design Ref: §4.8 ManifestoSection (S-08)
 // 배경: stone-70, 텍스트: stone-10, 폰트: serif (KoPub 바탕체) — 유일 적용
 
-import { MANIFESTO } from "@/constants/landing";
+import { MANIFESTO_PARAGRAPHS } from "@/constants/landing";
 
 export default function ManifestoSection() {
-  const lines = MANIFESTO.split("\n");
-
   return (
     <section
       aria-labelledby="manifesto-heading"
@@ -27,14 +25,9 @@ export default function ManifestoSection() {
           className="font-serif text-[17px] leading-[36px] text-stone-10"
           lang="ko"
         >
-          {lines.map((line, i) =>
-            line === "" ? (
-              // 빈 줄 = 문단 간격
-              <br key={i} />
-            ) : (
-              <p key={i}>{line}</p>
-            )
-          )}
+          {MANIFESTO_PARAGRAPHS.map((line, i) => (
+            <p key={i}>{line}</p>
+          ))}
         </blockquote>
 
         <p className="mt-10 text-[13px] text-stone-30 font-medium tracking-[0.04em]">

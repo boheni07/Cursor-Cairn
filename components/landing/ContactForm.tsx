@@ -29,7 +29,7 @@ export default function ContactForm() {
             <path fillRule="evenodd" d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z" clipRule="evenodd" />
           </svg>
         </div>
-        <h2 className="text-[20px] font-medium text-slate-charcoal">
+        <h2 className="text-[20px] font-medium text-ink">
           문의가 접수되었습니다.
         </h2>
         <p className="text-[15px] text-stone-gray">
@@ -52,7 +52,7 @@ export default function ContactForm() {
 
         {/* 이름 */}
         <div className="flex flex-col gap-1.5">
-          <label htmlFor="name" className="text-[14px] font-medium text-slate-charcoal">
+          <label htmlFor="name" className="text-[14px] font-medium text-ink">
             이름 <span aria-hidden="true" className="text-trail-red">*</span>
             <span className="sr-only">(필수)</span>
           </label>
@@ -64,7 +64,7 @@ export default function ContactForm() {
             autoComplete="name"
             aria-describedby={state.errors?.name ? "name-error" : undefined}
             aria-invalid={!!state.errors?.name}
-            className="px-3 py-2.5 rounded-lg border border-stone-30 text-slate-charcoal text-[15px] bg-misty-cream focus:border-stone-gray focus:outline-none transition-colors duration-[240ms] placeholder:text-stone-30"
+            className="px-3 py-2.5 rounded-lg border border-stone-30 text-ink text-[15px] bg-cream focus:border-stone-gray focus:outline-none transition-colors duration-[240ms] placeholder:text-stone-30"
             placeholder="홍길동"
           />
           {state.errors?.name && (
@@ -76,7 +76,7 @@ export default function ContactForm() {
 
         {/* 이메일 */}
         <div className="flex flex-col gap-1.5">
-          <label htmlFor="email" className="text-[14px] font-medium text-slate-charcoal">
+          <label htmlFor="email" className="text-[14px] font-medium text-ink">
             이메일 <span aria-hidden="true" className="text-trail-red">*</span>
             <span className="sr-only">(필수)</span>
           </label>
@@ -88,7 +88,7 @@ export default function ContactForm() {
             autoComplete="email"
             aria-describedby={state.errors?.email ? "email-error" : undefined}
             aria-invalid={!!state.errors?.email}
-            className="px-3 py-2.5 rounded-lg border border-stone-30 text-slate-charcoal text-[15px] bg-misty-cream focus:border-stone-gray focus:outline-none transition-colors duration-[240ms] placeholder:text-stone-30"
+            className="px-3 py-2.5 rounded-lg border border-stone-30 text-ink text-[15px] bg-cream focus:border-stone-gray focus:outline-none transition-colors duration-[240ms] placeholder:text-stone-30"
             placeholder="name@organization.kr"
           />
           {state.errors?.email && (
@@ -100,7 +100,7 @@ export default function ContactForm() {
 
         {/* 기관명 */}
         <div className="flex flex-col gap-1.5">
-          <label htmlFor="organization" className="text-[14px] font-medium text-slate-charcoal">
+          <label htmlFor="organization" className="text-[14px] font-medium text-ink">
             기관명 <span className="text-stone-gray font-regular text-[13px]">(선택)</span>
           </label>
           <input
@@ -108,14 +108,14 @@ export default function ContactForm() {
             name="organization"
             type="text"
             autoComplete="organization"
-            className="px-3 py-2.5 rounded-lg border border-stone-30 text-slate-charcoal text-[15px] bg-misty-cream focus:border-stone-gray focus:outline-none transition-colors duration-[240ms] placeholder:text-stone-30"
+            className="px-3 py-2.5 rounded-lg border border-stone-30 text-ink text-[15px] bg-cream focus:border-stone-gray focus:outline-none transition-colors duration-[240ms] placeholder:text-stone-30"
             placeholder="OO 복지관 / OO 특수학교"
           />
         </div>
 
         {/* 문의 유형 */}
         <div className="flex flex-col gap-1.5">
-          <label htmlFor="type" className="text-[14px] font-medium text-slate-charcoal">
+          <label htmlFor="type" className="text-[14px] font-medium text-ink">
             문의 유형 <span aria-hidden="true" className="text-trail-red">*</span>
             <span className="sr-only">(필수)</span>
           </label>
@@ -125,7 +125,7 @@ export default function ContactForm() {
             required
             aria-describedby={state.errors?.type ? "type-error" : undefined}
             aria-invalid={!!state.errors?.type}
-            className="px-3 py-2.5 rounded-lg border border-stone-30 text-slate-charcoal text-[15px] bg-misty-cream focus:border-stone-gray focus:outline-none transition-colors duration-[240ms] appearance-none"
+            className="px-3 py-2.5 rounded-lg border border-stone-30 text-ink text-[15px] bg-cream focus:border-stone-gray focus:outline-none transition-colors duration-[240ms] appearance-none"
           >
             <option value="">유형 선택</option>
             {INQUIRY_TYPES.map((t) => (
@@ -143,7 +143,7 @@ export default function ContactForm() {
 
         {/* 메시지 — 풀 너비 */}
         <div className="sm:col-span-2 flex flex-col gap-1.5">
-          <label htmlFor="message" className="text-[14px] font-medium text-slate-charcoal">
+          <label htmlFor="message" className="text-[14px] font-medium text-ink">
             문의 내용 <span aria-hidden="true" className="text-trail-red">*</span>
             <span className="sr-only">(필수)</span>
           </label>
@@ -154,7 +154,7 @@ export default function ContactForm() {
             rows={5}
             aria-describedby={state.errors?.message ? "message-error" : undefined}
             aria-invalid={!!state.errors?.message}
-            className="px-3 py-2.5 rounded-lg border border-stone-30 text-slate-charcoal text-[15px] bg-misty-cream focus:border-stone-gray focus:outline-none transition-colors duration-[240ms] placeholder:text-stone-30 resize-none"
+            className="px-3 py-2.5 rounded-lg border border-stone-30 text-ink text-[15px] bg-cream focus:border-stone-gray focus:outline-none transition-colors duration-[240ms] placeholder:text-stone-30 resize-none"
             placeholder="문의 내용을 입력해주세요. (최소 10자)"
           />
           {state.errors?.message && (
@@ -172,7 +172,7 @@ export default function ContactForm() {
           type="submit"
           disabled={pending}
           aria-busy={pending}
-          className="px-8 py-3 rounded-lg bg-lantern-amber text-slate-charcoal text-[15px] font-medium hover:opacity-90 disabled:opacity-50 transition-opacity duration-[240ms]"
+          className="px-8 py-3 rounded-lg bg-lantern-amber text-ink text-[15px] font-medium hover:opacity-90 disabled:opacity-50 transition-opacity duration-[240ms]"
         >
           {pending ? "전송 중…" : "문의 보내기"}
         </button>

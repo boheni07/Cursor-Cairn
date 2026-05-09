@@ -34,20 +34,19 @@ export default function BrandStorySection() {
     <section
       id="brand-story"
       aria-labelledby="brand-story-heading"
-      className="py-24 bg-misty-cream"
+      className="py-24 bg-amber-10"
     >
       {/* 60% 화면 비움 원칙 — max-w-2xl 중앙 정렬 */}
       <div className="max-w-2xl mx-auto px-4 sm:px-6 text-center">
 
-        {/* 어원 뱃지 */}
-        <span className="inline-block text-[12px] font-medium tracking-[0.08em] text-stone-gray uppercase mb-6">
+        {/* 어원 뱃지 — 옅은 보더 pill로 격조 (사용자 피드백 반영) */}
+        <span className="inline-flex items-center gap-2 px-4 py-1.5 mb-8 text-[12px] font-medium tracking-[0.08em] text-stone-gray uppercase border border-lantern-amber/40 bg-cream/40 rounded-full">
           Cairn &nbsp;[keərn] &nbsp;·&nbsp; 케언
         </span>
 
-        {/* 어원 설명 */}
-        <p className="text-[17px] text-slate-charcoal leading-[30px]">
+        {/* 어원 설명 — 한 호흡으로 읽히도록 줄바꿈 정리 */}
+        <p className="text-[18px] text-ink leading-[1.7]">
           스코틀랜드 게일어 <em className="not-italic font-medium">càrn</em>에서 유래.
-          <br />
           등산로에서 앞서간 사람이 다음 사람을 위해 쌓아둔 돌무더기.
         </p>
 
@@ -57,18 +56,16 @@ export default function BrandStorySection() {
         {/* 핵심 메시지 */}
         <h2
           id="brand-story-heading"
-          className="text-[22px] sm:text-[24px] font-medium text-slate-charcoal leading-[1.4]"
+          className="text-[22px] sm:text-[24px] font-medium text-ink leading-[1.4]"
         >
           한 가족의 기록이,
-          <br />
-          다음 가족의 이정표가 됩니다.
+          <br className="hidden sm:block" />
+          {" "}다음 가족의 이정표가 됩니다.
         </h2>
 
-        <p className="mt-5 text-[15px] text-stone-gray leading-[26px]">
+        <p className="mt-6 text-body text-stone-gray leading-[1.75]">
           지적장애 가족의 여정은 짙은 안개가 낀 산길과 같습니다.
-          <br />
-          모두가 같은 시행착오를 처음부터 다시 겪어야만 하는 현실.
-          <br className="hidden sm:block" />
+          모두가 같은 시행착오를 처음부터 다시 겪어야만 하는 현실 —
           Cairn은 그 안개 속에서 먼저 걸은 사람의 경험을 단단한 돌로 치환합니다.
         </p>
 

@@ -10,12 +10,12 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <main id="main-content" className="bg-misty-cream min-h-[80vh]">
+    <main id="main-content" className="bg-cream min-h-[80vh]">
       <div className="max-w-2xl mx-auto px-4 sm:px-6 py-24 text-center">
         <p className="text-caption font-medium tracking-[0.08em] text-stone-gray uppercase mb-6">
           About
         </p>
-        <h1 className="text-[32px] sm:text-h1 font-medium text-slate-charcoal leading-[1.3] mb-6">
+        <h1 className="text-[32px] sm:text-h1 font-medium text-ink leading-[1.3] mb-6">
           한 사람이 남긴 돌이,
           <br />
           다음 사람의 길이 됩니다.
@@ -28,13 +28,13 @@ export default function AboutPage() {
         <div className="flex flex-wrap gap-4 justify-center">
           <Link
             href="/"
-            className="inline-flex items-center px-5 py-2.5 rounded-lg bg-lantern-amber text-slate-charcoal text-[14px] font-medium hover:opacity-90 transition-opacity duration-240"
+            className="inline-flex items-center px-5 py-2.5 rounded-lg bg-lantern-amber text-ink text-[14px] font-medium hover:opacity-90 transition-opacity duration-240"
           >
             홈으로 돌아가기
           </Link>
           <Link
             href="/contact"
-            className="inline-flex items-center px-5 py-2.5 rounded-lg border border-stone-30 text-slate-charcoal text-[14px] font-medium hover:border-stone-gray transition-colors duration-240"
+            className="inline-flex items-center px-5 py-2.5 rounded-lg border border-stone-30 text-ink text-[14px] font-medium hover:border-stone-gray transition-colors duration-240"
           >
             문의하기
           </Link>

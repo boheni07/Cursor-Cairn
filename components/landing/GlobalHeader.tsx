@@ -6,6 +6,8 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { NAV_LINKS } from "@/constants/landing";
+import CairnMark from "@/components/landing/ui/CairnMark";
+import CairnWordmark from "@/components/landing/ui/CairnWordmark";
 
 export default function GlobalHeader() {
   const [scrolled, setScrolled] = useState(false);
@@ -28,22 +30,22 @@ export default function GlobalHeader() {
       role="banner"
       className={[
         "sticky top-0 z-50 transition-all",
-        // Design Ref: §4.1 스크롤 시 배경 misty-cream + 1px border
-        scrolled
-          ? "bg-misty-cream border-b border-stone-30"
-          : "bg-transparent",
-        // duration-standard 240ms (BI §11)
+        // 항상 반투명 + backdrop-blur로 모든 섹션 배경(misty-cream/amber-10/stone-10) 위에서
+        // 일관된 가독성 확보. 스크롤 시 보더로 분리감 부여.
+        "bg-cream/80 backdrop-blur-md",
+        scrolled ? "border-b border-stone-30" : "border-b border-transparent",
         "duration-[240ms] ease-in-out",
       ].join(" ")}
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-        {/* 로고 — Wordmark "cairn" */}
+        {/* 로고 — BI System §3 Lockup: Mark + Wordmark */}
         <Link
           href="/"
           aria-label="Cairn 홈으로"
-          className="text-slate-charcoal font-medium tracking-[-0.04em] text-xl"
+          className="flex items-center gap-2 text-ink"
         >
-          cairn
+          <CairnMark variant="primary" size={28} ariaLabel="Cairn 마크" />
+          <CairnWordmark width={70} className="text-ink" ariaLabel="cairn" />
         </Link>
 
         {/* 데스크톱 네비게이션 */}
@@ -52,7 +54,7 @@ export default function GlobalHeader() {
             <a
               key={link.href}
               href={link.href}
-              className="text-[15px] font-medium text-stone-gray hover:text-slate-charcoal transition-colors duration-[240ms]"
+              className="text-[15px] font-medium text-stone-gray hover:text-ink transition-colors duration-[240ms]"
             >
               {link.label}
             </a>
@@ -63,14 +65,14 @@ export default function GlobalHeader() {
         <div className="hidden md:flex items-center gap-3">
           <Link
             href="/login"
-            className="text-[15px] font-medium text-stone-gray hover:text-slate-charcoal transition-colors duration-[240ms]"
+            className="text-[15px] font-medium text-stone-gray hover:text-ink transition-colors duration-[240ms]"
           >
             로그인
           </Link>
           {/* Plan SC: SC-04 CTA 5%+ — Lantern Amber 버튼 (BI: CTA에만 사용) */}
           <Link
             href="/signup"
-            className="px-4 py-2 rounded-lg bg-lantern-amber text-slate-charcoal text-[15px] font-medium hover:opacity-90 transition-opacity duration-[240ms]"
+            className="px-4 py-2 rounded-lg bg-lantern-amber text-ink text-[15px] font-medium hover:opacity-90 transition-opacity duration-[240ms]"
           >
             시작하기 →
           </Link>
@@ -83,7 +85,7 @@ export default function GlobalHeader() {
           aria-expanded={menuOpen}
           aria-controls="mobile-menu"
           onClick={() => setMenuOpen((v) => !v)}
-          className="md:hidden flex flex-col gap-[5px] p-2 text-slate-charcoal"
+          className="md:hidden flex flex-col gap-[5px] p-2 text-ink"
         >
           <span
             className={`block h-[1.5px] w-6 bg-current transition-all duration-[240ms] ${
@@ -110,7 +112,7 @@ export default function GlobalHeader() {
         aria-label="모바일 메뉴"
         aria-modal="true"
         className={[
-          "md:hidden fixed inset-0 top-16 bg-misty-cream z-40",
+          "md:hidden fixed inset-0 top-16 bg-cream z-40",
           "flex flex-col px-6 pt-8 gap-6",
           "transition-opacity duration-[240ms]",
           menuOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none",
@@ -121,7 +123,7 @@ export default function GlobalHeader() {
             key={link.href}
             href={link.href}
             onClick={() => setMenuOpen(false)}
-            className="text-[20px] font-medium text-slate-charcoal py-2 border-b border-stone-10"
+            className="text-[20px] font-medium text-ink py-2 border-b border-stone-10"
           >
             {link.label}
           </a>
@@ -137,7 +139,7 @@ export default function GlobalHeader() {
           <Link
             href="/signup"
             onClick={() => setMenuOpen(false)}
-            className="text-center py-3 text-[17px] font-medium bg-lantern-amber text-slate-charcoal rounded-lg"
+            className="text-center py-3 text-[17px] font-medium bg-lantern-amber text-ink rounded-lg"
           >
             시작하기 →
           </Link>

@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Cairn · Logo Explorations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet" />
+<style>
+:root {
+  --cream: #EFE7D5;
+  --cream-2: #E8DCC2;
+  --ink: #15191A;
+  --ink-soft: #1A1F1D;
+  --amber: #C4923D;
+  --stone: #5B6660;
+  --hairline: rgba(26, 31, 29, 0.18);
+  --font-sans: "Pretendard", "Inter", -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: -0.005em;
+}
+.wrap { max-width: 1480px; margin: 0 auto; padding: 80px 56px; }
+
+/* Doc header */
+.doc-head {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  padding-bottom: 56px;
+  border-bottom: 1px solid var(--ink);
+  margin-bottom: 56px;
+}
+.doc-head .meta {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--stone);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.doc-head h1 {
+  font-size: clamp(40px, 4.4vw, 64px);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  font-weight: 500;
+  margin: 24px 0 0;
+}
+.doc-head .lede {
+  font-size: 18px;
+  line-height: 1.7;
+  color: rgba(26, 31, 29, 0.72);
+  max-width: 480px;
+  align-self: end;
+}
+
+/* Grid of logo cards */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
+  background: var(--ink);
+  border: 1px solid var(--ink);
+}
+.card {
+  background: var(--cream);
+  padding: 56px 56px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  min-height: 560px;
+  position: relative;
+}
+.card.dark { background: var(--ink); color: var(--cream); }
+.card.cream2 { background: var(--cream-2); }
+
+.card .num {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--stone);
+}
+.card.dark .num { color: rgba(239, 231, 213, 0.55); }
+
+.card .stage {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 280px;
+  position: relative;
+}
+.card .info {
+  border-top: 1px solid var(--hairline);
+  padding-top: 24px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+.card.dark .info { border-top-color: rgba(239, 231, 213, 0.2); }
+.card .info h3 {
+  font-size: 22px;
+  font-weight: 500;
+  margin: 0 0 6px;
+  letter-spacing: -0.012em;
+}
+.card .info .label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--stone);
+  margin-bottom: 8px;
+}
+.card.dark .info .label { color: rgba(239, 231, 213, 0.5); }
+.card .info p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: rgba(26, 31, 29, 0.72);
+}
+.card.dark .info p { color: rgba(239, 231, 213, 0.72); }
+
+.card .corner-tag {
+  position: absolute;
+  top: 24px;
+  right: 28px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.16em;
+  color: var(--stone);
+  text-transform: uppercase;
+}
+.card.dark .corner-tag { color: rgba(239, 231, 213, 0.5); }
+
+/* Concept-specific stages */
+.lockup {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.lockup-mark { display: block; }
+.lockup-word {
+  font-weight: 500;
+  font-size: 64px;
+  letter-spacing: -0.04em;
+  color: inherit;
+}
+
+/* Spec strip */
+.spec {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--stone);
+  margin-top: 16px;
+  border-top: 1px solid var(--hairline);
+  padding-top: 16px;
+}
+.spec span { display: block; }
+.spec strong {
+  display: block;
+  font-weight: 500;
+  color: var(--ink);
+  font-size: 13px;
+  letter-spacing: -0.005em;
+  text-transform: none;
+  margin-top: 4px;
+  font-family: var(--font-sans);
+}
+.card.dark .spec { color: rgba(239, 231, 213, 0.5); border-top-color: rgba(239, 231, 213, 0.2); }
+.card.dark .spec strong { color: var(--cream); }
+
+/* Footer block */
+.foot {
+  margin-top: 80px;
+  padding-top: 40px;
+  border-top: 1px solid var(--ink);
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--stone);
+}
+
+/* Background grid lines for stage */
+.stage::before {
+  content: "";
+  position: absolute;
+  inset: 12% 18%;
+  border: 1px dashed transparent;
+  pointer-events: none;
+}
+
+@media (max-width: 980px) {
+  .grid { grid-template-columns: 1fr; }
+  .doc-head { grid-template-columns: 1fr; gap: 32px; }
+  .wrap { padding: 48px 28px; }
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header class="doc-head">
+    <div>
+      <div class="meta">
+        <span>Cairn  /  Brand Identity</span>
+        <span>Logo Exploration v0.1</span>
+        <span>2026 · 05 · 08</span>
+      </div>
+      <h1>다섯 개의 표식.<br/>하나의 길.</h1>
+    </div>
+    <p class="lede">
+      Cairn의 본질 — '먼저 걸은 사람이 다음 사람을 위해 남긴 표식' — 을
+      다섯 가지 조형 언어로 풀어본 초기 탐색안. 각 안은 서로 다른 가중치로
+      <em>Stack · Path · Light · Letter · Mark</em> 다섯 개념을 다룬다.
+    </p>
+  </header>
+
+  <div class="grid">
+
+    <!-- ─── 01 Stacked Cairn ─── -->
+    <article class="card">
+      <div class="num">— 01 / Stack</div>
+      <span class="corner-tag">Mark · Primary</span>
+      <div class="stage">
+        <svg width="200" height="240" viewBox="0 0 200 240" aria-label="Stacked Cairn mark">
+          <line x1="20" y1="216" x2="180" y2="216" stroke="#15191A" stroke-width="1" stroke-dasharray="2 5"/>
+          <ellipse cx="78" cy="208" rx="36" ry="6" fill="#15191A"/>
+          <ellipse cx="120" cy="208" rx="28" ry="5" fill="#15191A"/>
+          <ellipse cx="100" cy="180" rx="42" ry="9" fill="#15191A"/>
+          <ellipse cx="100" cy="148" rx="32" ry="8" fill="#15191A"/>
+          <ellipse cx="106" cy="118" rx="22" ry="7" fill="#15191A"/>
+          <ellipse cx="100" cy="92" rx="13" ry="5" fill="#15191A"/>
+          <ellipse cx="100" cy="72" rx="6" ry="3" fill="#C4923D"/>
+        </svg>
+      </div>
+      <div class="info">
+        <div>
+          <div class="label">Concept</div>
+          <h3>Asymmetric Stack</h3>
+          <p>비대칭 돌 일곱 개가 균형을 이룬 정면 실루엣. 최상단 한 돌만 Lantern Amber로 강조해 '등불'을 암시.</p>
+        </div>
+        <div>
+          <div class="label">Use</div>
+          <p>앱 아이콘, 메인 마크, 인쇄물 박 처리. 디지털 24px부터 사인보드까지 동일 비율 유지.</p>
+        </div>
+      </div>
+      <div class="spec">
+        <span>Form<strong>Solid silhouette</strong></span>
+        <span>Color<strong>Ink + Amber tip</strong></span>
+        <span>Voice<strong>차분 · 명료</strong></span>
+      </div>
+    </article>
+
+    <!-- ─── 02 Wordmark cairn ─── -->
+    <article class="card cream2">
+      <div class="num">— 02 / Letter</div>
+      <span class="corner-tag">Wordmark · Header</span>
+      <div class="stage">
+        <svg width="380" height="160" viewBox="0 0 380 160" aria-label="Cairn wordmark">
+          <!-- baseline guide -->
+          <line x1="20" y1="120" x2="360" y2="120" stroke="#15191A" stroke-width="0.5" stroke-dasharray="1 3" opacity="0.4"/>
+          <!-- custom 'cairn' -->
+          <text x="190" y="120" text-anchor="middle"
+                font-family="Pretendard, Inter, sans-serif"
+                font-size="120"
+                font-weight="500"
+                fill="#15191A"
+                letter-spacing="-7">cair</text>
+          <!-- bespoke lifted 'n' -->
+          <g transform="translate(264 60)">
+            <!-- left stem -->
+            <rect x="0" y="0" width="11" height="60" fill="#15191A"/>
+            <!-- arch lifting up like a marker stone -->
+            <path d="M 0 16 Q 0 0 26 0 L 47 0 Q 60 0 60 -8 L 60 -22"
+                  stroke="#15191A" stroke-width="11" fill="none" stroke-linecap="square"/>
+            <!-- right stem (shortened, raised) -->
+            <rect x="49" y="-22" width="11" height="44" fill="#15191A"/>
+            <!-- a tiny stone resting on top of the lift -->
+            <ellipse cx="55" cy="-28" rx="6" ry="3" fill="#C4923D"/>
+          </g>
+        </svg>
+      </div>
+      <div class="info">
+        <div>
+          <div class="label">Concept</div>
+          <h3>Lifted "n"</h3>
+          <p>모두 소문자 'cairn'에서 마지막 'n'의 우측 줄기를 들어올려 산길의 표식처럼 솟구치게. 그 위에 작은 amber 돌.</p>
+        </div>
+        <div>
+          <div class="label">Use</div>
+          <p>웹 헤더, 명함, 문서 시그니처. 모노스페이스 메타와 짝을 이뤄 에디토리얼 톤을 형성.</p>
+        </div>
+      </div>
+      <div class="spec">
+        <span>Form<strong>Custom letterform</strong></span>
+        <span>Color<strong>Ink (1c)</strong></span>
+        <span>Voice<strong>단단 · 정제</strong></span>
+      </div>
+    </article>
+
+    <!-- ─── 03 Path Marker ─── -->
+    <article class="card dark">
+      <div class="num">— 03 / Marker</div>
+      <span class="corner-tag">Favicon · Watermark</span>
+      <div class="stage">
+        <svg width="240" height="240" viewBox="0 0 240 240" aria-label="Path Marker mark">
+          <!-- horizon -->
+          <line x1="40" y1="178" x2="200" y2="178" stroke="#EFE7D5" stroke-width="0.6" stroke-dasharray="1 4" opacity="0.5"/>
+          <!-- single bigger stone -->
+          <ellipse cx="120" cy="170" rx="56" ry="14" fill="none" stroke="#EFE7D5" stroke-width="3" stroke-linejoin="round"/>
+          <!-- tiny stone on top -->
+          <ellipse cx="120" cy="138" rx="22" ry="8" fill="none" stroke="#EFE7D5" stroke-width="3"/>
+          <!-- amber lantern marker -->
+          <circle cx="120" cy="106" r="6" fill="#C4923D"/>
+          <line x1="120" y1="100" x2="120" y2="78" stroke="#C4923D" stroke-width="2" opacity="0.6"/>
+        </svg>
+      </div>
+      <div class="info">
+        <div>
+          <div class="label">Concept</div>
+          <h3>Two-Stone Marker</h3>
+          <p>가장 절제된 형태. 큰 돌 위에 작은 돌, 그 위에 amber 점 하나. 16×16 px 파비콘에서도 인식 가능.</p>
+        </div>
+        <div>
+          <div class="label">Use</div>
+          <p>파비콘, 워터마크, 앱 스플래시. 단색 환원이 가장 안정적이며 다크/라이트 모드 모두 호환.</p>
+        </div>
+      </div>
+      <div class="spec">
+        <span>Form<strong>Outlined minimal</strong></span>
+        <span>Color<strong>Mono + Amber</strong></span>
+        <span>Voice<strong>고요 · 절제</strong></span>
+      </div>
+    </article>
+
+    <!-- ─── 04 Monogram C ─── -->
+    <article class="card">
+      <div class="num">— 04 / Monogram</div>
+      <span class="corner-tag">Modular · System</span>
+      <div class="stage">
+        <svg width="240" height="240" viewBox="0 0 240 240" aria-label="C monogram from stacked stones">
+          <!-- C built from 5 stone modules forming a counter on the right -->
+          <!-- top arc -->
+          <rect x="62" y="56" width="92" height="22" rx="11" fill="#15191A"/>
+          <!-- upper-left -->
+          <rect x="40" y="78" width="36" height="22" rx="11" fill="#15191A"/>
+          <!-- middle-left -->
+          <rect x="32" y="100" width="32" height="40" rx="11" fill="#15191A"/>
+          <!-- lower-left -->
+          <rect x="40" y="140" width="40" height="22" rx="11" fill="#15191A"/>
+          <!-- bottom arc -->
+          <rect x="62" y="162" width="96" height="22" rx="11" fill="#15191A"/>
+          <!-- amber accent — the 'opening' -->
+          <circle cx="172" cy="120" r="8" fill="#C4923D"/>
+        </svg>
+      </div>
+      <div class="info">
+        <div>
+          <div class="label">Concept</div>
+          <h3>Stone-Built "C"</h3>
+          <p>다섯 개의 둥근 돌이 'c'의 형태로 쌓여 만들어지는 모노그램. 열린 우측에 amber가 들어오는 빛처럼 자리.</p>
+        </div>
+        <div>
+          <div class="label">Use</div>
+          <p>모듈러 시스템 — 패턴, 굿즈 패키지, 모션. 각 돌을 독립 단위로 쪼개 애니메이션 적용 가능.</p>
+        </div>
+      </div>
+      <div class="spec">
+        <span>Form<strong>Modular geometric</strong></span>
+        <span>Color<strong>Ink + Amber dot</strong></span>
+        <span>Voice<strong>구조적 · 현대</strong></span>
+      </div>
+    </article>
+
+    <!-- ─── 05 Trail (Compass + Stone) ─── -->
+    <article class="card cream2" style="grid-column: span 2; min-height: 480px;">
+      <div class="num">— 05 / Direction</div>
+      <span class="corner-tag">Editorial · Campaign</span>
+      <div class="stage" style="gap: 80px; flex-direction: row;">
+        <!-- mark only -->
+        <svg width="200" height="200" viewBox="0 0 200 200" aria-label="Trail mark">
+          <!-- ground line -->
+          <line x1="20" y1="156" x2="180" y2="156" stroke="#15191A" stroke-width="0.6" stroke-dasharray="1 4" opacity="0.4"/>
+          <!-- diagonal trail -->
+          <path d="M 18 168 Q 60 130 100 110 T 184 50" fill="none" stroke="#15191A" stroke-width="2" stroke-linecap="round"/>
+          <!-- stone 1 -->
+          <ellipse cx="42" cy="156" rx="14" ry="5" fill="#15191A"/>
+          <!-- stone 2 -->
+          <ellipse cx="100" cy="118" rx="12" ry="4.5" fill="#15191A"/>
+          <!-- stone 3 -->
+          <ellipse cx="156" cy="74" rx="10" ry="4" fill="#15191A"/>
+          <!-- amber light at the destination -->
+          <circle cx="180" cy="50" r="6" fill="#C4923D"/>
+          <circle cx="180" cy="50" r="14" fill="none" stroke="#C4923D" stroke-width="1" opacity="0.4"/>
+        </svg>
+
+        <!-- horizontal lockup -->
+        <div class="lockup">
+          <svg width="56" height="64" viewBox="0 0 56 64" aria-hidden="true">
+            <ellipse cx="28" cy="56" rx="22" ry="5" fill="#15191A"/>
+            <ellipse cx="28" cy="42" rx="16" ry="5" fill="#15191A"/>
+            <ellipse cx="28" cy="28" rx="10" ry="4" fill="#15191A"/>
+            <circle cx="28" cy="14" r="4" fill="#C4923D"/>
+          </svg>
+          <span class="lockup-word">cairn</span>
+        </div>
+      </div>
+      <div class="info" style="grid-template-columns: 1fr 1fr 1fr;">
+        <div>
+          <div class="label">Concept</div>
+          <h3>Trail to Light</h3>
+          <p>세 개의 돌이 점선 길을 따라 점점 위로 — 끝에는 amber 등불. 'Marking the path forward.' 태그라인의 직역.</p>
+        </div>
+        <div>
+          <div class="label">Lockup</div>
+          <p>마크 + 워드마크 가로 조합. 마크 단독으로는 캠페인 헤드, 조합형은 본문 시그니처에 사용.</p>
+        </div>
+        <div>
+          <div class="label">Voice</div>
+          <p>서사적 · 이정표적. 광고·OOH·영상 인트로처럼 '움직임'이 필요한 매체에 적합.</p>
+        </div>
+      </div>
+    </article>
+
+  </div>
+
+  <div class="foot">
+    <span>cairn  /  bi exploration  /  v0.1</span>
+    <span>5 directions · 1 essence</span>
+  </div>
+
+</div>
+
+</body>
+</html>

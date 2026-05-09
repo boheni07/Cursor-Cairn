@@ -25,6 +25,10 @@ desktop.ini
 .idea/
 *.suo
 *.user
+.claude/
+
+# Build artifacts
+tsconfig.tsbuildinfo
 
 # bkit (local plugin cache)
 .bkit/

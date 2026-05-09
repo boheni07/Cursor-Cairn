@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     template: `%s | ${SITE_NAME}`,
   },
   description: SITE_DESCRIPTION,
-  icons: { icon: "/favicon.ico" },
+  // Next.js 16 file-convention: app/icon.svg + app/apple-icon.tsx 자동 등록
   robots: { index: true, follow: true },
 };
 
