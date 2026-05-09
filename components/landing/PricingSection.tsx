@@ -11,22 +11,22 @@ export default function PricingSection() {
     <section
       id="pricing"
       aria-labelledby="pricing-heading"
-      className="py-24 bg-amber-10"
+      className="py-14 bg-amber-10"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
 
-        <div className="max-w-xl mb-12 mx-auto text-center">
+        <div className="max-w-xl mb-8 mx-auto text-center">
           <p className="text-[12px] font-medium tracking-[0.08em] text-stone-gray uppercase mb-3 inline-flex items-center gap-2.5 before:content-[''] before:block before:w-6 before:h-px before:bg-lantern-amber after:content-[''] after:block after:w-6 after:h-px after:bg-lantern-amber">
             요금제
           </p>
           <h2
             id="pricing-heading"
-            className="text-[28px] sm:text-[32px] font-medium text-ink leading-[1.3]"
+            className="text-[28px] sm:text-h1 font-medium text-ink leading-[1.3]"
           >
-            당신의 여정에 맞게
+            가족의 여정에 맞는 요금제
           </h2>
           <p className="mt-4 text-body text-stone-gray leading-[1.7]">
-            14일 무료 체험, 언제든지 취소 가능.
+            14일 무료 체험 · 언제든지 취소 가능 · 신용카드 불필요
           </p>
         </div>
 

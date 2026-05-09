@@ -34,11 +34,11 @@ export default function AudienceTabSection() {
   return (
     <section
       aria-labelledby="audience-heading"
-      className="py-24 bg-cream"
+      className="py-14 bg-cream"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
 
-        <div className="max-w-xl mb-10">
+        <div className="max-w-xl mb-6">
           <p className="text-caption font-medium tracking-[0.08em] text-stone-gray uppercase mb-3">
             대상별 소개
           </p>
@@ -46,12 +46,12 @@ export default function AudienceTabSection() {
             id="audience-heading"
             className="text-[28px] sm:text-h1 font-medium text-ink leading-[1.3]"
           >
-            Cairn은 당신의 여정을 압니다.
+            Cairn은 당신의 여정 곁에 있습니다.
           </h2>
         </div>
 
-        {/* 탭 리스트 + 키보드 nav 시각 힌트 (최OO 권장) */}
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 mb-3">
+        {/* 탭 리스트 + 키보드 nav 시각 힌트 */}
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 mb-8">
           <div
             role="tablist"
             aria-label="대상별 소개 탭"
@@ -87,7 +87,6 @@ export default function AudienceTabSection() {
             <span className="ml-1.5">키로 전환</span>
           </p>
         </div>
-        <div className="mb-10" aria-hidden="true" />
 
         {/* 탭 패널 */}
         {AUDIENCE_KEYS.map((key) => (

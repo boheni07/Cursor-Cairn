@@ -9,11 +9,11 @@ export default function PartnersSection() {
     <section
       id="partners"
       aria-labelledby="partners-heading"
-      className="py-24 bg-stone-10"
+      className="py-14 bg-stone-10"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
 
-        <div className="max-w-xl mb-12">
+        <div className="max-w-xl mb-8">
           <p className="text-[12px] font-medium tracking-[0.08em] text-stone-gray uppercase mb-3 inline-flex items-center gap-2.5 before:content-[''] before:block before:w-6 before:h-px before:bg-lantern-amber">
             파트너십
           </p>
@@ -24,7 +24,7 @@ export default function PartnersSection() {
             함께 길을 만드는 파트너
           </h2>
           <p className="mt-4 text-body text-stone-gray leading-[1.7]">
-            어떤 가족도 혼자 걷지 않는 길 — B2B · B2G 도입 안내
+            복지기관, 특수학교, 지자체를 위한 파트너십 도입 안내
           </p>
         </div>
 

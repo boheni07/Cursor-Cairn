@@ -25,7 +25,7 @@ export const FOUR_STONES = [
     valueEn: "AGENCY",
     valueKo: "자기결정",
     description:
-      "당사자가 자신의 삶과 길을 스스로 선택할 수 있도록 데이터로 조력합니다.",
+      "정보와 기록으로 당사자가 자신의 삶을 스스로 선택하고 결정할 수 있도록 돕습니다.",
   },
 ] as const;
 
@@ -45,7 +45,7 @@ export const AUDIENCE_COPY: Record<
     label: "보호자",
     headline: '"매번 처음부터 설명하지 않아도 되는 곳."',
     description:
-      "한 번 기록하면 다음 기관에도 이어집니다. 복약, 병력, IEP, 복지 급여를 한 곳에서.",
+      "한 번 기록하면 다음 기관에도 이어집니다. 복약, 병력, 개인교육계획(IEP), 급여 내역까지 한 곳에서 이어집니다.",
     cta: "보호자로 시작하기",
     testimonial: {
       name: "김미영",
@@ -57,7 +57,7 @@ export const AUDIENCE_COPY: Record<
     label: "당사자",
     headline: '"내 길은 내가 표시합니다."',
     description:
-      "이모지와 내 사진으로 오늘 기분을 기록하고, 내가 좋아하는 프로그램을 찾아보세요.",
+      "이모지와 내 사진으로 오늘 기분을 기록하고, 내가 좋아하는 복지 프로그램을 찾아보세요.",
     cta: "당사자로 시작하기",
     testimonial: {
       name: "이민준",
@@ -81,7 +81,7 @@ export const AUDIENCE_COPY: Record<
     label: "활동지원사",
     headline: '"30초 안에 기록하고, 바로 현장으로."',
     description:
-      "음성 메모로 행동로그를 빠르게 남기고, QR로 응급 정보를 즉시 확인하세요.",
+      "음성 메모로 행동로그를 빠르게 남기고, QR 응급카드로 필요한 정보를 즉시 확인하세요.",
     cta: "활동지원사로 시작하기",
     testimonial: {
       name: "장현수",
@@ -165,10 +165,10 @@ export const PRICING = {
 } as const;
 
 export const NAV_LINKS = [
-  { label: "소개", href: "#brand-story" },
-  { label: "기능", href: "#features" },
-  { label: "요금", href: "#pricing" },
-  { label: "파트너십", href: "#partners" },
+  { label: "소개", href: "/#brand-story" },
+  { label: "기능", href: "/#features" },
+  { label: "요금", href: "/#pricing" },
+  { label: "파트너십", href: "/#partners" },
 ] as const;
 
 export const PARTNERS = [
@@ -204,9 +204,9 @@ export const PARTNERS = [
 
 export const FOOTER_LINKS = {
   서비스: [
-    { label: "기능 소개", href: "#features" },
-    { label: "요금제", href: "#pricing" },
-    { label: "파트너십", href: "#partners" },
+    { label: "기능 소개", href: "/#features" },
+    { label: "요금제", href: "/#pricing" },
+    { label: "파트너십", href: "/#partners" },
   ],
   회사: [
     { label: "브랜드 소개", href: "/about" },

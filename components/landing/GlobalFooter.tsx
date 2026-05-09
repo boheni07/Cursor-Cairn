@@ -11,9 +11,9 @@ import CairnWordmark from "@/components/landing/ui/CairnWordmark";
 
 const FOOTER_LINKS = {
   서비스: [
-    { label: "기능 소개", href: "#features" },
-    { label: "요금제", href: "#pricing" },
-    { label: "파트너십", href: "#partners" },
+    { label: "기능 소개", href: "/#features" },
+    { label: "요금제", href: "/#pricing" },
+    { label: "파트너십", href: "/#partners" },
   ],
   회사: [
     { label: "브랜드 소개", href: "/about" },
@@ -35,7 +35,7 @@ export default function GlobalFooter() {
       role="contentinfo"
       className="bg-stone-90 text-stone-30"
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-16">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10">
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
           {/* 브랜드 블록 — BI System §3 Lockup (다크 환경 reverse) */}
           <div className="lg:col-span-1">
@@ -73,7 +73,7 @@ export default function GlobalFooter() {
         </div>
 
         {/* 뉴스레터 구독 */}
-        <div className="border-t border-stone-70 pt-10 mb-10">
+        <div id="newsletter" className="border-t border-stone-70 pt-10 mb-10">
           <p className="text-body font-medium text-stone-10 mb-2">
             Cairn 뉴스레터
           </p>

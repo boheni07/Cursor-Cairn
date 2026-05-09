@@ -34,7 +34,7 @@ export default function BrandStorySection() {
     <section
       id="brand-story"
       aria-labelledby="brand-story-heading"
-      className="py-24 bg-amber-10"
+      className="py-14 bg-amber-10"
     >
       {/* 60% 화면 비움 원칙 — max-w-2xl 중앙 정렬 */}
       <div className="max-w-2xl mx-auto px-4 sm:px-6 text-center">
@@ -45,18 +45,18 @@ export default function BrandStorySection() {
         </span>
 
         {/* 어원 설명 — 한 호흡으로 읽히도록 줄바꿈 정리 */}
-        <p className="text-[18px] text-ink leading-[1.7]">
+        <p className="text-body-l text-ink leading-[1.7]">
           스코틀랜드 게일어 <em className="not-italic font-medium">càrn</em>에서 유래.
           등산로에서 앞서간 사람이 다음 사람을 위해 쌓아둔 돌무더기.
         </p>
 
         {/* 구분선 */}
-        <div className="my-10 h-px bg-stone-30 w-12 mx-auto" aria-hidden="true" />
+        <div className="my-7 h-px bg-stone-30 w-12 mx-auto" aria-hidden="true" />
 
         {/* 핵심 메시지 */}
         <h2
           id="brand-story-heading"
-          className="text-[22px] sm:text-[24px] font-medium text-ink leading-[1.4]"
+          className="text-[22px] sm:text-h2 font-medium text-ink leading-[1.4]"
         >
           한 가족의 기록이,
           <br className="hidden sm:block" />
@@ -64,13 +64,15 @@ export default function BrandStorySection() {
         </h2>
 
         <p className="mt-6 text-body text-stone-gray leading-[1.75]">
-          지적장애 가족의 여정은 짙은 안개가 낀 산길과 같습니다.
-          모두가 같은 시행착오를 처음부터 다시 겪어야만 하는 현실 —
-          Cairn은 그 안개 속에서 먼저 걸은 사람의 경험을 단단한 돌로 치환합니다.
+          지적장애 가족의 여정은 짙은 안개 속 산길과 같습니다.
+          <br className="hidden sm:block" />
+          모두가 같은 시행착오를 처음부터 다시 겪어야 하는 현실.
+          <br className="hidden sm:block" />
+          Cairn은 먼저 걸은 사람의 경험을 다음 사람의 단단한 표식으로 남깁니다.
         </p>
 
         {/* 돌무더기 일러스트 */}
-        <StonesIllustration className="mt-12 mx-auto w-28 h-auto" />
+        <StonesIllustration className="mt-8 mx-auto w-24 h-auto" />
 
       </div>
     </section>

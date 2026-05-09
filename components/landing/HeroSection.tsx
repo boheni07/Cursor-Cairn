@@ -81,10 +81,10 @@ export default function HeroSection() {
   return (
     <section
       aria-labelledby="hero-heading"
-      className="bg-cream pt-12 pb-24 lg:py-28 lg:min-h-[80vh] lg:flex lg:items-center"
+      className="bg-cream pt-10 pb-16 lg:py-20"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 w-full">
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+        <div className="grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
 
           {/* 텍스트 블록 */}
           <div>
@@ -104,7 +104,7 @@ export default function HeroSection() {
             </h1>
 
             <p className="mt-6 text-[18px] text-stone-gray leading-[1.7] max-w-md">
-              우리 가족의 생애주기를 함께 걷는 디지털 길잡이.
+              지적장애 가족의 생애주기를 함께 걷는 디지털 동반자.
               기록하고, 연결하고, 앞길을 밝힙니다.
             </p>
 
@@ -114,7 +114,7 @@ export default function HeroSection() {
                 href="/signup"
                 className="inline-flex items-center px-6 py-3 rounded-lg bg-lantern-amber text-ink text-[15px] font-medium hover:opacity-90 transition-opacity duration-[240ms]"
               >
-                시작하기 — 무료로 첫 돌 쌓기
+                무료로 시작하기 →
               </Link>
               <a
                 href="#features"
@@ -128,8 +128,7 @@ export default function HeroSection() {
             <div className="mt-10 flex items-center gap-3 text-stone-gray">
               <span className="inline-block w-1.5 h-1.5 rounded-full bg-lantern-amber animate-pulse" aria-hidden="true" />
               <p className="text-caption">
-                지금{" "}
-                <span className="font-medium text-ink">1,204 가족</span>
+                <span className="font-medium text-ink">300+ 베타 가족</span>
                 {" "}이 함께 걷고 있습니다
               </p>
             </div>
@@ -139,10 +138,6 @@ export default function HeroSection() {
           {/* LQ-01 임시 SVG 일러스트. 촬영 후 next/image로 교체 — docs/Cairn BI/hero-photo-brief.md 참조 */}
           <div className="relative aspect-[4/3] lg:aspect-auto lg:h-[480px] rounded-2xl overflow-hidden bg-amber-10/40 border border-stone-30/40">
             <HeroIllustration />
-            {/* 캡션 — 임시 안내 (촬영 후 제거) */}
-            <p className="absolute bottom-3 right-4 text-[11px] text-stone-gray italic" aria-hidden="true">
-              임시 일러스트 · 촬영 후 교체
-            </p>
           </div>
 
         </div>
