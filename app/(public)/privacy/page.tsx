@@ -299,7 +299,7 @@ export default function PrivacyPage() {
     <div className="bg-cream min-h-screen">
 
       {/* 문서 헤더 */}
-      <div className="max-w-[720px] mx-auto px-4 sm:px-10 pt-20 pb-12">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 pt-20 pb-12">
         <p className="text-[11px] font-medium tracking-[0.12em] text-stone-gray uppercase mb-8">
           Cairn · Legal Documents
         </p>
@@ -327,21 +327,21 @@ export default function PrivacyPage() {
       </div>
 
       {/* 본문 */}
-      <div className="max-w-[720px] mx-auto px-4 sm:px-10 pb-24 space-y-0">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 pb-24 space-y-0">
         {SECTIONS.map((section, si) => (
           <article
             key={section.num}
             className={[
-              "py-6",
+              "py-8",
               si < SECTIONS.length - 1 ? "border-b border-stone-30" : "",
             ].join(" ")}
           >
             {/* 조 제목 */}
             <header className="mb-5">
-              <p className="text-[11px] font-medium tracking-[0.1em] text-stone-gray uppercase mb-1.5">
+              <p className="text-[11px] font-medium tracking-widest text-stone-gray uppercase mb-1.5">
                 {section.num}
               </p>
-              <h2 className="text-[19px] font-medium text-ink tracking-[-0.005em]">
+              <h2 className="text-h3 font-medium text-ink tracking-[-0.005em]">
                 {section.title}
               </h2>
             </header>
@@ -353,7 +353,7 @@ export default function PrivacyPage() {
                   return (
                     <p
                       key={bi}
-                      className="text-[14.5px] text-stone-gray leading-[1.65] tracking-[0.005em]"
+                      className="text-[15px] text-stone-gray leading-[1.75] tracking-[0.005em]"
                     >
                       {block.text}
                     </p>
@@ -372,9 +372,9 @@ export default function PrivacyPage() {
                         {block.items.map((item, ii) => (
                           <li
                             key={ii}
-                            className="flex gap-3 text-[14px] text-stone-gray leading-[1.6]"
+                            className="flex gap-3 text-[15px] text-stone-gray leading-[1.7]"
                           >
-                            <span className="shrink-0 text-stone-30 select-none mt-[3px] text-[11px]">▪</span>
+                            <span className="shrink-0 text-stone-30 select-none mt-0.75 text-caption">▪</span>
                             <span>{item}</span>
                           </li>
                         ))}
@@ -472,12 +472,12 @@ export default function PrivacyPage() {
         ))}
 
         {/* 개정 이력 */}
-        <article className="py-6">
+        <article className="py-8">
           <header className="mb-6">
-            <p className="text-[11px] font-medium tracking-[0.1em] text-stone-gray uppercase mb-1.5">
+            <p className="text-[11px] font-medium tracking-widest text-stone-gray uppercase mb-1.5">
               부칙
             </p>
-            <h2 className="text-[19px] font-medium text-ink">개정 이력</h2>
+            <h2 className="text-h3 font-medium text-ink">개정 이력</h2>
           </header>
           <div className="overflow-x-auto rounded-lg border border-stone-30">
             <table className="w-full text-[13px] border-collapse">

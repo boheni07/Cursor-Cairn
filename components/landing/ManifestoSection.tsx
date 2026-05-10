@@ -7,7 +7,7 @@ export default function ManifestoSection() {
   return (
     <section
       aria-labelledby="manifesto-heading"
-      className="py-14 bg-stone-70"
+      className="py-20 bg-stone-70"
     >
       <div className="max-w-xl mx-auto px-4 sm:px-6 text-center">
 

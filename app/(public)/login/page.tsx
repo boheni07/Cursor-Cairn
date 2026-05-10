@@ -32,7 +32,6 @@ export default function LoginPage() {
         </h1>
         <p className="text-[15px] text-stone-gray leading-[1.7] mb-10">
           베타 서비스 출시 후 로그인이 가능합니다.
-          <br />
           뉴스레터를 구독하고 가장 먼저 초대장을 받아보세요.
         </p>
 

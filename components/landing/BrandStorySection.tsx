@@ -34,7 +34,7 @@ export default function BrandStorySection() {
     <section
       id="brand-story"
       aria-labelledby="brand-story-heading"
-      className="py-14 bg-amber-10"
+      className="py-20 bg-amber-10"
     >
       {/* 60% 화면 비움 원칙 — max-w-2xl 중앙 정렬 */}
       <div className="max-w-2xl mx-auto px-4 sm:px-6 text-center">
@@ -63,11 +63,9 @@ export default function BrandStorySection() {
           {" "}다음 가족의 이정표가 됩니다.
         </h2>
 
-        <p className="mt-6 text-body text-stone-gray leading-[1.75]">
+        <p className="mt-6 text-body text-stone-gray leading-[1.8]">
           지적장애 가족의 여정은 짙은 안개 속 산길과 같습니다.
-          <br className="hidden sm:block" />
           모두가 같은 시행착오를 처음부터 다시 겪어야 하는 현실.
-          <br className="hidden sm:block" />
           Cairn은 먼저 걸은 사람의 경험을 다음 사람의 단단한 표식으로 남깁니다.
         </p>
 

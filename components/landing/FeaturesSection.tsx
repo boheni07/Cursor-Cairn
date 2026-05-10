@@ -8,7 +8,7 @@ export default function FeaturesSection() {
     <section
       id="features"
       aria-labelledby="features-heading"
-      className="py-14 bg-stone-10"
+      className="py-20 bg-stone-10"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
 

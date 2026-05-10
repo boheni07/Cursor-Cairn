@@ -13,19 +13,18 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <section className="py-24 bg-cream min-h-screen">
-      <div className="max-w-2xl mx-auto px-4 sm:px-6">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6">
 
         {/* 헤더 */}
         <div className="mb-12">
           <p className="text-[12px] font-medium tracking-[0.08em] text-stone-gray uppercase mb-3">
             Contact
           </p>
-          <h1 className="text-[32px] font-medium text-ink leading-[1.3] mb-4">
+          <h1 className="text-h1 font-medium text-ink leading-[1.3] mb-4">
             함께 걷기 위한 첫 걸음
           </h1>
-          <p className="text-[15px] text-stone-gray leading-[26px]">
+          <p className="text-[15px] text-stone-gray leading-[1.7]">
             기관 파일럿 신청, 파트너십 제안, 또는 어떤 질문이든 환영합니다.
-            <br />
             영업일 2일 이내로 답변드리겠습니다.
           </p>
         </div>

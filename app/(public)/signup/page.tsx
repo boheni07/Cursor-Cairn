@@ -32,7 +32,6 @@ export default function SignupPage() {
         </h1>
         <p className="text-[15px] text-stone-gray leading-[1.7] mb-10">
           Cairn 서비스가 곧 출시됩니다.
-          <br />
           뉴스레터를 구독하시면 가장 먼저 소식을 전해드립니다.
         </p>
 

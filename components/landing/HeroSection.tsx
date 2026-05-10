@@ -1,87 +1,18 @@
 // Design Ref: §4.2 HeroSection (S-01) — 2컬럼 레이아웃, LCP 최적화
-// Plan SC: SC-03 LCP ≤ 2.5s — next/image priority
+// Plan SC: SC-03 LCP ≤ 2.5s — next/image priority=true
 // Plan SC: SC-04 CTA 클릭률 5%+ — Primary/Secondary CTA 명확한 계층
-// LQ-01: Hero 이미지 임시 SVG 일러스트 (촬영 브리프 — docs/Cairn BI/hero-photo-brief.md)
+// LQ-01: 임시 placeholder (picsum.photos) — 실사진 준비 후 /public/images/landing/hero.jpg 교체
+//   BI §9 규격: 손·발걸음 중심, 새벽 광원, 자연 속 길, 얼굴 없음
+//   브리프: docs/Cairn BI/hero-photo-brief.md
 
+import Image from "next/image";
 import Link from "next/link";
-
-function HeroIllustration() {
-  // BI §9 준수: 얼굴 없음 · 새벽 광원 · 자연 속 길 메타포 · 디바이스 자제
-  // 메타포: 가까운 돌무더기(여기서 시작) → 먼 돌무더기(누군가 먼저 쌓음) → 새벽 빛(희망)
-  return (
-    <svg
-      viewBox="0 0 600 480"
-      xmlns="http://www.w3.org/2000/svg"
-      className="absolute inset-0 w-full h-full"
-      role="img"
-      aria-label="새벽 안개 속 돌무더기 일러스트 — 누군가 먼저 쌓은 표식이 다음 사람의 길이 되는 Cairn 메타포"
-    >
-      {/* 새벽 하늘 — 따뜻한 윗 띠 (amber-10) */}
-      <rect x="0" y="0" width="600" height="200" fill="#FBF1DD" />
-      {/* 안개 영역 — misty-cream */}
-      <rect x="0" y="200" width="600" height="180" fill="#F5F2EB" />
-      {/* 지평선 — 옅은 헤어라인 */}
-      <line x1="0" y1="295" x2="600" y2="295" stroke="#C8CDC9" strokeWidth="0.5" opacity="0.6" />
-
-      {/* 새벽 빛 — 한 줄기 (오른쪽 위에서) */}
-      <ellipse cx="480" cy="80" rx="100" ry="40" fill="#E5C485" opacity="0.35" />
-      <ellipse cx="480" cy="80" rx="55" ry="22" fill="#E5C485" opacity="0.5" />
-
-      {/* 땅 / 흙길 — 부드러운 stone-10 띠 */}
-      <rect x="0" y="380" width="600" height="100" fill="#EEF0EE" />
-      <path d="M 0 380 Q 300 372 600 380" stroke="#C8CDC9" strokeWidth="0.5" fill="none" opacity="0.7" />
-
-      {/* 먼 돌무더기 — 누군가 먼저 쌓은 표식 (왼쪽 멀리, 안개 속) */}
-      <g opacity="0.45">
-        <ellipse cx="105" cy="380" rx="24" ry="3" fill="#5B6660" />
-        <ellipse cx="105" cy="372" rx="18" ry="4" fill="#5B6660" />
-        <ellipse cx="105" cy="362" rx="13" ry="3.5" fill="#3F4744" />
-        <ellipse cx="105" cy="354" rx="9" ry="3" fill="#5B6660" />
-      </g>
-
-      {/* 더 먼 돌무더기 — 또 다른 표식 (오른쪽 더 멀리) */}
-      <g opacity="0.28">
-        <ellipse cx="495" cy="385" rx="18" ry="2.5" fill="#5B6660" />
-        <ellipse cx="495" cy="378" rx="12" ry="3" fill="#3F4744" />
-        <ellipse cx="495" cy="372" rx="8" ry="2.5" fill="#5B6660" />
-      </g>
-
-      {/* 메인 돌무더기 — 우리가 쌓는 표식 (중앙, 전경) */}
-      {/* 바닥 그림자 효과 (BI shadow 금지 — 그림자 아닌 옅은 띠로 처리) */}
-      <ellipse cx="300" cy="423" rx="95" ry="9" fill="#C8CDC9" opacity="0.5" />
-
-      {/* 돌 1 — 바닥 (가장 큰) */}
-      <ellipse cx="296" cy="408" rx="78" ry="16" fill="#3F4744" />
-      {/* 돌 2 */}
-      <ellipse cx="304" cy="382" rx="62" ry="14" fill="#5B6660" />
-      {/* 돌 3 */}
-      <ellipse cx="298" cy="358" rx="50" ry="13" fill="#3F4744" />
-      {/* 돌 4 */}
-      <ellipse cx="302" cy="335" rx="40" ry="12" fill="#5B6660" />
-      {/* 돌 5 */}
-      <ellipse cx="298" cy="313" rx="30" ry="10" fill="#3F4744" />
-      {/* 돌 6 — 꼭대기 직전 */}
-      <ellipse cx="302" cy="293" rx="22" ry="8" fill="#5B6660" />
-      {/* 꼭대기 돌 — Lantern Amber (브랜드 시그널) */}
-      <ellipse cx="300" cy="277" rx="15" ry="7" fill="#C4923D" />
-      {/* 꼭대기 빛 반사 — 작은 amber-30 점 */}
-      <ellipse cx="296" cy="274" rx="4" ry="2" fill="#E5C485" opacity="0.85" />
-
-      {/* 작은 떠 있는 돌 — 다음 돌이 놓이는 순간 (제스처 암시) */}
-      <ellipse cx="300" cy="245" rx="11" ry="5" fill="#5B6660" opacity="0.65" />
-      {/* 옅은 점선 — 돌이 움직인 흔적 (선 3개) */}
-      <line x1="300" y1="232" x2="300" y2="228" stroke="#5B6660" strokeWidth="1" strokeLinecap="round" opacity="0.4" />
-      <line x1="300" y1="222" x2="300" y2="218" stroke="#5B6660" strokeWidth="1" strokeLinecap="round" opacity="0.3" />
-      <line x1="300" y1="212" x2="300" y2="208" stroke="#5B6660" strokeWidth="1" strokeLinecap="round" opacity="0.2" />
-    </svg>
-  );
-}
 
 export default function HeroSection() {
   return (
     <section
       aria-labelledby="hero-heading"
-      className="bg-cream pt-10 pb-16 lg:py-20"
+      className="bg-cream py-16 sm:py-20 lg:py-24"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 w-full">
         <div className="grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
@@ -135,9 +66,18 @@ export default function HeroSection() {
           </div>
 
           {/* 이미지 — 손·발걸음, 새벽 광원 (BI §9) */}
-          {/* LQ-01 임시 SVG 일러스트. 촬영 후 next/image로 교체 — docs/Cairn BI/hero-photo-brief.md 참조 */}
+          {/* LQ-01: picsum placeholder. 실사진 준비 후 src="/images/landing/hero.jpg" 로 교체 */}
           <div className="relative aspect-[4/3] lg:aspect-auto lg:h-[480px] rounded-2xl overflow-hidden bg-amber-10/40 border border-stone-30/40">
-            <HeroIllustration />
+            <Image
+              src="https://picsum.photos/seed/cairn-trail/800/640"
+              alt="자연 속 길 — 다음 사람을 위한 표식"
+              fill
+              priority
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              className="object-cover"
+              placeholder="blur"
+              blurDataURL="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAADCAYAAAC09K7GAAAAGElEQVQI12NgYGBg+P//fwMDAwMDEAIAFggEAWo2C8IAAAAASUVORK5CYII="
+            />
           </div>
 
         </div>

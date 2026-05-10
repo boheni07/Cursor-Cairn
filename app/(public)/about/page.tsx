@@ -12,20 +12,19 @@ export default function AboutPage() {
     <div className="bg-cream">
 
       {/* 히어로 — 브랜드 본질 */}
-      <section className="max-w-3xl mx-auto px-4 sm:px-6 py-10 text-center">
-        <p className="text-[12px] font-medium tracking-[0.08em] text-stone-gray uppercase mb-5">
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20 text-center">
+        <p className="text-[12px] font-medium tracking-[0.08em] text-stone-gray uppercase mb-4">
           About Cairn
         </p>
-        <h1 className="text-[28px] sm:text-[36px] font-medium text-ink leading-tight mb-6">
+        <h1 className="text-[28px] sm:text-[36px] font-medium text-ink leading-[1.3] mb-6">
           한 사람이 남긴 돌이,
-          <br />
-          다음 사람의 길이 됩니다.
+          <br className="hidden sm:block" />
+          {" "}다음 사람의 길이 됩니다.
         </h1>
-        <p className="text-[15px] text-stone-gray leading-7 max-w-xl mx-auto">
+        <p className="text-[15px] text-stone-gray leading-[1.75] max-w-xl mx-auto">
           Cairn [keərn] · 케언. 스코틀랜드 게일어{" "}
           <em className="not-italic text-ink">càrn</em>에서 유래한 단어로,
           먼저 지나간 사람이 다음 사람을 위해 길에 쌓아두는 돌무더기입니다.
-          <br className="hidden sm:block" />
           지적장애 가족의 기록과 경험이 다음 가족의 길잡이가 되는 플랫폼—
           당신의 한 줄이 누군가의 막막한 밤을 밝힙니다.
         </p>
@@ -33,7 +32,7 @@ export default function AboutPage() {
 
       {/* 브랜드 약속 */}
       <section className="bg-stone-10 border-y border-stone-30">
-        <div className="max-w-2xl mx-auto px-4 sm:px-6 py-10">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
           <p className="text-[12px] font-medium tracking-[0.08em] text-stone-gray uppercase mb-6 text-center">
             Brand Promise · 브랜드 약속
           </p>
@@ -54,7 +53,7 @@ export default function AboutPage() {
       </section>
 
       {/* 우리가 믿는 원칙 */}
-      <section className="max-w-3xl mx-auto px-4 sm:px-6 py-10">
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
         <p className="text-[12px] font-medium tracking-[0.08em] text-stone-gray uppercase mb-6 text-center">
           우리가 선택하는 것들
         </p>
@@ -80,7 +79,7 @@ export default function AboutPage() {
 
       {/* 보이스 & 톤 */}
       <section className="bg-stone-10 border-y border-stone-30">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 py-10">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
           <p className="text-[12px] font-medium tracking-[0.08em] text-stone-gray uppercase mb-6 text-center">
             우리는 이렇게 말합니다
           </p>
@@ -108,7 +107,7 @@ export default function AboutPage() {
 
       {/* 브랜드 아이덴티티 시스템 */}
       <section className="bg-stone-10 border-b border-stone-30">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 py-12">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
 
           <p className="text-[12px] font-medium tracking-[0.08em] text-stone-gray uppercase mb-3 text-center">
             Brand Identity System · BI v1.0
@@ -308,8 +307,8 @@ export default function AboutPage() {
       </section>
 
       {/* CTA */}
-      <section className="max-w-2xl mx-auto px-4 sm:px-6 py-10 text-center">
-        <h2 className="text-h2 font-medium text-ink mb-3">
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20 text-center">
+        <h2 className="text-h2 font-medium text-ink mb-4">
           함께 걷겠습니다.
         </h2>
         <p className="text-[15px] text-stone-gray mb-8">

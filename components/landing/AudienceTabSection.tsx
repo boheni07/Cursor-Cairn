@@ -34,11 +34,11 @@ export default function AudienceTabSection() {
   return (
     <section
       aria-labelledby="audience-heading"
-      className="py-14 bg-cream"
+      className="py-20 bg-cream"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
 
-        <div className="max-w-xl mb-6">
+        <div className="max-w-xl mb-8">
           <p className="text-caption font-medium tracking-[0.08em] text-stone-gray uppercase mb-3">
             대상별 소개
           </p>
@@ -106,7 +106,7 @@ export default function AudienceTabSection() {
                   <blockquote className="text-[22px] sm:text-h2 font-medium text-ink leading-[1.4] mb-5 not-italic">
                     {copy.headline}
                   </blockquote>
-                  <p className="text-body text-stone-gray leading-6.5 mb-8">
+                  <p className="text-body text-stone-gray leading-[1.7] mb-8">
                     {copy.description}
                   </p>
                   <Link
@@ -119,7 +119,7 @@ export default function AudienceTabSection() {
 
                 {/* 인터뷰 카드 — 사회적 증거 (A-2: 김미영 피드백 반영 가명 라벨) */}
                 <figure className="p-6 bg-stone-10 border border-stone-30 rounded-xl">
-                  <blockquote className="text-body-l font-medium text-ink leading-[28px] mb-5">
+                  <blockquote className="text-body-l font-medium text-ink leading-[1.65] mb-5">
                     &ldquo;{copy.testimonial.quote}&rdquo;
                   </blockquote>
                   <figcaption className="flex items-center gap-3">

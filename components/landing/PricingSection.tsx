@@ -11,7 +11,7 @@ export default function PricingSection() {
     <section
       id="pricing"
       aria-labelledby="pricing-heading"
-      className="py-14 bg-amber-10"
+      className="py-20 bg-amber-10"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
 
