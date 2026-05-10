@@ -270,16 +270,16 @@ export default function TermsPage() {
   return (
     <div className="bg-cream min-h-screen">
 
-      {/* 문서 헤더 */}
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 pt-20 pb-12">
-        <p className="text-[11px] font-medium tracking-[0.12em] text-stone-gray uppercase mb-8">
+      {/* 문서 헤더 — 법령 자료 톤: 압축된 상하 여백 */}
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 pt-12 pb-6">
+        <p className="text-[11px] font-medium tracking-[0.12em] text-stone-gray uppercase mb-4">
           Cairn · Legal Documents
         </p>
-        <h1 className="text-[30px] font-medium text-ink tracking-[-0.01em] mb-8">
+        <h1 className="text-[26px] font-medium text-ink tracking-[-0.01em] mb-5">
           이용약관
         </h1>
-        <div className="border border-stone-30 rounded-xl p-6 space-y-2 bg-stone-10/60">
-          <div className="grid grid-cols-[7rem_1fr] text-[13px] gap-y-2">
+        <div className="border border-stone-30 rounded-lg px-5 py-3 bg-stone-10/60">
+          <div className="grid grid-cols-[6rem_1fr] text-[12.5px] gap-y-1">
             <span className="text-stone-gray">시행일</span>
             <span className="text-ink">{EFFECTIVE_DATE}</span>
             <span className="text-stone-gray">회사명</span>
@@ -290,34 +290,31 @@ export default function TermsPage() {
         </div>
       </div>
 
-      {/* 본문 */}
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 pb-24 space-y-0">
+      {/* 본문 — 법령 위계: 제N조(제목) 인라인 헤더 + ① 호 들여쓰기 */}
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 pb-16 space-y-0">
         {SECTIONS.map((section, si) => (
           <article
             key={section.num}
             className={[
-              "py-8",
-              si < SECTIONS.length - 1 ? "border-b border-stone-30" : "",
+              "py-4",
+              si < SECTIONS.length - 1 ? "border-b border-stone-30/70" : "",
             ].join(" ")}
           >
-            {/* 조 제목 */}
-            <header className="mb-5">
-              <p className="text-[11px] font-medium tracking-widest text-stone-gray uppercase mb-1.5">
-                {section.num}
-              </p>
-              <h2 className="text-h3 font-medium text-ink tracking-[-0.005em]">
-                {section.title}
-              </h2>
-            </header>
+            {/* 조 제목 — 인라인 (제1조(목적) 형태) */}
+            <h2 className="text-[14.5px] font-medium text-ink mb-2 tracking-[-0.005em]">
+              <span className="text-stone-gray font-normal">{section.num}</span>
+              <span className="mx-1 text-stone-30">·</span>
+              {section.title}
+            </h2>
 
             {/* 항·호 렌더링 */}
-            <div className="space-y-3">
+            <div className="space-y-1.5">
               {section.clauses.map((clause, ci) => {
                 if (clause.type === "text") {
                   return (
                     <p
                       key={ci}
-                      className="text-[15px] text-stone-gray leading-[1.75] tracking-[0.005em]"
+                      className="text-[13.5px] text-stone-gray leading-[1.65] tracking-[0.005em]"
                     >
                       {clause.text}
                     </p>
@@ -326,14 +323,14 @@ export default function TermsPage() {
 
                 if (clause.type === "sub") {
                   return (
-                    <ul key={ci} className="space-y-1.5 pl-1 pt-0.5">
+                    <ul key={ci} className="space-y-1 pl-4 pt-0.5">
                       {clause.items.map((item, ii) => (
                         <li
                           key={ii}
-                          className="flex gap-3 text-[15px] text-stone-gray leading-[1.7]"
+                          className="flex gap-2 text-[13.5px] text-stone-gray leading-[1.6]"
                         >
                           {/* 호 번호(①②…)를 시각적으로 분리 */}
-                          <span className="shrink-0 text-stone-gray font-medium w-5 text-right select-none">
+                          <span className="shrink-0 text-stone-gray w-4 text-right select-none">
                             {item.match(/^[①②③④⑤⑥⑦⑧⑨]/)?.[0] ?? ""}
                           </span>
                           <span>
@@ -352,13 +349,12 @@ export default function TermsPage() {
         ))}
 
         {/* 부칙 — 개정 이력 */}
-        <article className="py-8">
-          <header className="mb-6">
-            <p className="text-[11px] font-medium tracking-widest text-stone-gray uppercase mb-1.5">
-              부칙
-            </p>
-            <h2 className="text-h3 font-medium text-ink">개정 이력</h2>
-          </header>
+        <article className="py-4 border-t border-stone-30/70">
+          <h2 className="text-[14.5px] font-medium text-ink mb-3 tracking-[-0.005em]">
+            <span className="text-stone-gray font-normal">부칙</span>
+            <span className="mx-1 text-stone-30">·</span>
+            개정 이력
+          </h2>
           <div className="overflow-x-auto rounded-lg border border-stone-30">
             <table className="w-full text-[13px] border-collapse">
               <thead>
@@ -366,7 +362,7 @@ export default function TermsPage() {
                   {["버전", "시행일", "주요 변경 내용"].map((h) => (
                     <th
                       key={h}
-                      className="text-left px-5 py-3.5 text-[12px] font-medium text-stone-gray tracking-[0.04em] uppercase bg-stone-10"
+                      className="text-left px-4 py-2.5 text-[11.5px] font-medium text-stone-gray tracking-[0.04em] uppercase bg-stone-10"
                     >
                       {h}
                     </th>
@@ -375,9 +371,9 @@ export default function TermsPage() {
               </thead>
               <tbody>
                 <tr>
-                  <td className="px-5 py-3.5 text-ink font-medium">v1.0</td>
-                  <td className="px-5 py-3.5 text-stone-gray">{EFFECTIVE_DATE}</td>
-                  <td className="px-5 py-3.5 text-stone-gray">최초 제정</td>
+                  <td className="px-4 py-2.5 text-ink font-medium">v1.0</td>
+                  <td className="px-4 py-2.5 text-stone-gray">{EFFECTIVE_DATE}</td>
+                  <td className="px-4 py-2.5 text-stone-gray">최초 제정</td>
                 </tr>
               </tbody>
             </table>

@@ -1,7 +1,17 @@
 {
   "feature": "cairn-landing",
-  "phase": "completed",
-  "matchRate": 97,
-  "iterationCount": 1,
-  "updatedAt": "2026-05-09T00:00:00Z"
+  "phase": "check",
+  "matchRate": 99,
+  "iterationCount": 3,
+  "biCompliance": "passed",
+  "updatedAt": "2026-05-10T00:00:00Z",
+  "previousFeature": {
+    "feature": "cairn-landing-v2-photo",
+    "phase": "pm",
+    "matchRate": null,
+    "iterationCount": 0
+  },
+  "documents": {
+    "analysis": "docs/03-analysis/cairn-landing.analysis.md"
+  }
 }

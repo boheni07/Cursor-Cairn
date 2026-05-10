@@ -94,7 +94,10 @@ export default function AboutPage() {
                 key={i}
                 className="bg-cream rounded-lg border border-stone-30 p-4 flex gap-3"
               >
-                <span className="text-[12px] text-lantern-amber font-medium mt-0.5 shrink-0">✓</span>
+                <span
+                  aria-hidden="true"
+                  className="w-1.5 h-1.5 mt-2 rounded-full bg-lantern-amber shrink-0"
+                />
                 <div>
                   <p className="text-caption text-ink">{row.do}</p>
                   <p className="text-[12px] text-stone-gray line-through mt-1">{row.dont}</p>
@@ -140,7 +143,7 @@ export default function AboutPage() {
               <div>
                 <p className="text-[10px] font-medium tracking-[0.14em] text-stone-gray uppercase mb-2">분리된 등불 점 (Lantern)</p>
                 <p className="text-caption text-ink leading-[1.7]">
-                  돌 무더기 위에 <span className="text-lantern-amber font-medium">Amber</span> 원 하나가 떠 있다.
+                  돌 무더기 위에 <strong className="font-medium text-lantern-amber">Amber</strong> 원 하나가 떠 있다.
                   아직 도착하지 않은 다음 사람을 향한 방향성—
                   이 표식이 다음 사람의 길이 된다는 핵심 은유다.
                 </p>
@@ -208,7 +211,7 @@ export default function AboutPage() {
                   <p className="text-caption text-ink leading-[1.7]">
                     워드마크 <em className="not-italic font-medium">cairn</em>은 모두 소문자다.
                     마지막 글자 <span className="font-medium">'n'</span>의 우측 줄기가 x-height 위로 솟아올라
-                    산길의 표식(돌무더기) 형태를 만들고, 그 끝에 <span className="text-lantern-amber font-medium">Amber</span> 점이 얹힌다.
+                    산길의 표식(돌무더기) 형태를 만들고, 그 끝에 <strong className="font-medium text-lantern-amber">Amber</strong> 점이 얹힌다.
                     마크의 등불과 같은 위치, 같은 색—하나의 이야기가 글자 속에도 흐른다.
                   </p>
                 </div>

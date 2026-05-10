@@ -298,16 +298,16 @@ export default function PrivacyPage() {
   return (
     <div className="bg-cream min-h-screen">
 
-      {/* 문서 헤더 */}
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 pt-20 pb-12">
-        <p className="text-[11px] font-medium tracking-[0.12em] text-stone-gray uppercase mb-8">
+      {/* 문서 헤더 — 법령 자료 톤: 압축된 상하 여백 */}
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 pt-12 pb-6">
+        <p className="text-[11px] font-medium tracking-[0.12em] text-stone-gray uppercase mb-4">
           Cairn · Legal Documents
         </p>
-        <h1 className="text-[30px] font-medium text-ink tracking-[-0.01em] mb-8">
+        <h1 className="text-[26px] font-medium text-ink tracking-[-0.01em] mb-5">
           개인정보처리방침
         </h1>
-        <div className="border border-stone-30 rounded-xl p-6 space-y-2 bg-stone-10/60">
-          <div className="grid grid-cols-[7rem_1fr] text-[13px] gap-y-2">
+        <div className="border border-stone-30 rounded-lg px-5 py-3 bg-stone-10/60">
+          <div className="grid grid-cols-[6rem_1fr] text-[12.5px] gap-y-1">
             <span className="text-stone-gray">시행일</span>
             <span className="text-ink">{EFFECTIVE_DATE}</span>
             <span className="text-stone-gray">회사명</span>
@@ -326,34 +326,31 @@ export default function PrivacyPage() {
         </div>
       </div>
 
-      {/* 본문 */}
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 pb-24 space-y-0">
+      {/* 본문 — 법령 위계: 제N조(제목) 인라인 헤더 + 들여쓰기 */}
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 pb-16 space-y-0">
         {SECTIONS.map((section, si) => (
           <article
             key={section.num}
             className={[
-              "py-8",
-              si < SECTIONS.length - 1 ? "border-b border-stone-30" : "",
+              "py-4",
+              si < SECTIONS.length - 1 ? "border-b border-stone-30/70" : "",
             ].join(" ")}
           >
-            {/* 조 제목 */}
-            <header className="mb-5">
-              <p className="text-[11px] font-medium tracking-widest text-stone-gray uppercase mb-1.5">
-                {section.num}
-              </p>
-              <h2 className="text-h3 font-medium text-ink tracking-[-0.005em]">
-                {section.title}
-              </h2>
-            </header>
+            {/* 조 제목 — 인라인 (제1조·항목 형태) */}
+            <h2 className="text-[14.5px] font-medium text-ink mb-2 tracking-[-0.005em]">
+              <span className="text-stone-gray font-normal">{section.num}</span>
+              <span className="mx-1 text-stone-30">·</span>
+              {section.title}
+            </h2>
 
             {/* 블록 렌더링 */}
-            <div className="space-y-4">
+            <div className="space-y-2">
               {section.blocks.map((block, bi) => {
                 if (block.type === "text") {
                   return (
                     <p
                       key={bi}
-                      className="text-[15px] text-stone-gray leading-[1.75] tracking-[0.005em]"
+                      className="text-[13.5px] text-stone-gray leading-[1.65] tracking-[0.005em]"
                     >
                       {block.text}
                     </p>
@@ -362,19 +359,19 @@ export default function PrivacyPage() {
 
                 if (block.type === "sub") {
                   return (
-                    <div key={bi} className="space-y-1.5">
+                    <div key={bi} className="space-y-1">
                       {block.subtitle && (
-                        <p className="text-[13px] font-medium text-ink">
+                        <p className="text-[12.5px] font-medium text-ink mt-1">
                           {block.subtitle}
                         </p>
                       )}
-                      <ul className="space-y-1.5 pl-1">
+                      <ul className="space-y-1 pl-4">
                         {block.items.map((item, ii) => (
                           <li
                             key={ii}
-                            className="flex gap-3 text-[15px] text-stone-gray leading-[1.7]"
+                            className="flex gap-2 text-[13.5px] text-stone-gray leading-[1.6]"
                           >
-                            <span className="shrink-0 text-stone-30 select-none mt-0.75 text-caption">▪</span>
+                            <span className="shrink-0 text-stone-30 select-none mt-[3px] text-[10px]">▪</span>
                             <span>{item}</span>
                           </li>
                         ))}
@@ -393,7 +390,7 @@ export default function PrivacyPage() {
                               {block.headers.map((h) => (
                                 <th
                                   key={h}
-                                  className="text-left px-5 py-3.5 text-[12px] font-medium text-stone-gray tracking-[0.04em] uppercase bg-stone-10"
+                                  className="text-left px-4 py-2.5 text-[11.5px] font-medium text-stone-gray tracking-[0.04em] uppercase bg-stone-10"
                                 >
                                   {h}
                                 </th>
@@ -410,7 +407,7 @@ export default function PrivacyPage() {
                                   <td
                                     key={ci}
                                     className={[
-                                      "px-5 py-3.5 leading-[1.6]",
+                                      "px-4 py-2.5 leading-[1.55]",
                                       ci === 0
                                         ? "text-ink font-medium text-[13px]"
                                         : "text-stone-gray text-[13px]",
@@ -443,7 +440,7 @@ export default function PrivacyPage() {
                         <div
                           key={ri}
                           className={[
-                            "grid grid-cols-[7rem_1fr] px-6 py-3.5 text-[13.5px]",
+                            "grid grid-cols-[6rem_1fr] px-4 py-2.5 text-[13px]",
                             ri < block.rows.length - 1 ? "border-b border-stone-30" : "",
                             ri % 2 === 0 ? "bg-cream" : "bg-stone-10/40",
                           ].join(" ")}
@@ -472,13 +469,12 @@ export default function PrivacyPage() {
         ))}
 
         {/* 개정 이력 */}
-        <article className="py-8">
-          <header className="mb-6">
-            <p className="text-[11px] font-medium tracking-widest text-stone-gray uppercase mb-1.5">
-              부칙
-            </p>
-            <h2 className="text-h3 font-medium text-ink">개정 이력</h2>
-          </header>
+        <article className="py-4 border-t border-stone-30/70">
+          <h2 className="text-[14.5px] font-medium text-ink mb-3 tracking-[-0.005em]">
+            <span className="text-stone-gray font-normal">부칙</span>
+            <span className="mx-1 text-stone-30">·</span>
+            개정 이력
+          </h2>
           <div className="overflow-x-auto rounded-lg border border-stone-30">
             <table className="w-full text-[13px] border-collapse">
               <thead>
@@ -495,9 +491,9 @@ export default function PrivacyPage() {
               </thead>
               <tbody>
                 <tr>
-                  <td className="px-5 py-3.5 text-ink font-medium">v1.0</td>
-                  <td className="px-5 py-3.5 text-stone-gray">{EFFECTIVE_DATE}</td>
-                  <td className="px-5 py-3.5 text-stone-gray">최초 제정</td>
+                  <td className="px-4 py-2.5 text-ink font-medium">v1.0</td>
+                  <td className="px-4 py-2.5 text-stone-gray">{EFFECTIVE_DATE}</td>
+                  <td className="px-4 py-2.5 text-stone-gray">최초 제정</td>
                 </tr>
               </tbody>
             </table>
@@ -512,12 +508,12 @@ export default function PrivacyPage() {
           >
             이용약관 →
           </Link>
-          <Link
-            href="/contact"
+          <a
+            href={`mailto:${PRIVACY_EMAIL}?subject=${encodeURIComponent("[Cairn] 개인정보 관련 문의")}`}
             className="text-[13.5px] text-stone-gray hover:text-ink transition-colors duration-240"
           >
-            개인정보 관련 문의 →
-          </Link>
+            개인정보 관련 문의 ({PRIVACY_EMAIL}) →
+          </a>
         </div>
       </div>
     </div>
